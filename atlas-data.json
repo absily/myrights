@@ -1,0 +1,1642 @@
+{
+  "updated": "2026-12-10",
+  "convention": {
+    "Afghanistan": {
+      "signature": null,
+      "date": "2012-09-18",
+      "method": "accession"
+    },
+    "Albania": {
+      "signature": "2009-12-22",
+      "date": "2013-02-11",
+      "method": "ratification"
+    },
+    "Algeria": {
+      "signature": "2007-03-30",
+      "date": "2009-12-04",
+      "method": "ratification"
+    },
+    "Andorra": {
+      "signature": "2007-04-27",
+      "date": "2014-03-11",
+      "method": "ratification"
+    },
+    "Angola": {
+      "signature": null,
+      "date": "2014-05-19",
+      "method": "accession"
+    },
+    "Antigua and Barbuda": {
+      "signature": "2007-03-30",
+      "date": "2016-01-07",
+      "method": "ratification"
+    },
+    "Argentina": {
+      "signature": "2007-03-30",
+      "date": "2008-09-02",
+      "method": "ratification"
+    },
+    "Armenia": {
+      "signature": "2007-03-30",
+      "date": "2010-09-22",
+      "method": "ratification"
+    },
+    "Australia": {
+      "signature": "2007-03-30",
+      "date": "2008-07-17",
+      "method": "ratification"
+    },
+    "Austria": {
+      "signature": "2007-03-30",
+      "date": "2008-09-26",
+      "method": "ratification"
+    },
+    "Azerbaijan": {
+      "signature": "2008-01-09",
+      "date": "2009-01-28",
+      "method": "ratification"
+    },
+    "Bahamas (The)": {
+      "signature": "2013-09-24",
+      "date": "2015-09-28",
+      "method": "ratification"
+    },
+    "Bahrain": {
+      "signature": "2007-06-25",
+      "date": "2011-09-22",
+      "method": "ratification"
+    },
+    "Bangladesh": {
+      "signature": "2007-05-09",
+      "date": "2007-11-30",
+      "method": "ratification"
+    },
+    "Barbados": {
+      "signature": "2007-07-19",
+      "date": "2013-02-27",
+      "method": "ratification"
+    },
+    "Belarus": {
+      "signature": "2015-09-28",
+      "date": "2016-11-29",
+      "method": "ratification"
+    },
+    "Belgium": {
+      "signature": "2007-03-30",
+      "date": "2009-07-02",
+      "method": "ratification"
+    },
+    "Belize": {
+      "signature": "2011-05-09",
+      "date": "2011-06-02",
+      "method": "ratification"
+    },
+    "Benin": {
+      "signature": "2008-02-08",
+      "date": "2012-07-05",
+      "method": "ratification"
+    },
+    "Bhutan": {
+      "signature": "2010-09-21",
+      "date": "2024-03-13",
+      "method": "ratification"
+    },
+    "Bolivia (Plurinational State of)<superscript>1</superscript>": {
+      "signature": "2007-08-13",
+      "date": "2009-11-16",
+      "method": "ratification"
+    },
+    "Bosnia and Herzegovina": {
+      "signature": "2009-07-29",
+      "date": "2010-03-12",
+      "method": "ratification"
+    },
+    "Botswana": {
+      "signature": null,
+      "date": "2021-07-12",
+      "method": "accession"
+    },
+    "Brazil": {
+      "signature": "2007-03-30",
+      "date": "2008-08-01",
+      "method": "ratification"
+    },
+    "Brunei Darussalam": {
+      "signature": "2007-12-18",
+      "date": "2016-04-11",
+      "method": "ratification"
+    },
+    "Bulgaria": {
+      "signature": "2007-09-27",
+      "date": "2012-03-22",
+      "method": "ratification"
+    },
+    "Burkina Faso": {
+      "signature": "2007-05-23",
+      "date": "2009-07-23",
+      "method": "ratification"
+    },
+    "Burundi": {
+      "signature": "2007-04-26",
+      "date": "2014-05-22",
+      "method": "ratification"
+    },
+    "Cabo Verde": {
+      "signature": "2007-03-30",
+      "date": "2011-10-10",
+      "method": "ratification"
+    },
+    "Cambodia": {
+      "signature": "2007-10-01",
+      "date": "2012-12-20",
+      "method": "ratification"
+    },
+    "Cameroon": {
+      "signature": "2008-10-01",
+      "date": "2023-09-28",
+      "method": "ratification"
+    },
+    "Canada": {
+      "signature": "2007-03-30",
+      "date": "2010-03-11",
+      "method": "ratification"
+    },
+    "Central African Republic": {
+      "signature": "2007-05-09",
+      "date": "2016-10-11",
+      "method": "ratification"
+    },
+    "Chad": {
+      "signature": "2012-09-26",
+      "date": "2019-06-20",
+      "method": "ratification"
+    },
+    "Chile": {
+      "signature": "2007-03-30",
+      "date": "2008-07-29",
+      "method": "ratification"
+    },
+    "China<superscript>2</superscript>": {
+      "signature": "2007-03-30",
+      "date": "2008-08-01",
+      "method": "ratification"
+    },
+    "Colombia": {
+      "signature": "2007-03-30",
+      "date": "2011-05-10",
+      "method": "ratification"
+    },
+    "Comoros": {
+      "signature": "2007-09-26",
+      "date": "2016-06-16",
+      "method": "ratification"
+    },
+    "Congo": {
+      "signature": "2007-03-30",
+      "date": "2014-09-02",
+      "method": "ratification"
+    },
+    "Cook Islands": {
+      "signature": null,
+      "date": "2009-05-08",
+      "method": "accession"
+    },
+    "Costa Rica": {
+      "signature": "2007-03-30",
+      "date": "2008-10-01",
+      "method": "ratification"
+    },
+    "Côte d'Ivoire": {
+      "signature": "2007-06-07",
+      "date": "2014-01-10",
+      "method": "ratification"
+    },
+    "Croatia": {
+      "signature": "2007-03-30",
+      "date": "2007-08-15",
+      "method": "ratification"
+    },
+    "Cuba": {
+      "signature": "2007-04-26",
+      "date": "2007-09-06",
+      "method": "ratification"
+    },
+    "Cyprus": {
+      "signature": "2007-03-30",
+      "date": "2011-06-27",
+      "method": "ratification"
+    },
+    "Czech Republic": {
+      "signature": "2007-03-30",
+      "date": "2009-09-28",
+      "method": "ratification"
+    },
+    "Democratic People's Republic of Korea": {
+      "signature": "2013-07-03",
+      "date": "2016-12-06",
+      "method": "ratification"
+    },
+    "Democratic Republic of the Congo": {
+      "signature": null,
+      "date": "2015-09-30",
+      "method": "accession"
+    },
+    "Denmark": {
+      "signature": "2007-03-30",
+      "date": "2009-07-24",
+      "method": "ratification"
+    },
+    "Djibouti": {
+      "signature": null,
+      "date": "2012-06-18",
+      "method": "accession"
+    },
+    "Dominica": {
+      "signature": "2007-03-30",
+      "date": "2012-10-01",
+      "method": "ratification"
+    },
+    "Dominican Republic": {
+      "signature": "2007-03-30",
+      "date": "2009-08-18",
+      "method": "ratification"
+    },
+    "Ecuador": {
+      "signature": "2007-03-30",
+      "date": "2008-04-03",
+      "method": "ratification"
+    },
+    "Egypt": {
+      "signature": "2007-04-04",
+      "date": "2008-04-14",
+      "method": "ratification"
+    },
+    "El Salvador": {
+      "signature": "2007-03-30",
+      "date": "2007-12-14",
+      "method": "ratification"
+    },
+    "Equatorial Guinea": {
+      "signature": null,
+      "date": "2022-03-25",
+      "method": "accession"
+    },
+    "Eritrea": {
+      "signature": null,
+      "date": "2025-01-06",
+      "method": "accession"
+    },
+    "Estonia": {
+      "signature": "2007-09-25",
+      "date": "2012-05-30",
+      "method": "ratification"
+    },
+    "Eswatini": {
+      "signature": "2007-09-25",
+      "date": "2012-09-24",
+      "method": "ratification"
+    },
+    "Ethiopia": {
+      "signature": "2007-03-30",
+      "date": "2010-07-07",
+      "method": "ratification"
+    },
+    "European Union": {
+      "signature": "2007-03-30",
+      "date": "2010-12-23",
+      "method": "confirmation"
+    },
+    "Fiji": {
+      "signature": "2010-06-02",
+      "date": "2017-06-07",
+      "method": "ratification"
+    },
+    "Finland": {
+      "signature": "2007-03-30",
+      "date": "2016-05-11",
+      "method": "ratification"
+    },
+    "France": {
+      "signature": "2007-03-30",
+      "date": "2010-02-18",
+      "method": "ratification"
+    },
+    "Gabon": {
+      "signature": "2007-03-30",
+      "date": "2007-10-01",
+      "method": "ratification"
+    },
+    "Gambia": {
+      "signature": null,
+      "date": "2015-07-06",
+      "method": "accession"
+    },
+    "Georgia": {
+      "signature": "2009-07-10",
+      "date": "2014-03-13",
+      "method": "ratification"
+    },
+    "Germany": {
+      "signature": "2007-03-30",
+      "date": "2009-02-24",
+      "method": "ratification"
+    },
+    "Ghana": {
+      "signature": "2007-03-30",
+      "date": "2012-07-31",
+      "method": "ratification"
+    },
+    "Greece": {
+      "signature": null,
+      "date": "2000-11-27",
+      "method": "ratification"
+    },
+    "Grenada": {
+      "signature": "2010-07-12",
+      "date": "2014-08-27",
+      "method": "ratification"
+    },
+    "Guatemala<superscript>3</superscript>": {
+      "signature": "2007-03-30",
+      "date": "2009-04-07",
+      "method": "ratification"
+    },
+    "Guinea": {
+      "signature": "2007-05-16",
+      "date": "2008-02-08",
+      "method": "ratification"
+    },
+    "Guinea-Bissau": {
+      "signature": "2013-09-24",
+      "date": "2014-09-24",
+      "method": "ratification"
+    },
+    "Guyana": {
+      "signature": "2007-04-11",
+      "date": "2014-09-10",
+      "method": "ratification"
+    },
+    "Haiti": {
+      "signature": null,
+      "date": "2009-07-23",
+      "method": "accession"
+    },
+    "Honduras": {
+      "signature": "2007-03-30",
+      "date": "2008-04-14",
+      "method": "ratification"
+    },
+    "Hungary": {
+      "signature": "2007-03-30",
+      "date": "2007-07-20",
+      "method": "ratification"
+    },
+    "Iceland": {
+      "signature": "2007-03-30",
+      "date": "2016-09-23",
+      "method": "ratification"
+    },
+    "India": {
+      "signature": "2007-03-30",
+      "date": "2007-10-01",
+      "method": "ratification"
+    },
+    "Indonesia": {
+      "signature": "2007-03-30",
+      "date": "2011-11-30",
+      "method": "ratification"
+    },
+    "Iran (Islamic Republic of)": {
+      "signature": null,
+      "date": "2009-10-23",
+      "method": "accession"
+    },
+    "Iraq": {
+      "signature": null,
+      "date": "2013-03-20",
+      "method": "accession"
+    },
+    "Ireland": {
+      "signature": "2007-03-30",
+      "date": "2018-03-20",
+      "method": "ratification"
+    },
+    "Israel": {
+      "signature": "2007-03-30",
+      "date": "2012-09-28",
+      "method": "ratification"
+    },
+    "Italy": {
+      "signature": "2007-03-30",
+      "date": "2009-05-15",
+      "method": "ratification"
+    },
+    "Jamaica": {
+      "signature": "2007-03-30",
+      "date": "2007-03-30",
+      "method": "ratification"
+    },
+    "Japan": {
+      "signature": "2007-09-28",
+      "date": "2014-01-20",
+      "method": "ratification"
+    },
+    "Jordan": {
+      "signature": "2007-03-30",
+      "date": "2008-03-31",
+      "method": "ratification"
+    },
+    "Kazakhstan": {
+      "signature": "2008-12-11",
+      "date": "2015-04-21",
+      "method": "ratification"
+    },
+    "Kenya": {
+      "signature": "2007-03-30",
+      "date": "2008-05-19",
+      "method": "ratification"
+    },
+    "Kiribati": {
+      "signature": null,
+      "date": "2013-09-27",
+      "method": "accession"
+    },
+    "Kuwait": {
+      "signature": null,
+      "date": "2013-08-22",
+      "method": "accession"
+    },
+    "Kyrgyzstan": {
+      "signature": "2011-09-21",
+      "date": "2019-05-16",
+      "method": "ratification"
+    },
+    "Lao People's Democratic Republic": {
+      "signature": "2008-01-15",
+      "date": "2009-09-25",
+      "method": "ratification"
+    },
+    "Latvia": {
+      "signature": "2008-07-18",
+      "date": "2010-03-01",
+      "method": "ratification"
+    },
+    "Lebanon": {
+      "signature": "2007-06-14",
+      "date": "2025-06-05",
+      "method": "ratification"
+    },
+    "Lesotho": {
+      "signature": null,
+      "date": "2008-12-02",
+      "method": "accession"
+    },
+    "Liberia": {
+      "signature": "2007-03-30",
+      "date": "2012-07-26",
+      "method": "ratification"
+    },
+    "Libya": {
+      "signature": "2008-05-01",
+      "date": "2018-02-13",
+      "method": "ratification"
+    },
+    "Liechtenstein": {
+      "signature": "2020-09-08",
+      "date": "2023-12-18",
+      "method": "ratification"
+    },
+    "Lithuania": {
+      "signature": "2007-03-30",
+      "date": "2010-08-18",
+      "method": "ratification"
+    },
+    "Luxembourg": {
+      "signature": "2007-03-30",
+      "date": "2011-09-26",
+      "method": "ratification"
+    },
+    "Madagascar": {
+      "signature": "2007-09-25",
+      "date": "2015-06-12",
+      "method": "ratification"
+    },
+    "Malawi": {
+      "signature": "2007-09-27",
+      "date": "2009-08-27",
+      "method": "ratification"
+    },
+    "Malaysia": {
+      "signature": "2008-04-08",
+      "date": "2010-07-19",
+      "method": "ratification"
+    },
+    "Maldives": {
+      "signature": "2007-10-02",
+      "date": "2010-04-05",
+      "method": "ratification"
+    },
+    "Mali": {
+      "signature": "2007-05-15",
+      "date": "2008-04-07",
+      "method": "ratification"
+    },
+    "Malta": {
+      "signature": "2007-03-30",
+      "date": "2012-10-10",
+      "method": "ratification"
+    },
+    "Marshall Islands": {
+      "signature": null,
+      "date": "2015-03-17",
+      "method": "accession"
+    },
+    "Mauritania": {
+      "signature": null,
+      "date": "2012-04-03",
+      "method": "accession"
+    },
+    "Mauritius": {
+      "signature": "2007-09-25",
+      "date": "2010-01-08",
+      "method": "ratification"
+    },
+    "Mexico": {
+      "signature": "2007-03-30",
+      "date": "2007-12-17",
+      "method": "ratification"
+    },
+    "Micronesia (Federated States of)": {
+      "signature": "2011-09-23",
+      "date": "2016-12-07",
+      "method": "ratification"
+    },
+    "Monaco": {
+      "signature": "2009-09-23",
+      "date": "2017-09-19",
+      "method": "ratification"
+    },
+    "Mongolia": {
+      "signature": null,
+      "date": "2009-05-13",
+      "method": "accession"
+    },
+    "Montenegro": {
+      "signature": "2007-09-27",
+      "date": "2009-11-02",
+      "method": "ratification"
+    },
+    "Morocco": {
+      "signature": "2007-03-30",
+      "date": "2009-04-08",
+      "method": "ratification"
+    },
+    "Mozambique": {
+      "signature": "2007-03-30",
+      "date": "2012-01-30",
+      "method": "ratification"
+    },
+    "Myanmar": {
+      "signature": null,
+      "date": "2011-12-07",
+      "method": "accession"
+    },
+    "Namibia": {
+      "signature": "2007-04-25",
+      "date": "2007-12-04",
+      "method": "ratification"
+    },
+    "Naoero": {
+      "signature": null,
+      "date": "2012-06-27",
+      "method": "accession"
+    },
+    "Nepal": {
+      "signature": "2008-01-03",
+      "date": "2010-05-07",
+      "method": "ratification"
+    },
+    "Netherlands (Kingdom of the)<superscript>4</superscript>": {
+      "signature": "2007-03-30",
+      "date": "2016-06-14",
+      "method": "ratification"
+    },
+    "New Zealand<superscript>5</superscript>": {
+      "signature": "2007-03-30",
+      "date": "2008-09-25",
+      "method": "ratification"
+    },
+    "Nicaragua": {
+      "signature": "2007-03-30",
+      "date": "2007-12-07",
+      "method": "ratification"
+    },
+    "Niger": {
+      "signature": "2007-03-30",
+      "date": "2008-06-24",
+      "method": "ratification"
+    },
+    "Nigeria": {
+      "signature": "2007-03-30",
+      "date": "2010-09-24",
+      "method": "ratification"
+    },
+    "North Macedonia": {
+      "signature": "2007-03-30",
+      "date": "2011-12-29",
+      "method": "ratification"
+    },
+    "Norway": {
+      "signature": "2007-03-30",
+      "date": "2013-06-03",
+      "method": "ratification"
+    },
+    "Oman": {
+      "signature": "2008-03-17",
+      "date": "2009-01-06",
+      "method": "ratification"
+    },
+    "Pakistan": {
+      "signature": "2008-09-25",
+      "date": "2011-07-05",
+      "method": "ratification"
+    },
+    "Palau": {
+      "signature": "2011-09-20",
+      "date": "2013-06-11",
+      "method": "ratification"
+    },
+    "Panama": {
+      "signature": "2007-03-30",
+      "date": "2007-08-07",
+      "method": "ratification"
+    },
+    "Papua New Guinea": {
+      "signature": "2011-06-02",
+      "date": "2013-09-26",
+      "method": "ratification"
+    },
+    "Paraguay": {
+      "signature": "2007-03-30",
+      "date": "2008-09-03",
+      "method": "ratification"
+    },
+    "Peru": {
+      "signature": "2007-03-30",
+      "date": "2008-01-30",
+      "method": "ratification"
+    },
+    "Philippines": {
+      "signature": "2007-09-25",
+      "date": "2008-04-15",
+      "method": "ratification"
+    },
+    "Poland": {
+      "signature": "2007-03-30",
+      "date": "2012-09-25",
+      "method": "ratification"
+    },
+    "Portugal": {
+      "signature": "2007-03-30",
+      "date": "2009-09-23",
+      "method": "ratification"
+    },
+    "Qatar": {
+      "signature": "2007-07-09",
+      "date": "2008-05-13",
+      "method": "ratification"
+    },
+    "Republic of Korea": {
+      "signature": "2007-03-30",
+      "date": "2008-12-11",
+      "method": "ratification"
+    },
+    "Republic of Moldova": {
+      "signature": "2007-03-30",
+      "date": "2010-09-21",
+      "method": "ratification"
+    },
+    "Romania": {
+      "signature": "2007-09-26",
+      "date": "2011-01-31",
+      "method": "ratification"
+    },
+    "Russian Federation": {
+      "signature": "2008-09-24",
+      "date": "2012-09-25",
+      "method": "ratification"
+    },
+    "Rwanda": {
+      "signature": null,
+      "date": "2008-12-15",
+      "method": "accession"
+    },
+    "Samoa": {
+      "signature": "2014-09-24",
+      "date": "2016-12-02",
+      "method": "ratification"
+    },
+    "San Marino": {
+      "signature": "2007-03-30",
+      "date": "2008-02-22",
+      "method": "ratification"
+    },
+    "Sao Tome and Principe": {
+      "signature": null,
+      "date": "2015-11-05",
+      "method": "accession"
+    },
+    "Saudi Arabia": {
+      "signature": null,
+      "date": "2008-06-24",
+      "method": "accession"
+    },
+    "Senegal": {
+      "signature": "2007-04-25",
+      "date": "2010-09-07",
+      "method": "ratification"
+    },
+    "Serbia": {
+      "signature": "2007-12-17",
+      "date": "2009-07-31",
+      "method": "ratification"
+    },
+    "Seychelles": {
+      "signature": "2007-03-30",
+      "date": "2009-10-02",
+      "method": "ratification"
+    },
+    "Sierra Leone": {
+      "signature": "2007-03-30",
+      "date": "2010-10-04",
+      "method": "ratification"
+    },
+    "Singapore": {
+      "signature": "2012-11-30",
+      "date": "2013-07-18",
+      "method": "ratification"
+    },
+    "Slovakia": {
+      "signature": "2007-09-26",
+      "date": "2010-05-26",
+      "method": "ratification"
+    },
+    "Slovenia": {
+      "signature": "2007-03-30",
+      "date": "2008-04-24",
+      "method": "ratification"
+    },
+    "Solomon Islands": {
+      "signature": "2008-09-23",
+      "date": "2023-06-22",
+      "method": "ratification"
+    },
+    "Somalia": {
+      "signature": "2018-10-02",
+      "date": "2019-08-06",
+      "method": "ratification"
+    },
+    "South Africa": {
+      "signature": "2007-03-30",
+      "date": "2007-11-30",
+      "method": "ratification"
+    },
+    "South Sudan": {
+      "signature": null,
+      "date": "2024-02-05",
+      "method": "accession"
+    },
+    "Spain": {
+      "signature": "2007-03-30",
+      "date": "2007-12-03",
+      "method": "ratification"
+    },
+    "Sri Lanka": {
+      "signature": "2007-03-30",
+      "date": "2016-02-08",
+      "method": "ratification"
+    },
+    "St. Kitts and Nevis": {
+      "signature": "2019-09-27",
+      "date": "2019-10-17",
+      "method": "ratification"
+    },
+    "St. Lucia": {
+      "signature": "2011-09-22",
+      "date": "2020-06-11",
+      "method": "ratification"
+    },
+    "St. Vincent and the Grenadines": {
+      "signature": null,
+      "date": "2010-10-29",
+      "method": "accession"
+    },
+    "State of Palestine": {
+      "signature": null,
+      "date": "2014-04-02",
+      "method": "accession"
+    },
+    "Sudan": {
+      "signature": "2007-03-30",
+      "date": "2009-04-24",
+      "method": "ratification"
+    },
+    "Suriname": {
+      "signature": "2007-03-30",
+      "date": "2017-03-29",
+      "method": "ratification"
+    },
+    "Sweden": {
+      "signature": "2007-03-30",
+      "date": "2008-12-15",
+      "method": "ratification"
+    },
+    "Switzerland": {
+      "signature": null,
+      "date": "2014-04-15",
+      "method": "accession"
+    },
+    "Syrian Arab Republic": {
+      "signature": "2007-03-30",
+      "date": "2009-07-10",
+      "method": "ratification"
+    },
+    "Tajikistan": {
+      "signature": "2018-03-22",
+      "date": null,
+      "method": null
+    },
+    "Thailand": {
+      "signature": "2007-03-30",
+      "date": "2008-07-29",
+      "method": "ratification"
+    },
+    "Timor-Leste": {
+      "signature": null,
+      "date": "2023-01-17",
+      "method": "accession"
+    },
+    "Togo": {
+      "signature": "2008-09-23",
+      "date": "2011-03-01",
+      "method": "ratification"
+    },
+    "Tonga": {
+      "signature": "2007-11-15",
+      "date": "2026-09-04",
+      "method": "ratification"
+    },
+    "Trinidad and Tobago": {
+      "signature": "2007-09-27",
+      "date": "2015-06-25",
+      "method": "ratification"
+    },
+    "Tunisia": {
+      "signature": "2007-03-30",
+      "date": "2008-04-02",
+      "method": "ratification"
+    },
+    "Türkiye": {
+      "signature": "2007-03-30",
+      "date": "2009-09-28",
+      "method": "ratification"
+    },
+    "Turkmenistan": {
+      "signature": null,
+      "date": "2008-09-04",
+      "method": "accession"
+    },
+    "Tuvalu": {
+      "signature": null,
+      "date": "2013-12-18",
+      "method": "accession"
+    },
+    "Uganda": {
+      "signature": "2007-03-30",
+      "date": "2008-09-25",
+      "method": "ratification"
+    },
+    "Ukraine": {
+      "signature": "2008-09-24",
+      "date": "2010-02-04",
+      "method": "ratification"
+    },
+    "United Arab Emirates": {
+      "signature": "2008-02-08",
+      "date": "2010-03-19",
+      "method": "ratification"
+    },
+    "United Kingdom of Great Britain and Northern Ireland<superscript>6</superscript>": {
+      "signature": "2007-03-30",
+      "date": "2009-06-08",
+      "method": "ratification"
+    },
+    "United Republic of Tanzania": {
+      "signature": "2007-03-30",
+      "date": "2009-11-10",
+      "method": "ratification"
+    },
+    "United States of America": {
+      "signature": "2009-07-30",
+      "date": null,
+      "method": null
+    },
+    "Uruguay": {
+      "signature": "2007-04-03",
+      "date": "2009-02-11",
+      "method": "ratification"
+    },
+    "Uzbekistan": {
+      "signature": "2009-02-27",
+      "date": "2021-06-28",
+      "method": "ratification"
+    },
+    "Vanuatu": {
+      "signature": "2007-05-17",
+      "date": "2008-10-23",
+      "method": "ratification"
+    },
+    "Venezuela (Bolivarian Republic of)": {
+      "signature": null,
+      "date": "2013-09-24",
+      "method": "accession"
+    },
+    "Viet Nam": {
+      "signature": "2007-10-22",
+      "date": "2015-02-05",
+      "method": "ratification"
+    },
+    "Yemen": {
+      "signature": "2007-03-30",
+      "date": "2009-03-26",
+      "method": "ratification"
+    },
+    "Zambia": {
+      "signature": "2008-05-09",
+      "date": "2010-02-01",
+      "method": "ratification"
+    },
+    "Zimbabwe": {
+      "signature": null,
+      "date": "2013-09-23",
+      "method": "accession"
+    }
+  },
+  "protocol": {
+    "Afghanistan": {
+      "signature": null,
+      "date": "2012-09-18",
+      "method": "accession"
+    },
+    "Algeria": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Andorra": {
+      "signature": "2007-04-27",
+      "date": "2014-03-11",
+      "method": "ratification"
+    },
+    "Angola": {
+      "signature": null,
+      "date": "2014-05-19",
+      "method": "accession"
+    },
+    "Antigua and Barbuda": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Argentina": {
+      "signature": "2007-03-30",
+      "date": "2008-09-02",
+      "method": "ratification"
+    },
+    "Armenia": {
+      "signature": "2007-03-30",
+      "date": "2022-12-26",
+      "method": "ratification"
+    },
+    "Australia": {
+      "signature": null,
+      "date": "2009-08-21",
+      "method": "accession"
+    },
+    "Austria": {
+      "signature": "2007-03-30",
+      "date": "2008-09-26",
+      "method": "ratification"
+    },
+    "Azerbaijan": {
+      "signature": "2008-01-09",
+      "date": "2009-01-28",
+      "method": "ratification"
+    },
+    "Bangladesh": {
+      "signature": null,
+      "date": "2008-05-12",
+      "method": "accession"
+    },
+    "Belgium": {
+      "signature": "2007-03-30",
+      "date": "2009-07-02",
+      "method": "ratification"
+    },
+    "Benin": {
+      "signature": "2008-02-08",
+      "date": "2012-07-05",
+      "method": "ratification"
+    },
+    "Bolivia (Plurinational State of)<superscript>1</superscript>": {
+      "signature": "2007-08-13",
+      "date": "2009-11-16",
+      "method": "ratification"
+    },
+    "Bosnia and Herzegovina": {
+      "signature": "2009-07-29",
+      "date": "2010-03-12",
+      "method": "ratification"
+    },
+    "Brazil": {
+      "signature": "2007-03-30",
+      "date": "2008-08-01",
+      "method": "ratification"
+    },
+    "Bulgaria": {
+      "signature": "2008-12-18",
+      "date": null,
+      "method": null
+    },
+    "Burkina Faso": {
+      "signature": "2007-05-23",
+      "date": "2009-07-23",
+      "method": "ratification"
+    },
+    "Burundi": {
+      "signature": "2007-04-26",
+      "date": "2014-05-22",
+      "method": "ratification"
+    },
+    "Cambodia": {
+      "signature": "2007-10-01",
+      "date": null,
+      "method": null
+    },
+    "Cameroon": {
+      "signature": "2008-10-01",
+      "date": null,
+      "method": null
+    },
+    "Canada": {
+      "signature": null,
+      "date": "2018-12-03",
+      "method": "accession"
+    },
+    "Central African Republic": {
+      "signature": "2007-05-09",
+      "date": "2016-10-11",
+      "method": "ratification"
+    },
+    "Chad": {
+      "signature": "2012-09-26",
+      "date": null,
+      "method": null
+    },
+    "Chile": {
+      "signature": "2007-03-30",
+      "date": "2008-07-29",
+      "method": "ratification"
+    },
+    "Congo": {
+      "signature": "2007-03-30",
+      "date": "2014-09-02",
+      "method": "ratification"
+    },
+    "Cook Islands": {
+      "signature": null,
+      "date": "2009-05-08",
+      "method": "accession"
+    },
+    "Costa Rica": {
+      "signature": "2007-03-30",
+      "date": "2008-10-01",
+      "method": "ratification"
+    },
+    "Côte d'Ivoire": {
+      "signature": "2007-06-07",
+      "date": "2026-06-12",
+      "method": "ratification"
+    },
+    "Croatia": {
+      "signature": "2007-03-30",
+      "date": "2007-08-15",
+      "method": "ratification"
+    },
+    "Cyprus": {
+      "signature": "2007-03-30",
+      "date": "2011-06-27",
+      "method": "ratification"
+    },
+    "Czech Republic": {
+      "signature": "2007-03-30",
+      "date": "2021-08-24",
+      "method": "ratification"
+    },
+    "Democratic Republic of the Congo": {
+      "signature": null,
+      "date": "2015-09-30",
+      "method": "accession"
+    },
+    "Denmark<superscript>2</superscript>": {
+      "signature": null,
+      "date": "2014-09-23",
+      "method": "accession"
+    },
+    "Djibouti": {
+      "signature": null,
+      "date": "2012-06-18",
+      "method": "accession"
+    },
+    "Dominica": {
+      "signature": null,
+      "date": "2012-10-01",
+      "method": "accession"
+    },
+    "Dominican Republic": {
+      "signature": "2007-03-30",
+      "date": "2009-08-18",
+      "method": "ratification"
+    },
+    "Ecuador": {
+      "signature": "2007-03-30",
+      "date": "2008-04-03",
+      "method": "ratification"
+    },
+    "El Salvador": {
+      "signature": "2007-03-30",
+      "date": "2007-12-14",
+      "method": "ratification"
+    },
+    "Estonia": {
+      "signature": null,
+      "date": "2012-05-30",
+      "method": "accession"
+    },
+    "Eswatini": {
+      "signature": "2007-09-25",
+      "date": "2012-09-24",
+      "method": "ratification"
+    },
+    "Fiji": {
+      "signature": "2010-06-02",
+      "date": null,
+      "method": null
+    },
+    "Finland": {
+      "signature": "2007-03-30",
+      "date": "2016-05-11",
+      "method": "ratification"
+    },
+    "France": {
+      "signature": "2008-09-23",
+      "date": "2010-02-18",
+      "method": "ratification"
+    },
+    "Gabon": {
+      "signature": "2007-09-25",
+      "date": "2014-06-26",
+      "method": "ratification"
+    },
+    "Gambia": {
+      "signature": null,
+      "date": "2015-07-06",
+      "method": "accession"
+    },
+    "Georgia": {
+      "signature": "2009-07-10",
+      "date": "2021-04-12",
+      "method": "ratification"
+    },
+    "Germany": {
+      "signature": "2007-03-30",
+      "date": "2009-02-24",
+      "method": "ratification"
+    },
+    "Ghana": {
+      "signature": "2007-03-30",
+      "date": "2012-07-31",
+      "method": "ratification"
+    },
+    "Greece": {
+      "signature": "2010-09-27",
+      "date": "2012-05-31",
+      "method": "ratification"
+    },
+    "Guatemala": {
+      "signature": "2007-03-30",
+      "date": "2009-04-07",
+      "method": "ratification"
+    },
+    "Guinea": {
+      "signature": "2007-08-31",
+      "date": "2008-02-08",
+      "method": "ratification"
+    },
+    "Guinea-Bissau": {
+      "signature": "2013-09-24",
+      "date": "2018-10-22",
+      "method": "ratification"
+    },
+    "Haiti": {
+      "signature": null,
+      "date": "2009-07-23",
+      "method": "accession"
+    },
+    "Honduras": {
+      "signature": "2007-08-23",
+      "date": "2010-08-16",
+      "method": "ratification"
+    },
+    "Hungary": {
+      "signature": "2007-03-30",
+      "date": "2007-07-20",
+      "method": "ratification"
+    },
+    "Iceland": {
+      "signature": "2007-03-30",
+      "date": "2026-05-21",
+      "method": "ratification"
+    },
+    "Ireland": {
+      "signature": null,
+      "date": "2024-10-31",
+      "method": "accession"
+    },
+    "Italy": {
+      "signature": "2007-03-30",
+      "date": "2009-05-15",
+      "method": "ratification"
+    },
+    "Jamaica": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Jordan": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Kazakhstan": {
+      "signature": "2008-12-11",
+      "date": "2023-07-13",
+      "method": "ratification"
+    },
+    "Latvia": {
+      "signature": "2010-01-22",
+      "date": "2010-08-31",
+      "method": "ratification"
+    },
+    "Lebanon": {
+      "signature": "2007-06-14",
+      "date": "2025-06-05",
+      "method": "ratification"
+    },
+    "Liberia": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Lithuania": {
+      "signature": "2007-03-30",
+      "date": "2010-08-18",
+      "method": "ratification"
+    },
+    "Luxembourg": {
+      "signature": "2007-03-30",
+      "date": "2011-09-26",
+      "method": "ratification"
+    },
+    "Madagascar": {
+      "signature": "2007-09-25",
+      "date": null,
+      "method": null
+    },
+    "Mali": {
+      "signature": "2007-05-15",
+      "date": "2008-04-07",
+      "method": "ratification"
+    },
+    "Malta": {
+      "signature": "2007-03-30",
+      "date": "2012-10-10",
+      "method": "ratification"
+    },
+    "Mauritania": {
+      "signature": null,
+      "date": "2012-04-03",
+      "method": "accession"
+    },
+    "Mauritius": {
+      "signature": "2007-09-25",
+      "date": null,
+      "method": null
+    },
+    "Mexico": {
+      "signature": "2007-03-30",
+      "date": "2007-12-17",
+      "method": "ratification"
+    },
+    "Monaco": {
+      "signature": "2019-06-27",
+      "date": "2019-06-27",
+      "method": "ratification"
+    },
+    "Mongolia": {
+      "signature": null,
+      "date": "2009-05-13",
+      "method": "accession"
+    },
+    "Montenegro": {
+      "signature": "2007-09-27",
+      "date": "2009-11-02",
+      "method": "ratification"
+    },
+    "Morocco": {
+      "signature": null,
+      "date": "2009-04-08",
+      "method": "accession"
+    },
+    "Mozambique": {
+      "signature": null,
+      "date": "2012-01-30",
+      "method": "accession"
+    },
+    "Namibia": {
+      "signature": "2007-04-25",
+      "date": "2007-12-04",
+      "method": "ratification"
+    },
+    "Nepal": {
+      "signature": "2008-01-03",
+      "date": "2010-05-07",
+      "method": "ratification"
+    },
+    "Netherlands (Kingdom of the)": {
+      "signature": "2026-01-27",
+      "date": null,
+      "method": null
+    },
+    "New Zealand<superscript>3</superscript>": {
+      "signature": null,
+      "date": "2016-10-04",
+      "method": "accession"
+    },
+    "Nicaragua": {
+      "signature": "2008-10-21",
+      "date": "2010-02-02",
+      "method": "ratification"
+    },
+    "Niger": {
+      "signature": "2007-08-02",
+      "date": "2008-06-24",
+      "method": "ratification"
+    },
+    "Nigeria": {
+      "signature": "2007-03-30",
+      "date": "2010-09-24",
+      "method": "ratification"
+    },
+    "North Macedonia": {
+      "signature": "2009-07-29",
+      "date": "2011-12-29",
+      "method": "ratification"
+    },
+    "Palau": {
+      "signature": null,
+      "date": "2013-06-11",
+      "method": "accession"
+    },
+    "Panama": {
+      "signature": "2007-03-30",
+      "date": "2007-08-07",
+      "method": "ratification"
+    },
+    "Paraguay": {
+      "signature": "2007-03-30",
+      "date": "2008-09-03",
+      "method": "ratification"
+    },
+    "Peru": {
+      "signature": "2007-03-30",
+      "date": "2008-01-30",
+      "method": "ratification"
+    },
+    "Portugal": {
+      "signature": "2007-03-30",
+      "date": "2009-09-23",
+      "method": "ratification"
+    },
+    "Qatar": {
+      "signature": "2007-07-09",
+      "date": null,
+      "method": null
+    },
+    "Republic of Korea": {
+      "signature": null,
+      "date": "2022-12-15",
+      "method": "accession"
+    },
+    "Republic of Moldova": {
+      "signature": "2018-09-27",
+      "date": "2022-11-15",
+      "method": "ratification"
+    },
+    "Romania": {
+      "signature": "2008-09-25",
+      "date": null,
+      "method": null
+    },
+    "Rwanda": {
+      "signature": null,
+      "date": "2008-12-15",
+      "method": "accession"
+    },
+    "San Marino": {
+      "signature": "2007-03-30",
+      "date": "2008-02-22",
+      "method": "ratification"
+    },
+    "Sao Tome and Principe": {
+      "signature": null,
+      "date": "2021-05-26",
+      "method": "accession"
+    },
+    "Saudi Arabia": {
+      "signature": null,
+      "date": "2008-06-24",
+      "method": "accession"
+    },
+    "Senegal": {
+      "signature": "2007-04-25",
+      "date": null,
+      "method": null
+    },
+    "Serbia": {
+      "signature": "2007-12-17",
+      "date": "2009-07-31",
+      "method": "ratification"
+    },
+    "Seychelles": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Sierra Leone": {
+      "signature": "2007-03-30",
+      "date": null,
+      "method": null
+    },
+    "Slovakia": {
+      "signature": "2007-09-26",
+      "date": "2010-05-26",
+      "method": "ratification"
+    },
+    "Slovenia": {
+      "signature": "2007-03-30",
+      "date": "2008-04-24",
+      "method": "ratification"
+    },
+    "Solomon Islands": {
+      "signature": "2009-09-24",
+      "date": null,
+      "method": null
+    },
+    "South Africa": {
+      "signature": "2007-03-30",
+      "date": "2007-11-30",
+      "method": "ratification"
+    },
+    "South Sudan": {
+      "signature": null,
+      "date": "2024-02-05",
+      "method": "accession"
+    },
+    "Spain": {
+      "signature": "2007-03-30",
+      "date": "2007-12-03",
+      "method": "ratification"
+    },
+    "St. Lucia": {
+      "signature": null,
+      "date": "2020-06-11",
+      "method": "accession"
+    },
+    "St. Vincent and the Grenadines": {
+      "signature": null,
+      "date": "2010-10-29",
+      "method": "accession"
+    },
+    "State of Palestine": {
+      "signature": null,
+      "date": "2019-04-10",
+      "method": "accession"
+    },
+    "Sudan": {
+      "signature": null,
+      "date": "2009-04-24",
+      "method": "accession"
+    },
+    "Sweden": {
+      "signature": "2007-03-30",
+      "date": "2008-12-15",
+      "method": "ratification"
+    },
+    "Syrian Arab Republic": {
+      "signature": null,
+      "date": "2009-07-10",
+      "method": "accession"
+    },
+    "Thailand": {
+      "signature": null,
+      "date": "2016-09-02",
+      "method": "accession"
+    },
+    "Timor-Leste": {
+      "signature": null,
+      "date": "2023-02-07",
+      "method": "accession"
+    },
+    "Togo": {
+      "signature": "2008-09-23",
+      "date": "2011-03-01",
+      "method": "ratification"
+    },
+    "Tunisia": {
+      "signature": "2007-03-30",
+      "date": "2008-04-02",
+      "method": "ratification"
+    },
+    "Türkiye": {
+      "signature": "2009-09-28",
+      "date": "2015-03-26",
+      "method": "ratification"
+    },
+    "Turkmenistan": {
+      "signature": null,
+      "date": "2010-11-10",
+      "method": "accession"
+    },
+    "Uganda": {
+      "signature": "2007-03-30",
+      "date": "2008-09-25",
+      "method": "ratification"
+    },
+    "Ukraine": {
+      "signature": "2008-09-24",
+      "date": "2010-02-04",
+      "method": "ratification"
+    },
+    "United Arab Emirates": {
+      "signature": "2008-02-12",
+      "date": null,
+      "method": null
+    },
+    "United Kingdom of Great Britain and Northern Ireland": {
+      "signature": "2009-02-26",
+      "date": "2009-08-07",
+      "method": "ratification"
+    },
+    "United Republic of Tanzania": {
+      "signature": "2008-09-29",
+      "date": "2009-11-10",
+      "method": "ratification"
+    },
+    "Uruguay": {
+      "signature": null,
+      "date": "2011-10-28",
+      "method": "accession"
+    },
+    "Venezuela (Bolivarian Republic of)": {
+      "signature": null,
+      "date": "2013-09-24",
+      "method": "accession"
+    },
+    "Yemen": {
+      "signature": "2007-04-11",
+      "date": "2009-03-26",
+      "method": "ratification"
+    },
+    "Zambia": {
+      "signature": "2008-09-29",
+      "date": null,
+      "method": null
+    },
+    "Zimbabwe": {
+      "signature": null,
+      "date": "2013-09-23",
+      "method": "accession"
+    }
+  }
+}
