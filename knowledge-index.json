@@ -941,6 +941,96 @@
       "year": "",
       "page": "knowledge-library.html",
       "reviewed": "2026-12-14"
+    },
+    {
+      "id": "jahiz",
+      "title": "البرصان والعرجان والعميان والحولان",
+      "body": "أبو عثمان الجاحظ؛ نص تراثي موثق في فهرس المكتبة المركزية بجامعة بغداد. يُعرض العنوان الأصلي لأغراض التوثيق التاريخي، وليس نموذجًا معاصرًا للمصطلحات أو الحقوق.",
+      "source": "https://lib.uobaghdad.edu.iq/cgi-bin/koha/opac-detail.pl?biblionumber=313400",
+      "kind": "تراث — فهرس جامعي",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "psychology-abbas",
+      "title": "الإعاقة من منظور السيكولوجي والاجتماعي",
+      "body": "آذار عبد اللطيف عباس؛ هذا هو العنوان الموثق في الفهرس الجامعي، لا عنوان «سيكولوجية الإعاقة» المختصر في المقترحات. يُقرأ بوصفه مرجعًا تربويًا واجتماعيًا.",
+      "source": "https://bucllshs.univ-temouchent.edu.dz/opac_css/index.php?id=1719&lvl=notice_display",
+      "kind": "كتاب — فهرس جامعي",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "inclusion-yazori",
+      "title": "دمج ذوي الاحتياجات الخاصة في ضوء التوجهات العالمية المعاصرة",
+      "body": "يثبت فهرس دار اليازوري عنوان الكتاب وينسبه إلى طارق عبد الرؤف محمد عامر، خلافًا للاسم الوارد في المقترحات. لا تُنسب هذه الطبعة إلى سهير محمد سلامة شاش دون سند آخر.",
+      "source": "https://yazori.com/books/%D8%AF%D9%85%D8%AC-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9-%D9%81%D9%8A-%D8%B6%D9%88%D8%A1-%D8%A7%D9%84%D8%AA%D9%88%D8%AC/",
+      "kind": "كتاب — فهرس ناشر",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "afrpd",
+      "title": "المنتدى العربي لحقوق الأشخاص ذوي الإعاقة AFRPD",
+      "body": "يثبت الاتحاد اللبناني للأشخاص ذوي الإعاقة الحركية أنه عضو مؤسس، وأن المنتدى مسجل في لبنان وتستضيفه المؤسسة. لا نجزم بعدد أعضائه الحالي أو بتصنيفه الحوكمي دون النظام الأساسي.",
+      "source": "https://lupd-lb.org/en/about/partnerships/",
+      "kind": "شبكات عربية وإقليمية",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "dpi",
+      "title": "المنظمة الدولية للأشخاص ذوي الإعاقة DPI",
+      "body": "شبكة دولية عبر الإعاقات؛ يؤكد سجل المجتمع المدني للأمم المتحدة هويتها. لا يدل هذا السجل وحده على نشاط المكتب العربي أو عضويته الحالية.",
+      "source": "https://esango.un.org/civilsociety/showProfileDetail.do?method=showProfileDetails&profileCode=815",
+      "kind": "شبكات دولية — سجل مؤسسي",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "arab-sport",
+      "title": "الاتحاد العربي لرياضة الأشخاص ذوي الإعاقة",
+      "body": "اتحاد رياضي إقليمي يصف نفسه بمظلة للجان البارالمبية الوطنية العربية. يُصنف جهة رياضية متخصصة، لا منظمة تمثيل حقوقي بالضرورة.",
+      "source": "https://arab-sfpd.org/",
+      "kind": "اتحادات رياضية متخصصة",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "gulf-autism",
+      "title": "الرابطة الخليجية للتوحد",
+      "body": "هيئة خليجية مهنية غير ربحية؛ يذكر موقعها تأسيسها عام 2002 وتبادل الخبرات في مجالات التوحد والتأهيل. لا تُصنف تلقائيًا ضمن OPDs.",
+      "source": "https://www.gulfautism.net/Default.aspx?tabid=40",
+      "kind": "جهات مهنية وأسرية",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "ri",
+      "title": "Rehabilitation International — التأهيل الدولي",
+      "body": "شبكة دولية تأسست عام 1922، تضم أشخاصًا ذوي إعاقة ومقدمي خدمات وجهات حكومية وباحثين ومناصرين؛ تصنيفها هنا شبكة متعددة الأطراف.",
+      "source": "https://www.riglobal.org/about/",
+      "kind": "جهات مهنية وتنموية",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "msif",
+      "title": "الاتحاد الدولي للتصلب المتعدد MSIF",
+      "body": "ثبتت هويته في سجل الشركات البريطاني؛ لا نجزم من هذا السجل باستيفائه معايير المنظمات التي يقودها الأشخاص ذوو الإعاقة.",
+      "source": "https://find-and-update.company-information.service.gov.uk/company/05088553",
+      "kind": "جهات متخصصة — سجل مؤسسي",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "gnypwd",
+      "title": "الشبكة العالمية للشباب ذوي الإعاقة GNYPWD",
+      "body": "ترد الشبكة في تقرير الأمم المتحدة عن المشاركة الهادفة للشباب ذوي الإعاقة؛ هذه إحالة وثائقية للتأسيس، وليست إثباتًا لقيادة الشبكة أو نشاطها الحالي.",
+      "source": "https://www.un.org/youthaffairs/sites/default/files/2024-12/Believe%20in%20Better%20Shaping%20the%20future%20through%20the%20meaningful%20engagement%20of%20young%20persons%20with%20disabilities_EN.pdf",
+      "kind": "شبكات شبابية — إحالة أممية",
+      "page": "organizations.html",
+      "reviewed": "2026-12-14"
     }
   ]
 }
