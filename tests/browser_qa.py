@@ -60,6 +60,32 @@ try:
             page.locator(".hq-close").click()
             check("HAQQI closes",not page.locator("#haqqi-float").is_visible())
             page.close()
+        # Regression: portrait plus Arabic biography plus Latin signature at intermediate widths and enlarged text.
+        # A controlled portrait response ensures the portrait occupies real layout space even if its remote host is unavailable.
+        for width,scale in [(320,1),(390,1),(480,1),(540,1),(620,1),(760,1),(900,1),(1440,1),(320,2),(390,2),(480,2),(620,2),(900,2),(1440,2)]:
+            page=browser.new_page(viewport={"width":width,"height":900})
+            page.on("pageerror",lambda err: errors.append(str(err)))
+            page.route("https://www.absi.ly/assets/uploads/**",lambda route: route.fulfill(status=200,content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="72" height="72" fill="#8096aa"/></svg>'))
+            page.goto(base+"index.html",wait_until="domcontentloaded")
+            dismiss=page.locator("#pn-dismiss")
+            if dismiss.is_visible(): dismiss.click()
+            if scale==2:
+                page.evaluate("document.documentElement.style.fontSize=(parseFloat(getComputedStyle(document.documentElement).fontSize)*2)+'px'")
+            footer=page.locator(".rights-footer.rf-v2")
+            footer.scroll_into_view_if_needed()
+            page.locator(".rf-editor-profile img").wait_for(state="visible")
+            page.wait_for_timeout(100)
+            result=footer.evaluate("""e=>{
+                const p=e.querySelector('.rf-editor-profile'), i=e.querySelector('.rf-founder-info'), s=e.querySelector('.rf-founder-signature'), h=i.querySelector('h3');
+                const ir=i.getBoundingClientRect(), pr=p.getBoundingClientRect(), sr=s.getBoundingClientRect(), hr=h.getBoundingClientRect();
+                const t=h.firstChild, words=t.textContent.matchAll(/\\S+/g);
+                const intact=[...words].every(w=>{const r=document.createRange();r.setStart(t,w.index);r.setEnd(t,w.index+w[0].length);return r.getClientRects().length===1});
+                return {below:sr.top>=pr.bottom-1,width:ir.width>=Math.min(pr.width*0.65,180),intact,overflow:e.scrollWidth<=e.clientWidth+2,headingOverflow:h.scrollWidth<=h.clientWidth+2}
+            }""")
+            check(f"footer reflow {width}px {scale*100}% signature below and biography readable",result["below"] and result["width"] and result["intact"] and result["overflow"] and result["headingOverflow"])
+            if (width,scale) in [(480,1),(620,1),(390,2),(1440,1)]:
+                footer.screenshot(path=str(shots/f"footer-reflow-{width}-{scale*100}.png"),timeout=15000,style=".rights-header{visibility:hidden!important} #haqqi-launch,#back-to-top{visibility:hidden!important}")
+            page.close()
         browser.close()
     check("no JS page errors",not errors)
     print(json.dumps({"checks":checks,"js_errors":errors},ensure_ascii=False),flush=True)

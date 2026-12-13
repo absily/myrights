@@ -124,3 +124,37 @@ html{scroll-padding-top:var(--rh-header-offset,160px)!important}
 
 /* Reserve the last line above persistent floating controls at page end. */
 @media screen and (min-width:761px){.rf-v2 .rf-bottom{padding-bottom:68px}}
+
+/* Footer revision 10: no competing Arabic and Latin biography columns.
+   The founder always has the full width of its own block. */
+.rf-v2 .rf-inner{container-type:inline-size;container-name:rf-content}
+.rf-v2 .rf-top{align-items:start}
+.rf-v2 .rf-founder{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;gap:8px;min-width:0}
+.rf-v2 .rf-editor-profile{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;width:100%;min-width:0}
+.rf-v2 .rf-founder-info{flex:1 1 14em;min-width:min(100%,14em);max-width:100%;overflow-wrap:normal;word-break:normal}
+.rf-v2 .rf-founder-info h3,.rf-v2 .rf-founder-info p{white-space:normal;word-break:normal;overflow-wrap:normal;max-width:100%}
+.rf-v2 .rf-founder-info h3{line-height:1.55}
+.rf-v2 .rf-founder-info a{display:inline-flex;flex-wrap:wrap;max-width:100%;overflow-wrap:normal;word-break:normal}
+.rf-v2 .rf-founder-signature{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0 16px;width:100%;min-width:0;padding-top:4px;border-top:1px solid #ffffff24;direction:ltr;text-align:left;justify-self:stretch}
+.rf-v2 .rf-founder-signature strong{max-width:100%;overflow-wrap:normal;word-break:normal}
+.rf-v2 .rf-founder-signature a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.rf-v2 .rf-brand-block{flex-wrap:wrap}
+.rf-v2 .rf-brand-block>div{flex:1 1 12em;min-width:min(100%,12em)}
+.rf-v2 .rf-site-logo{max-width:100%}
+@container rf-content (max-width: 58rem){
+ .rf-v2 .rf-top{grid-template-columns:minmax(0,1fr);gap:20px}
+ .rf-v2 .rf-founder{border-inline-start:0;border-top:1px solid #ffffff24;padding:18px 0 0}
+ .rf-v2 .rf-brand-block{flex-direction:row;align-items:center}
+ .rf-v2 .rf-site-logo{flex:0 1 180px}
+}
+@container rf-content (max-width: 45rem){
+ .rf-v2 .rf-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container rf-content (max-width: 19rem){
+ .rf-v2 .rf-directory{grid-template-columns:minmax(0,1fr)}
+ .rf-v2 .rf-brand-block{flex-direction:column;align-items:flex-start}
+ .rf-v2 .rf-brand-block>div{flex:auto;min-width:0}
+ .rf-v2 .rf-editor-profile{display:block}
+ .rf-v2 .rf-editor-profile>img,.rf-v2 .rf-editor-profile>.rf-photo-trigger{margin-bottom:10px!important}
+ .rf-v2 .rf-founder-info{width:100%;min-width:0}
+}
