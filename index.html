@@ -24,6 +24,21 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
 footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.credit{font-size:.78rem;color:#344f68}.credit strong{display:block;font-size:1.03rem;color:var(--ink)}.credit span[lang=en]{display:block;font-weight:600;direction:ltr;text-align:right}.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.86rem;direction:ltr}.links a{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:720px){header,main,footer{width:calc(100% - 36px)}header{padding-block:20px;gap:10px}main{grid-template-columns:1fr;padding-block:45px 30px;gap:15px}.art{max-width:220px;grid-row:2}h1{font-size:clamp(2.05rem,8vw,3.3rem)}footer{gap:6px}.motto{font-size:.78rem}}
 @media(forced-colors:active){.art{display:none}.contact a{border:2px solid LinkText}}
+
+/* Animated domain signature — pre-launch only */
+.domain-signature{margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.domain-mark{position:relative;display:inline-block;max-width:100%;direction:ltr;unicode-bidi:isolate;font-family:"Cairo",Tahoma,Arial,sans-serif;font-size:clamp(2rem,5vw,3.7rem);font-weight:900;line-height:1.25;letter-spacing:-.04em;color:#10365a;padding-block:3px 10px}
+.domain-mark::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,#07598f 0%,#b98a43 100%);transform-origin:left center}
+.domain-motion{font:inherit;font-size:.76rem;color:#344f68;background:transparent;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:5px 10px;cursor:pointer}
+.domain-motion:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.domain-mark.is-animated{animation:domain-reveal 4.2s cubic-bezier(.2,.7,.25,1) both}
+.domain-mark.is-animated::after{animation:domain-line 4.2s ease both}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){.domain-mark.is-animated{background:linear-gradient(105deg,#10365a 0%,#10365a 30%,#926522 48%,#07598f 58%,#10365a 76%,#10365a 100%);background-size:260% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
+@keyframes domain-reveal{0%{opacity:.72;transform:translateY(6px);background-position:100% 50%}18%{opacity:1;transform:translateY(0)}80%,100%{opacity:1;transform:translateY(0);background-position:0% 50%}}
+@keyframes domain-line{0%{transform:scaleX(.12)}40%,100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.domain-mark,.domain-mark::after{animation:none!important;transform:none!important;opacity:1!important}.domain-mark.is-animated{background:none;color:#10365a;-webkit-text-fill-color:currentColor}.domain-motion{display:none!important}}
+@media(forced-colors:active){.domain-mark.is-animated{background:none;color:CanvasText;-webkit-text-fill-color:currentColor}.domain-mark::after{background:CanvasText}}
+
 </style>
 </head>
 <body>
@@ -35,6 +50,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 <section aria-labelledby="headline">
 <p class="eyebrow">مبادرة معرفية وحقوقية عربية مستقلة</p>
 <h1 id="headline">قريبًا ستكون المنصة متاحة للجميع.</h1>
+<div class="domain-signature"><bdi class="domain-mark" dir="ltr" lang="en">myrights.ly</bdi><button type="button" class="domain-motion" hidden>إيقاف الحركة</button></div>
 <p class="lead">منصة عربية تجمع المعرفة الحقوقية والقانونية والتقنية، من أجل مجتمع أكثر إتاحة ومشاركة للأشخاص ذوي الإعاقة.</p>
 <p class="principle">المعرفة حق، والوصول إليها حق أيضًا.</p>
 <div class="contact"><p>للتواصل بشأن التعاون والشراكات ودعم تطوير المنصة:</p><a href="mailto:me@absi.ly">تواصل معنا</a></div>
@@ -58,5 +74,8 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 <div class="credit">تأسيس وإشراف وتصميم<strong>عبدالسلام شليبك</strong><span lang="en">Abdusalam Shlebak</span></div>
 <div class="links"><a href="https://www.absi.cc/">absi.cc</a><span aria-hidden="true">|</span><a href="https://www.absi.ly/">absi.ly</a><span aria-hidden="true">|</span><a href="https://www.facebook.com/absily/" aria-label="حساب عبدالسلام شليبك على فيسبوك">@absily</a></div>
 </footer>
+<script>
+(()=>{const mark=document.querySelector('.domain-mark'),button=document.querySelector('.domain-motion');if(!mark||!button)return;const pref=window.matchMedia('(prefers-reduced-motion: reduce)');function stop(){mark.classList.remove('is-animated');button.textContent='إعادة الحركة'}function play(){if(pref.matches)return;mark.classList.remove('is-animated');void mark.offsetWidth;mark.classList.add('is-animated');button.textContent='إيقاف الحركة'}function sync(){button.hidden=pref.matches;if(pref.matches)stop();else play()}mark.addEventListener('animationend',e=>{if(e.animationName==='domain-reveal')stop()});button.addEventListener('click',()=>mark.classList.contains('is-animated')?stop():play());if(pref.addEventListener)pref.addEventListener('change',sync);sync()})();
+</script>
 </body></html>
 <!-- Pre-launch page redeployment -->
