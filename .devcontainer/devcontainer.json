@@ -1,0 +1,14 @@
+{
+  "name": "MY RIGHTS — Private preview",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "MY RIGHTS — Preview",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start-preview.sh"
+}
