@@ -121,3 +121,6 @@ html{scroll-padding-top:var(--rh-header-offset,160px)!important}
 @media(max-width:760px){.rf-v2 .rf-top{grid-template-columns:minmax(0,1fr);gap:20px}.rf-v2 .rf-brand-block{flex-direction:row;align-items:center}.rf-v2 .rf-site-logo{flex:0 1 150px}.rf-v2 .rf-founder{border-inline-start:0;border-top:1px solid #ffffff24;padding:18px 0 0;flex-direction:row;align-items:center;flex-wrap:wrap}.rf-v2 .rf-founder-signature{flex:1 1 160px;flex-direction:column;align-items:flex-start}.rf-v2 .rf-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}.rf-v2 .rf-bottom{padding-bottom:78px}}
 @media(max-width:420px){.rf-v2 .rf-brand-block{flex-direction:column;align-items:flex-start}.rf-v2 .rf-site-logo{flex:0 0 auto}.rf-v2 .rf-founder{display:block}.rf-v2 .rf-founder-signature{flex-direction:row;align-items:center;gap:0 12px}.rf-v2 .rf-group h3{font-size:.86rem}.rf-v2 .rf-group a{font-size:.8rem}.rf-v2 .rf-service nav{gap:0 16px}.rf-v2 .rf-bottom{flex-direction:column}}
 @media print{.rights-footer.rf-v2{display:none!important}}
+
+/* Reserve the last line above persistent floating controls at page end. */
+@media screen and (min-width:761px){.rf-v2 .rf-bottom{padding-bottom:68px}}

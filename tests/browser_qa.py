@@ -27,9 +27,13 @@ try:
                 check(f"{viewport['width']} {f.name} footer responsive columns",footer.locator(".rf-directory").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")== (4 if viewport["width"]>760 else 2))
                 check(f"{viewport['width']} {f.name} footer within viewport",footer.evaluate("(e) => e.scrollWidth <= e.clientWidth+2"))
                 if f.name in ["index.html","monitoring.html","committee.html","knowledge-library.html","organizations.html"]:
+                    dismiss=page.locator("#pn-dismiss")
+                    if dismiss.is_visible():
+                        dismiss.click()
                     footer.scroll_into_view_if_needed()
                     page.wait_for_timeout(200)
-                    footer.screenshot(path=str(shots/f"{viewport['width']}-{f.stem}-footer.png"),timeout=15000)
+                    # Isolate the actual rendered footer from sticky header and floating widgets for the design review.
+                    footer.screenshot(path=str(shots/f"{viewport['width']}-{f.stem}-footer.png"),timeout=15000,style=".rights-header{visibility:hidden!important} #haqqi-launch,#back-to-top{visibility:hidden!important}")
             page.goto(base+"monitoring.html")
             page.locator("#k-search").fill("ليبيا")
             check("monitoring filter Libya",page.locator("#countries .k-record:visible").count()==1)
@@ -43,6 +47,9 @@ try:
             page.locator("#reader").wait_for(state="visible",timeout=15000)
             check("article 19 deep link","19" in page.locator("#reader-title").inner_text())
             page.goto(base+"index.html")
+            page.evaluate("localStorage.removeItem('rights-privacy-v1')")
+            page.reload(wait_until="domcontentloaded")
+            page.locator("#rights-privacy-notice").wait_for(state="visible")
             page.locator("#haqqi-launch").click()
             frame=page.frame_locator("#haqqi-float iframe")
             frame.locator("#q").fill("التعليق العام رقم 5")
