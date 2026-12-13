@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "method": "فهرس أولي؛ عناوين وملخصات تحريرية وإحالات رسمية، لا نصوص كاملة",
   "records": [
     {
@@ -224,199 +224,221 @@
       "page": "monitoring.html",
       "id": "country-lby",
       "title": "ليبيا — رصد الاتفاقية",
-      "body": "تقرير أولي متأخر وفق السجل الأممي المتاح. الموعد المسجل للتقرير الأولي 2020-03-13. السجل المتاح يصنفه Overdue report؛ لا يثبت هذا وحده حالة تنفيذ جميع الحقوق. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2018-02-13.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBY&Lang=AR",
+      "body": "تقرير أولي متأخر. الموعد 2020-03-13؛ السجل يصفه بالمتأخر، ويحدد سبتمبر 2030 موعدًا متوقعًا لقائمة المسائل إذا لم يقدم بحلول ديسمبر 2029. تاريخ إيداع الصك: 2018-02-13.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=LBY&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-dza",
       "title": "الجزائر — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-12-04.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DZA&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. التقرير الأولي قدم في 2015، والملاحظات الختامية في 2018. لا نجزم بآخر استحقاق لاحق. تاريخ إيداع الصك: 2009-12-04.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=DZA&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-bhr",
       "title": "البحرين — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2011-09-22.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=BHR&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. الملاحظات الختامية بشأن التقريرين الأول والثاني منشورة في 2024؛ حالة الدورة اللاحقة تحتاج تحديثًا. تاريخ إيداع الصك: 2011-09-22.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=BHR&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-com",
       "title": "جزر القمر — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2016-06-16.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=COM&Lang=AR",
+      "body": "تقرير أولي غير مثبت تقديمه. استحق في 2018-07-16؛ لا يظهر تاريخ تقديم في السجل المتاح. قائمة مسائل متوقعة مارس 2030 بشروط. تاريخ إيداع الصك: 2016-06-16.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=COM&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-dji",
       "title": "جيبوتي — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2012-06-18.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DJI&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. التقرير الأولي قدم في 2016؛ ملاحظات ختامية في 2021. تاريخ إيداع الصك: 2012-06-18.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=DJI&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-egy",
       "title": "مصر — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-04-14.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=EGY&Lang=AR",
+      "body": "تقرير أولي وقائمة مسائل منشوران. قدم التقرير في 2020 ونشر في 2023؛ قائمة المسائل في 2025. الحوار متوقع في مارس 2027 بحسب السجل المتاح، وليس مراجعة منجزة. تاريخ إيداع الصك: 2008-04-14.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=EGY&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-irq",
       "title": "العراق — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2013-03-20.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=IRQ&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. التقرير الأولي قدم في 2015 وملاحظات اللجنة في 2019؛ دورة 2–4 مدرجة في السجل دون وثيقة منشورة مثبتة في المراجعة الحالية. تاريخ إيداع الصك: 2013-03-20.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=IRQ&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-jor",
       "title": "الأردن — رصد الاتفاقية",
-      "body": "ملاحظات ختامية موثقة للتقرير الأولي. تتوفر الملاحظات الختامية للتقرير الأولي. هذه إحالة تاريخية وليست تصنيفًا لآخر وضع للتقارير. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-03-31.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=JOR&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. ملاحظات التقرير الأولي؛ التقرير 2–4 مجدول لاستحقاق مارس 2027 وفق السجل المتاح، مع حوار متوقع أغسطس 2028؛ مساهمة ائتلاف منظمات الأشخاص ذوي الإعاقة منشورة في 2026. تاريخ إيداع الصك: 2008-03-31.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=JOR&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-kwt",
       "title": "الكويت — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2013-08-22.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=KWT&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. الملاحظات الختامية في 2019؛ التقرير الثاني مجدول لسبتمبر 2031، وكان مستحقًا أصلًا في 2023؛ لا يظهر تاريخ تقديم في السجل المتاح. تاريخ إيداع الصك: 2013-08-22.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=KWT&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-lbn",
       "title": "لبنان — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2025-06-05.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBN&Lang=AR",
+      "body": "التقرير الأولي لم يحن موعده. إيداع الصك 2025-06-05؛ دخول النفاذ 2025-07-05؛ التقرير مستحق 2027-07-05 حسب السجل. تاريخ إيداع الصك: 2025-06-05.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=LBN&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-mrt",
       "title": "موريتانيا — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2012-04-03.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MRT&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. التقرير الأولي قدم في 2017 ونشر في 2019؛ ملاحظات ختامية في 2023. تاريخ إيداع الصك: 2012-04-03.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=MRT&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-mar",
       "title": "المغرب — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-04-08.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MAR&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. ملاحظات التقرير الأولي في 2017؛ التقرير 2–4 مجدول لمارس 2030، دون تاريخ تقديم في السجل المتاح. تاريخ إيداع الصك: 2009-04-08.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=MAR&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-omn",
       "title": "عمان — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-01-06.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=OMN&Lang=AR",
+      "body": "تقرير دوري منشور. التقرير الجامع 2–4 قدم 2024-02-13 ونشر 2026-05-13؛ الملاحظات الختامية للتقرير الأولي في 2018. تاريخ إيداع الصك: 2009-01-06.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=OMN&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-pse",
       "title": "فلسطين — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2014-04-02.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=PSE&Lang=AR",
+      "body": "تقرير أولي وقائمة مسائل منشوران. التقرير الأولي قدم 2019-06-14؛ قائمة المسائل 2023؛ يتضمن سجل دورة 33 لعام 2025 تقريرًا استثنائيًا CRPD/C/33/2 ومساهمات مجتمع مدني. لا نساوي التقرير الاستثنائي بالملاحظات الختامية العادية. تاريخ إيداع الصك: 2014-04-02.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=PSE&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-qat",
       "title": "قطر — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-05-13.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=QAT&Lang=AR",
+      "body": "تقرير دوري منشور. التقرير الجامع 2–4 قدم 2022-08-03 ونشر 2025-11-26؛ ملاحظات أولية في 2015. تاريخ إيداع الصك: 2008-05-13.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=QAT&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-sau",
       "title": "السعودية — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-06-24.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SAU&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. ملاحظات التقرير الأولي في 2019؛ التقرير 2–5 مدرج لاستحقاق سبتمبر 2033 بدلًا من 2026، ولا يظهر تاريخ تقديم في السجل المتاح. تاريخ إيداع الصك: 2008-06-24.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SAU&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-som",
       "title": "الصومال — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2019-08-06.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SOM&Lang=AR",
+      "body": "تقرير أولي غير مثبت تقديمه. التقرير الأولي مستحق 2021-09-06؛ لم يظهر تاريخ تقديم أو وثيقة قابلة للتحميل في السجل المتاح. تاريخ إيداع الصك: 2019-08-06.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SOM&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-sdn",
       "title": "السودان — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-04-24.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SDN&Lang=AR",
+      "body": "ملاحظات ختامية منشورة. الملاحظات الختامية للتقرير الأولي في 2018؛ التقرير 2–4 مدرج لاستحقاق سبتمبر 2030 دون تقديم مثبت في السجل المتاح. تاريخ إيداع الصك: 2009-04-24.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SDN&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-syr",
       "title": "سوريا — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-07-10.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SYR&Lang=AR",
+      "body": "تقرير أولي متأخر. السجل يصف التقرير الأولي، المستحق 2011-08-10، بأنه متأخر منذ فترة طويلة؛ وثيقة مساهمة الحركة السورية للإعاقة مدرجة في 2026. تاريخ إيداع الصك: 2009-07-10.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SYR&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-tun",
       "title": "تونس — رصد الاتفاقية",
-      "body": "ملاحظات ختامية موثقة للتقريرين الثاني والثالث. تتوفر وثيقة الملاحظات الختامية لعام 2023. لا يُستنتج منها وضع جميع الاستحقاقات اللاحقة. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-04-02.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=TUN&Lang=AR",
+      "body": "ملاحظات ختامية لدورة دورية منشورة. التقرير 2–3 قدم في 2018 ونشر في 2019 ونوقش في 2023؛ سجل 2026 يشير إلى استحقاق جديد في مارس 2035 للتقرير 4–6. تاريخ إيداع الصك: 2008-04-02.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=TUN&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-are",
       "title": "الإمارات — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2010-03-19.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=ARE&Lang=AR",
+      "body": "ملاحظات ختامية سابقة وقائمة مسائل. ملاحظات التقرير الأولي وإضافة منشورة؛ قائمة المسائل السابقة لتقديم التقرير 2–3 منشورة في 2022. لم نثبت تقديم التقرير اللاحق. تاريخ إيداع الصك: 2010-03-19.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=ARE&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "monitoring.html",
       "id": "country-yem",
       "title": "اليمن — رصد الاتفاقية",
-      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-03-26.",
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=YEM&Lang=AR",
+      "body": "تقرير أولي غير مقدم بحسب السجل. الموعد 2011-04-26؛ مصنف Non-reporting State party في السجل المتاح، وقائمة مسائل متوقعة مارس 2027 وحوار متوقع مارس 2030. تاريخ إيداع الصك: 2009-03-26.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=YEM&Lang=EN",
       "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "knowledge-library.html",
@@ -578,7 +600,8 @@
       "body": "شبكة إقليمية عربية مدرجة في شبكة التحالف الدولي للإعاقة؛ راجع بيانات العضوية والتمثيل من المصدر.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات عربية وإقليمية",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
@@ -587,70 +610,78 @@
       "body": "تحالف لشبكات عالمية وإقليمية في مجال حقوق الأشخاص ذوي الإعاقة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "تحالفات تمثيلية",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "wfd",
       "title": "الاتحاد العالمي للصم WFD",
-      "body": "حقوق الصم ولغات الإشارة. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "حقوق الصم ولغات الإشارة. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "wbu",
       "title": "الاتحاد العالمي للمكفوفين WBU",
-      "body": "حقوق الأشخاص المكفوفين وضعاف البصر. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "حقوق الأشخاص المكفوفين وضعاف البصر. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "wfdb",
       "title": "الاتحاد العالمي للصم المكفوفين WFDB",
-      "body": "حقوق الأشخاص ذوي الإعاقة السمعية البصرية المزدوجة. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "حقوق الأشخاص ذوي الإعاقة السمعية البصرية المزدوجة. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "wnusp",
       "title": "الشبكة العالمية لمستخدمي والناجين من الطب النفسي WNUSP",
-      "body": "حقوق الأشخاص ذوي الإعاقة النفسية الاجتماعية. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "حقوق الأشخاص ذوي الإعاقة النفسية الاجتماعية. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "ifhoh",
       "title": "الاتحاد الدولي لضعاف السمع IFHOH",
-      "body": "حقوق الأشخاص ضعاف السمع. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "حقوق الأشخاص ضعاف السمع. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "adf",
       "title": "المنتدى الأفريقي للإعاقة ADF",
-      "body": "شبكة إقليمية أفريقية. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "شبكة إقليمية أفريقية. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
       "id": "edf",
       "title": "المنتدى الأوروبي للإعاقة EDF",
-      "body": "شبكة إقليمية أوروبية. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "body": "شبكة إقليمية أوروبية. مدرج في دليل شبكة IDA؛ راجع ملف العضو وبيانات الحوكمة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
       "kind": "شبكات تمثيلية بحسب دليل IDA",
-      "year": ""
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
@@ -658,8 +689,9 @@
       "title": "Inclusion International — الاحتواء الشامل الدولي",
       "body": "شبكة تعمل مع الأشخاص ذوي الإعاقة الذهنية وأسرهم، مدرجة لدى IDA؛ لا نجزم بتصنيفها وفق التعليق العام 7 دون مراجعة حوكمتها.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
-      "kind": "شبكات مشتركة وتمثيل أسري",
-      "year": ""
+      "kind": "شبكات تمثيلية وأسرية — التصنيف القانوني غير محسوم",
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
@@ -667,8 +699,9 @@
       "title": "Down Syndrome International — متلازمة داون الدولية",
       "body": "شبكة معنية بحقوق الأشخاص ذوي متلازمة داون؛ مدرجة لدى IDA، ويحتاج تصنيف الحوكمة إلى مراجعة مستقلة.",
       "source": "https://www.internationaldisabilityalliance.org/our-network",
-      "kind": "شبكات مشتركة وتمثيل أسري",
-      "year": ""
+      "kind": "شبكات تمثيلية وأسرية — التصنيف القانوني غير محسوم",
+      "year": "",
+      "reviewed": "2026-12-14"
     },
     {
       "page": "organizations.html",
@@ -768,6 +801,66 @@
       "source": "https://docs.un.org/ar/A/RES/61/106",
       "kind": "نموذج تحريري",
       "year": ""
+    },
+    {
+      "id": "culture-rights",
+      "title": "الحقوق الثقافية للأشخاص ذوي الإعاقة",
+      "body": "بسام مصطفى عيشة؛ الإيسيسكو، 2012. ثبت العنوان والمؤلف في فهرس الناشر؛ لا ندعي إتاحة النص الكامل أو ترخيص إعادة النشر.",
+      "source": "https://library.icesco.org/ar/advanced-search?phrase=%5B%7B%22criteriaId%22%3A3%2C%22value%22%3A%22%D8%AD%D9%82%D9%88%D9%82+%D8%A7%D9%84%D8%A3%D8%AC%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D9%85%D8%A9.%22%2C%22bool%22%3A%22OR%22%7D%5D",
+      "kind": "كتاب — فهرس ناشر",
+      "year": "2012",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "ipu-handbook",
+      "title": "من الإقصاء إلى المساواة — دليل البرلمانيين بشأن اتفاقية حقوق الأشخاص ذوي الإعاقة",
+      "body": "دليل مشترك للاتحاد البرلماني الدولي والأمم المتحدة والمفوضية السامية، صدر عام 2007؛ تتوفر نسخة عربية في فهرس الاتحاد.",
+      "source": "https://www.ipu.org/resources/publications/handbooks/2016-07/handbook-parliamentarians-convention-rights-persons-with-disabilities",
+      "kind": "دليل رسمي",
+      "year": "2007",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "sero-journal",
+      "title": "مجلة التربية الخاصة والتأهيل",
+      "body": "دورية متخصصة؛ بوابة المجلة على بنك المعرفة المصري. لا نسند إليها ترتيبًا أو معامل تأثير دون سنة ومصدر.",
+      "source": "https://sero.journals.ekb.eg/",
+      "kind": "دورية علمية",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "sosj-journal",
+      "title": "المجلة العلمية للتربية الخاصة",
+      "body": "دورية للمؤسسة العلمية للعلوم التربوية والتكنولوجية والتربية الخاصة؛ ثبت اسمها وبياناتها في عدد 2025.",
+      "source": "https://sosj.journals.ekb.eg/",
+      "kind": "دورية علمية",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "jasht-journal",
+      "title": "المجلة العربية لعلوم الإعاقة والموهبة",
+      "body": "دورية عربية متخصصة؛ تؤكد أعداد منشورة على بنك المعرفة المصري اسمها.",
+      "source": "https://jasht.journals.ekb.eg/",
+      "kind": "دورية علمية",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "zagazig-journal",
+      "title": "مجلة التربية الخاصة — جامعة الزقازيق",
+      "body": "دورية لكلية علوم ذوي الإعاقة والتأهيل، مصر؛ مرجع للفهرسة، وليس اعتمادًا لكل محتوى منشور.",
+      "source": "https://mtkh.journals.ekb.eg/",
+      "kind": "دورية علمية",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
     }
   ]
 }

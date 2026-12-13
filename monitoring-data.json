@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "atlasUpdated": "2026-12-10",
   "countries": [
     {
@@ -8,10 +8,11 @@
       "date": "2018-02-13",
       "method": "ratification",
       "protocol": null,
-      "status": "تقرير أولي متأخر وفق السجل الأممي المتاح",
-      "detail": "الموعد المسجل للتقرير الأولي 2020-03-13. السجل المتاح يصنفه Overdue report؛ لا يثبت هذا وحده حالة تنفيذ جميع الحقوق.",
+      "status": "تقرير أولي متأخر",
+      "detail": "الموعد 2020-03-13؛ السجل يصفه بالمتأخر، ويحدد سبتمبر 2030 موعدًا متوقعًا لقائمة المسائل إذا لم يقدم بحلول ديسمبر 2029.",
       "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBY&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=LBY&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "الجزائر",
@@ -19,10 +20,14 @@
       "date": "2009-12-04",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DZA&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "التقرير الأولي قدم في 2015، والملاحظات الختامية في 2018. لا نجزم بآخر استحقاق لاحق.",
+      "docs": [
+        "CRPD/C/DZA/1",
+        "CRPD/C/DZA/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=DZA&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "البحرين",
@@ -30,10 +35,13 @@
       "date": "2011-09-22",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=BHR&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "الملاحظات الختامية بشأن التقريرين الأول والثاني منشورة في 2024؛ حالة الدورة اللاحقة تحتاج تحديثًا.",
+      "docs": [
+        "CRPD/C/BHR/CO/1-2"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=BHR&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "جزر القمر",
@@ -41,10 +49,11 @@
       "date": "2016-06-16",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "status": "تقرير أولي غير مثبت تقديمه",
+      "detail": "استحق في 2018-07-16؛ لا يظهر تاريخ تقديم في السجل المتاح. قائمة مسائل متوقعة مارس 2030 بشروط.",
       "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=COM&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=COM&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "جيبوتي",
@@ -52,10 +61,14 @@
       "date": "2012-06-18",
       "method": "accession",
       "protocol": "2012-06-18",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DJI&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "التقرير الأولي قدم في 2016؛ ملاحظات ختامية في 2021.",
+      "docs": [
+        "CRPD/C/DJI/1",
+        "CRPD/C/DJI/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=DJI&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "مصر",
@@ -63,10 +76,14 @@
       "date": "2008-04-14",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=EGY&Lang=AR"
+      "status": "تقرير أولي وقائمة مسائل منشوران",
+      "detail": "قدم التقرير في 2020 ونشر في 2023؛ قائمة المسائل في 2025. الحوار متوقع في مارس 2027 بحسب السجل المتاح، وليس مراجعة منجزة.",
+      "docs": [
+        "CRPD/C/EGY/1",
+        "CRPD/C/EGY/Q/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=EGY&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "العراق",
@@ -74,10 +91,15 @@
       "date": "2013-03-20",
       "method": "accession",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=IRQ&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "التقرير الأولي قدم في 2015 وملاحظات اللجنة في 2019؛ دورة 2–4 مدرجة في السجل دون وثيقة منشورة مثبتة في المراجعة الحالية.",
+      "docs": [
+        "CRPD/C/IRQ/1",
+        "CRPD/C/IRQ/CO/1",
+        "CRPD/C/IRQ/FCO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=IRQ&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "الأردن",
@@ -85,12 +107,14 @@
       "date": "2008-03-31",
       "method": "ratification",
       "protocol": null,
-      "status": "ملاحظات ختامية موثقة للتقرير الأولي",
-      "detail": "تتوفر الملاحظات الختامية للتقرير الأولي. هذه إحالة تاريخية وليست تصنيفًا لآخر وضع للتقارير.",
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "ملاحظات التقرير الأولي؛ التقرير 2–4 مجدول لاستحقاق مارس 2027 وفق السجل المتاح، مع حوار متوقع أغسطس 2028؛ مساهمة ائتلاف منظمات الأشخاص ذوي الإعاقة منشورة في 2026.",
       "docs": [
+        "CRPD/C/JOR/1",
         "CRPD/C/JOR/CO/1"
       ],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=JOR&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=JOR&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "الكويت",
@@ -98,10 +122,13 @@
       "date": "2013-08-22",
       "method": "accession",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=KWT&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "الملاحظات الختامية في 2019؛ التقرير الثاني مجدول لسبتمبر 2031، وكان مستحقًا أصلًا في 2023؛ لا يظهر تاريخ تقديم في السجل المتاح.",
+      "docs": [
+        "CRPD/C/KWT/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=KWT&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "لبنان",
@@ -109,10 +136,11 @@
       "date": "2025-06-05",
       "method": "ratification",
       "protocol": "2025-06-05",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "status": "التقرير الأولي لم يحن موعده",
+      "detail": "إيداع الصك 2025-06-05؛ دخول النفاذ 2025-07-05؛ التقرير مستحق 2027-07-05 حسب السجل.",
       "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBN&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=LBN&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "موريتانيا",
@@ -120,10 +148,14 @@
       "date": "2012-04-03",
       "method": "accession",
       "protocol": "2012-04-03",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MRT&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "التقرير الأولي قدم في 2017 ونشر في 2019؛ ملاحظات ختامية في 2023.",
+      "docs": [
+        "CRPD/C/MRT/1",
+        "CRPD/C/MRT/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=MRT&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "المغرب",
@@ -131,10 +163,14 @@
       "date": "2009-04-08",
       "method": "ratification",
       "protocol": "2009-04-08",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MAR&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "ملاحظات التقرير الأولي في 2017؛ التقرير 2–4 مجدول لمارس 2030، دون تاريخ تقديم في السجل المتاح.",
+      "docs": [
+        "CRPD/C/MAR/1",
+        "CRPD/C/MAR/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=MAR&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "عمان",
@@ -142,10 +178,14 @@
       "date": "2009-01-06",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=OMN&Lang=AR"
+      "status": "تقرير دوري منشور",
+      "detail": "التقرير الجامع 2–4 قدم 2024-02-13 ونشر 2026-05-13؛ الملاحظات الختامية للتقرير الأولي في 2018.",
+      "docs": [
+        "CRPD/C/OMN/2-4",
+        "CRPD/C/OMN/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=OMN&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "فلسطين",
@@ -153,10 +193,15 @@
       "date": "2014-04-02",
       "method": "accession",
       "protocol": "2019-04-10",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=PSE&Lang=AR"
+      "status": "تقرير أولي وقائمة مسائل منشوران",
+      "detail": "التقرير الأولي قدم 2019-06-14؛ قائمة المسائل 2023؛ يتضمن سجل دورة 33 لعام 2025 تقريرًا استثنائيًا CRPD/C/33/2 ومساهمات مجتمع مدني. لا نساوي التقرير الاستثنائي بالملاحظات الختامية العادية.",
+      "docs": [
+        "CRPD/C/PSE/1",
+        "CRPD/C/PSE/Q/1",
+        "CRPD/C/33/2"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=PSE&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "قطر",
@@ -164,10 +209,14 @@
       "date": "2008-05-13",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=QAT&Lang=AR"
+      "status": "تقرير دوري منشور",
+      "detail": "التقرير الجامع 2–4 قدم 2022-08-03 ونشر 2025-11-26؛ ملاحظات أولية في 2015.",
+      "docs": [
+        "CRPD/C/QAT/2-4",
+        "CRPD/C/QAT/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=QAT&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "السعودية",
@@ -175,10 +224,13 @@
       "date": "2008-06-24",
       "method": "accession",
       "protocol": "2008-06-24",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SAU&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "ملاحظات التقرير الأولي في 2019؛ التقرير 2–5 مدرج لاستحقاق سبتمبر 2033 بدلًا من 2026، ولا يظهر تاريخ تقديم في السجل المتاح.",
+      "docs": [
+        "CRPD/C/SAU/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SAU&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "الصومال",
@@ -186,10 +238,11 @@
       "date": "2019-08-06",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "status": "تقرير أولي غير مثبت تقديمه",
+      "detail": "التقرير الأولي مستحق 2021-09-06؛ لم يظهر تاريخ تقديم أو وثيقة قابلة للتحميل في السجل المتاح.",
       "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SOM&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SOM&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "السودان",
@@ -197,10 +250,13 @@
       "date": "2009-04-24",
       "method": "ratification",
       "protocol": "2009-04-24",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SDN&Lang=AR"
+      "status": "ملاحظات ختامية منشورة",
+      "detail": "الملاحظات الختامية للتقرير الأولي في 2018؛ التقرير 2–4 مدرج لاستحقاق سبتمبر 2030 دون تقديم مثبت في السجل المتاح.",
+      "docs": [
+        "CRPD/C/SDN/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SDN&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "سوريا",
@@ -208,10 +264,11 @@
       "date": "2009-07-10",
       "method": "ratification",
       "protocol": "2009-07-10",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "status": "تقرير أولي متأخر",
+      "detail": "السجل يصف التقرير الأولي، المستحق 2011-08-10، بأنه متأخر منذ فترة طويلة؛ وثيقة مساهمة الحركة السورية للإعاقة مدرجة في 2026.",
       "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SYR&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=SYR&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "تونس",
@@ -219,13 +276,15 @@
       "date": "2008-04-02",
       "method": "ratification",
       "protocol": "2008-04-02",
-      "status": "ملاحظات ختامية موثقة للتقريرين الثاني والثالث",
-      "detail": "تتوفر وثيقة الملاحظات الختامية لعام 2023. لا يُستنتج منها وضع جميع الاستحقاقات اللاحقة.",
+      "status": "ملاحظات ختامية لدورة دورية منشورة",
+      "detail": "التقرير 2–3 قدم في 2018 ونشر في 2019 ونوقش في 2023؛ سجل 2026 يشير إلى استحقاق جديد في مارس 2035 للتقرير 4–6.",
       "docs": [
+        "CRPD/C/TUN/QPR/2-3",
         "CRPD/C/TUN/2-3",
         "CRPD/C/TUN/CO/2-3"
       ],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=TUN&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=TUN&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "الإمارات",
@@ -233,10 +292,14 @@
       "date": "2010-03-19",
       "method": "ratification",
       "protocol": null,
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
-      "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=ARE&Lang=AR"
+      "status": "ملاحظات ختامية سابقة وقائمة مسائل",
+      "detail": "ملاحظات التقرير الأولي وإضافة منشورة؛ قائمة المسائل السابقة لتقديم التقرير 2–3 منشورة في 2022. لم نثبت تقديم التقرير اللاحق.",
+      "docs": [
+        "CRPD/C/ARE/CO/1/Add.1",
+        "CRPD/C/ARE/QPR/2-3"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=ARE&Lang=EN",
+      "reviewed": "2026-12-14"
     },
     {
       "name": "اليمن",
@@ -244,10 +307,11 @@
       "date": "2009-03-26",
       "method": "ratification",
       "protocol": "2009-03-26",
-      "status": "حالة التقارير قيد التحقق",
-      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "status": "تقرير أولي غير مقدم بحسب السجل",
+      "detail": "الموعد 2011-04-26؛ مصنف Non-reporting State party في السجل المتاح، وقائمة مسائل متوقعة مارس 2027 وحوار متوقع مارس 2030.",
       "docs": [],
-      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=YEM&Lang=AR"
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/countries.aspx?CountryCode=YEM&Lang=EN",
+      "reviewed": "2026-12-14"
     }
   ]
 }
