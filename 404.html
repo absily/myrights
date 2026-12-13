@@ -39,6 +39,25 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 @media(prefers-reduced-motion:reduce){.domain-mark,.domain-mark::after{animation:none!important;transform:none!important;opacity:1!important}.domain-mark.is-animated{background:none;color:#10365a;-webkit-text-fill-color:currentColor}.domain-motion{display:none!important}}
 @media(forced-colors:active){.domain-mark.is-animated{background:none;color:CanvasText;-webkit-text-fill-color:currentColor}.domain-mark::after{background:CanvasText}}
 
+
+/* Introduction video: privacy-friendly, responsive and keyboard accessible */
+main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+.video-feature{min-width:0;align-self:center}
+.video-kicker{margin:0 0 8px;color:var(--gold);font-size:.78rem;font-weight:800}
+.video-feature h2{margin:0 0 16px;font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.5}
+.video-frame{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:16px;background:#10365a;border:1px solid #244c6c;box-shadow:0 20px 48px #10365a20}
+.video-launch{width:100%;height:100%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:radial-gradient(ellipse at 20% 10%,#26658b 0%,#10365a 52%,#092840 100%);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.video-launch:focus-visible{outline:3px solid #edc47a;outline-offset:-6px}
+.video-play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#f5f9fc;color:#10365a;box-shadow:0 0 0 8px #ffffff18}
+.video-play svg{width:25px;height:25px;fill:currentColor}
+.video-launch:hover .video-play{background:#edc47a}
+.video-title{font-size:clamp(1rem,2.1vw,1.45rem);line-height:1.45}
+.video-frame iframe{display:block;width:100%;height:100%;border:0}
+.video-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 0 0;font-size:.8rem;color:#344f68}
+.video-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.video-links p{margin:0;flex-basis:100%;font-size:.76rem}
+@media(max-width:720px){main{grid-template-columns:1fr}.video-feature{width:100%;max-width:580px;justify-self:center}.video-play{width:48px;height:48px}.video-frame{border-radius:12px}}
+
 </style>
 </head>
 <body>
@@ -55,20 +74,18 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 <p class="principle">المعرفة حق، والوصول إليها حق أيضًا.</p>
 <div class="contact"><p>للتواصل بشأن التعاون والشراكات ودعم تطوير المنصة:</p><a href="mailto:me@absi.ly">تواصل معنا</a></div>
 </section>
-<div class="art" aria-hidden="true">
-<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
-<defs><linearGradient id="g" x1="65" y1="20" x2="330" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#e0edf5"/><stop offset="1" stop-color="#f7fafc"/></linearGradient></defs>
-<circle cx="200" cy="200" r="176" fill="url(#g)" stroke="#c5d8e6"/>
-<circle cx="200" cy="200" r="147" stroke="#a8c5d8" stroke-dasharray="2 7"/>
-<path d="M200 24v352M24 200h352" stroke="#b5cedd" stroke-dasharray="3 9"/>
-<path d="M83 301V115l119-51v237M202 301V64l115 51v186" stroke="#10365a" stroke-width="4" stroke-linejoin="round"/>
-<path d="M83 301h234M202 301l115-186M202 301L83 115" stroke="#90b1c9" stroke-width="1.5"/>
-<path d="M118 301V141l62-27v187M224 301V114l61 27v160" fill="#f7fafc" stroke="#07598f" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M50 331h300M72 348h256" stroke="#b98a43" stroke-width="2" stroke-linecap="round"/>
-<path d="M200 301L312 348H88Z" fill="#b98a43" fill-opacity=".18" stroke="#b98a43" stroke-width="1.5"/>
-<circle cx="200" cy="64" r="6" fill="#b98a43"/>
-</svg>
+<section class="video-feature" aria-labelledby="video-heading">
+<p class="video-kicker">شاهد قبل الإطلاق</p>
+<h2 id="video-heading">تعرّف على منصة حقوقي</h2>
+<div class="video-frame" id="intro-video">
+<button type="button" class="video-launch" id="load-intro-video" aria-label="تشغيل الفيديو التعريفي لمنصة حقوقي من يوتيوب">
+<span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l13-8z"/></svg></span>
+<span class="video-title">حقوقي | MY RIGHTS</span>
+<span>شاهد الفيديو التعريفي</span>
+</button>
 </div>
+<div class="video-links"><a href="https://www.youtube.com/watch?v=hL9SOUsl85Y" target="_blank" rel="noopener noreferrer">المشاهدة على YouTube (نافذة جديدة)</a><p>يتم تحميل مشغّل YouTube عند طلب تشغيل الفيديو فقط.</p></div>
+</section>
 </main>
 <footer>
 <div class="credit">تأسيس وإشراف وتصميم<strong>عبدالسلام شليبك</strong><span lang="en">Abdusalam Shlebak</span></div>
@@ -76,5 +93,8 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 </footer>
 <script>
 (()=>{const mark=document.querySelector('.domain-mark'),button=document.querySelector('.domain-motion');if(!mark||!button)return;const pref=window.matchMedia('(prefers-reduced-motion: reduce)');function stop(){mark.classList.remove('is-animated');button.textContent='إعادة الحركة'}function play(){if(pref.matches)return;mark.classList.remove('is-animated');void mark.offsetWidth;mark.classList.add('is-animated');button.textContent='إيقاف الحركة'}function sync(){button.hidden=pref.matches;if(pref.matches)stop();else play()}mark.addEventListener('animationend',e=>{if(e.animationName==='domain-reveal')stop()});button.addEventListener('click',()=>mark.classList.contains('is-animated')?stop():play());if(pref.addEventListener)pref.addEventListener('change',sync);sync()})();
+</script>
+<script>
+(()=>{const button=document.getElementById('load-intro-video'),frame=document.getElementById('intro-video');if(!button||!frame)return;button.addEventListener('click',()=>{const player=document.createElement('iframe');player.title='الفيديو التعريفي لمنصة حقوقي';player.src='https://www.youtube-nocookie.com/embed/hL9SOUsl85Y?autoplay=1&rel=0';player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';player.allowFullscreen=true;player.referrerPolicy='strict-origin-when-cross-origin';frame.replaceChildren(player);player.focus()},{once:true})})();
 </script>
 </body></html>
