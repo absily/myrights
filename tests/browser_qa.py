@@ -4,6 +4,7 @@ root=pathlib.Path(__file__).resolve().parents[1]
 server=subprocess.Popen([sys.executable,"-m","http.server","8765","--bind","127.0.0.1"],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 base="http://127.0.0.1:8765/"
 errors=[]; checks=[]
+shots=root/"qa-screenshots"; shots.mkdir(exist_ok=True)
 def check(label, cond):
     checks.append((label,bool(cond)))
     print(("PASS " if cond else "FAIL ")+label,flush=True)
@@ -17,6 +18,8 @@ try:
             for f in sorted(root.glob("*.html")):
                 res=page.goto(base+f.name,wait_until="domcontentloaded")
                 page.wait_for_timeout(250)
+                if f.name in ["index.html","monitoring.html","committee.html","knowledge-library.html","organizations.html"]:
+                    page.screenshot(path=str(shots/f"{viewport['width']}-{f.stem}.png"))
                 check(f"{viewport['width']} {f.name} HTTP",res and res.ok)
                 check(f"{viewport['width']} {f.name} no horizontal overflow",page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"))
             page.goto(base+"monitoring.html")
@@ -38,6 +41,7 @@ try:
             frame.locator("#submit").click()
             frame.get_by_text("حقّي — مراجع إضافية",exact=True).wait_for(timeout=20000)
             check("HAQQI comment 5","العيش المستقل" in frame.locator("#chat-log").inner_text())
+            page.screenshot(path=str(shots/f"{viewport['width']}-haqqi.png"))
             page.locator(".hq-close").click()
             check("HAQQI closes",not page.locator("#haqqi-float").is_visible())
             page.close()

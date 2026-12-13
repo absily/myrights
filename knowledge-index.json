@@ -861,6 +861,86 @@
       "year": "",
       "page": "knowledge-library.html",
       "reviewed": "2026-12-14"
+    },
+    {
+      "id": "outside-frame",
+      "title": "خارج الكادر — الإعاقة في مرآة التمثيل الإعلامي",
+      "body": "أحمد رجب شلتوت وخالد محمد غازي؛ ثبت العنوان والمؤلفان في فهرس متجر ناشرون. لا يفيد ذلك أن النص متاح مجانًا.",
+      "source": "https://bookapa.com/product/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D9%83%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D9%81%D9%8A-%D9%85%D8%B1%D8%A2%D8%A9-%D8%A7%D9%84%D8%AA%D9%85%D8%AB%D9%8A%D9%84-%D8%A7%D9%84/",
+      "kind": "كتاب — فهرس تجاري",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "rousan",
+      "title": "سيكولوجية الأطفال غير العاديين: مقدمة في التربية الخاصة",
+      "body": "فاروق الروسان؛ دار الفكر، عمّان. عنوان أصلي وفق فهرس الناشر؛ يُقرأ في سياقه الأكاديمي والتاريخي.",
+      "source": "https://www.daralfiker.com/node/6484",
+      "kind": "كتاب — فهرس ناشر",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "khatib",
+      "title": "الخدمة الاجتماعية المتكاملة في مجال الإعاقة",
+      "body": "عبد الرحمن عبد الرحيم الخطيب؛ مكتبة الأنجلو المصرية، 2006. موثق في فهرس المكتبة المركزية بجامعة مستغانم.",
+      "source": "https://catalogue.univ-mosta.dz/fss/index.php?id=8985&lvl=notice_display",
+      "kind": "كتاب — فهرس جامعي",
+      "year": "2006",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "fahmy",
+      "title": "الرعاية الاجتماعية للمعوقين في العالم العربي",
+      "body": "محمد سيد فهمي؛ العنوان التاريخي كما ورد في فهرس جامعة سعيدة. ليس وصفًا للمصطلح الحقوقي المفضل حاليًا.",
+      "source": "https://bussh.univ-saida.dz/index.php?id=6840&lvl=notice_display",
+      "kind": "كتاب — فهرس جامعي",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "saudi-research",
+      "title": "نظام رعاية المعوقين بالمملكة العربية السعودية",
+      "body": "مطلب بن عبد الله النفيسة؛ مدرج ضمن الأبحاث المكتملة لدى مركز الملك سلمان لأبحاث الإعاقة بتاريخ 2009-02-01. مرجع تاريخي وليس بيانًا بالقانون النافذ حاليًا.",
+      "source": "https://www.kscdr.org.sa/ar/research/completed-researches",
+      "kind": "بحث موثق بفهرس المؤسسة",
+      "year": "2009",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "curriculum",
+      "title": "الإطار المرجعي للوصول إلى المنهج العام للتلاميذ ذوي الإعاقة في دول الخليج العربي",
+      "body": "تركي القريني؛ مركز الملك سلمان لأبحاث الإعاقة، 2018. إطار للوصول إلى المنهج العام وتكييف البيئة التعليمية.",
+      "source": "https://www.kscdr.org.sa/en/node/3039",
+      "kind": "دليل متخصص",
+      "year": "2018",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "khatwa",
+      "title": "مجلة خطوة",
+      "body": "دورية متخصصة في الطفولة المبكرة للمجلس العربي للطفولة والتنمية؛ ليست دورية محصورة في قضايا الإعاقة.",
+      "source": "https://khatwa.arabccd.org/",
+      "kind": "دورية مهنية",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "escwa-social",
+      "title": "الحماية الاجتماعية للأشخاص ذوي الإعاقة في البلدان العربية",
+      "body": "مرجع إقليمي للإسكوا بشأن الحماية الاجتماعية والسياسات؛ ينبغي مراعاة تاريخ البيانات والسياق الوطني.",
+      "source": "https://e-inclusion.unescwa.org/resources/1013",
+      "kind": "تقرير إقليمي",
+      "year": "",
+      "page": "knowledge-library.html",
+      "reviewed": "2026-12-14"
     }
   ]
 }

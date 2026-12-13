@@ -29,3 +29,6 @@ html.haqqi-compact body{background:#f4f8fc!important}
 .haqqi-compact .hq-enter{display:flex!important;align-items:center;gap:5px;font-size:.75rem;min-height:36px}.haqqi-compact .hq-enter input{width:19px;height:19px;min-height:0!important}
 .haqqi-compact .hq-privacy{flex:none;font-size:.72rem;line-height:1.5;color:#435e75;margin:0}.haqqi-compact .hq-privacy a{color:#07598f}.haqqi-compact .panel [hidden]{display:none!important}
 @media(max-height:430px){.haqqi-compact #chat-log{flex:1 0 120px}.haqqi-compact #haqqi-index-status{display:none}}
+
+/* Keep the privacy notice and instant assistant independently reachable on mobile. */
+@media(max-width:540px){body:has(#haqqi-launch) #rights-privacy-notice{bottom:90px!important;max-height:calc(100dvh - 108px)!important}}

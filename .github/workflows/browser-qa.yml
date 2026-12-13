@@ -17,3 +17,9 @@ jobs:
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-visual-checks
+          path: qa-screenshots/
+          retention-days: 7
