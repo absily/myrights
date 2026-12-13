@@ -1,0 +1,253 @@
+{
+  "updated": "2026-12-13",
+  "atlasUpdated": "2026-12-10",
+  "countries": [
+    {
+      "name": "ليبيا",
+      "code": "LBY",
+      "date": "2018-02-13",
+      "method": "ratification",
+      "protocol": null,
+      "status": "تقرير أولي متأخر وفق السجل الأممي المتاح",
+      "detail": "الموعد المسجل للتقرير الأولي 2020-03-13. السجل المتاح يصنفه Overdue report؛ لا يثبت هذا وحده حالة تنفيذ جميع الحقوق.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBY&Lang=AR"
+    },
+    {
+      "name": "الجزائر",
+      "code": "DZA",
+      "date": "2009-12-04",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DZA&Lang=AR"
+    },
+    {
+      "name": "البحرين",
+      "code": "BHR",
+      "date": "2011-09-22",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=BHR&Lang=AR"
+    },
+    {
+      "name": "جزر القمر",
+      "code": "COM",
+      "date": "2016-06-16",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=COM&Lang=AR"
+    },
+    {
+      "name": "جيبوتي",
+      "code": "DJI",
+      "date": "2012-06-18",
+      "method": "accession",
+      "protocol": "2012-06-18",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DJI&Lang=AR"
+    },
+    {
+      "name": "مصر",
+      "code": "EGY",
+      "date": "2008-04-14",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=EGY&Lang=AR"
+    },
+    {
+      "name": "العراق",
+      "code": "IRQ",
+      "date": "2013-03-20",
+      "method": "accession",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=IRQ&Lang=AR"
+    },
+    {
+      "name": "الأردن",
+      "code": "JOR",
+      "date": "2008-03-31",
+      "method": "ratification",
+      "protocol": null,
+      "status": "ملاحظات ختامية موثقة للتقرير الأولي",
+      "detail": "تتوفر الملاحظات الختامية للتقرير الأولي. هذه إحالة تاريخية وليست تصنيفًا لآخر وضع للتقارير.",
+      "docs": [
+        "CRPD/C/JOR/CO/1"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=JOR&Lang=AR"
+    },
+    {
+      "name": "الكويت",
+      "code": "KWT",
+      "date": "2013-08-22",
+      "method": "accession",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=KWT&Lang=AR"
+    },
+    {
+      "name": "لبنان",
+      "code": "LBN",
+      "date": "2025-06-05",
+      "method": "ratification",
+      "protocol": "2025-06-05",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBN&Lang=AR"
+    },
+    {
+      "name": "موريتانيا",
+      "code": "MRT",
+      "date": "2012-04-03",
+      "method": "accession",
+      "protocol": "2012-04-03",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MRT&Lang=AR"
+    },
+    {
+      "name": "المغرب",
+      "code": "MAR",
+      "date": "2009-04-08",
+      "method": "ratification",
+      "protocol": "2009-04-08",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MAR&Lang=AR"
+    },
+    {
+      "name": "عمان",
+      "code": "OMN",
+      "date": "2009-01-06",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=OMN&Lang=AR"
+    },
+    {
+      "name": "فلسطين",
+      "code": "PSE",
+      "date": "2014-04-02",
+      "method": "accession",
+      "protocol": "2019-04-10",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=PSE&Lang=AR"
+    },
+    {
+      "name": "قطر",
+      "code": "QAT",
+      "date": "2008-05-13",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=QAT&Lang=AR"
+    },
+    {
+      "name": "السعودية",
+      "code": "SAU",
+      "date": "2008-06-24",
+      "method": "accession",
+      "protocol": "2008-06-24",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SAU&Lang=AR"
+    },
+    {
+      "name": "الصومال",
+      "code": "SOM",
+      "date": "2019-08-06",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SOM&Lang=AR"
+    },
+    {
+      "name": "السودان",
+      "code": "SDN",
+      "date": "2009-04-24",
+      "method": "ratification",
+      "protocol": "2009-04-24",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SDN&Lang=AR"
+    },
+    {
+      "name": "سوريا",
+      "code": "SYR",
+      "date": "2009-07-10",
+      "method": "ratification",
+      "protocol": "2009-07-10",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SYR&Lang=AR"
+    },
+    {
+      "name": "تونس",
+      "code": "TUN",
+      "date": "2008-04-02",
+      "method": "ratification",
+      "protocol": "2008-04-02",
+      "status": "ملاحظات ختامية موثقة للتقريرين الثاني والثالث",
+      "detail": "تتوفر وثيقة الملاحظات الختامية لعام 2023. لا يُستنتج منها وضع جميع الاستحقاقات اللاحقة.",
+      "docs": [
+        "CRPD/C/TUN/2-3",
+        "CRPD/C/TUN/CO/2-3"
+      ],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=TUN&Lang=AR"
+    },
+    {
+      "name": "الإمارات",
+      "code": "ARE",
+      "date": "2010-03-19",
+      "method": "ratification",
+      "protocol": null,
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=ARE&Lang=AR"
+    },
+    {
+      "name": "اليمن",
+      "code": "YEM",
+      "date": "2009-03-26",
+      "method": "ratification",
+      "protocol": "2009-03-26",
+      "status": "حالة التقارير قيد التحقق",
+      "detail": "راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد.",
+      "docs": [],
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=YEM&Lang=AR"
+    }
+  ]
+}

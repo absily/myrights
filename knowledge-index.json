@@ -1,0 +1,773 @@
+{
+  "updated": "2026-12-13",
+  "method": "فهرس أولي؛ عناوين وملخصات تحريرية وإحالات رسمية، لا نصوص كاملة",
+  "records": [
+    {
+      "id": "gc-1",
+      "n": 1,
+      "year": 2014,
+      "title": "التعليق العام رقم 1 — الاعتراف بالأشخاص ذوي الإعاقة على قدم المساواة أمام القانون",
+      "articles": [
+        12
+      ],
+      "body": "الأهلية القانونية ودعم اتخاذ القرار، والتمييز بين الأهلية القانونية والقدرة العقلية.",
+      "symbol": "CRPD/C/GC/1",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/1",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-2",
+      "n": 2,
+      "year": 2014,
+      "title": "التعليق العام رقم 2 — إمكانية الوصول",
+      "articles": [
+        9
+      ],
+      "body": "إزالة الحواجز وإتاحة البيئة والنقل والمعلومات والخدمات؛ والتمييز بين الإتاحة العامة والترتيبات التيسيرية المعقولة.",
+      "symbol": "CRPD/C/GC/2",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/2",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-3",
+      "n": 3,
+      "year": 2016,
+      "title": "التعليق العام رقم 3 — النساء والفتيات ذوات الإعاقة",
+      "articles": [
+        6
+      ],
+      "body": "التمييز المتعدد والمتقاطع ومشاركة النساء والفتيات ذوات الإعاقة.",
+      "symbol": "CRPD/C/GC/3",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/3",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-4",
+      "n": 4,
+      "year": 2016,
+      "title": "التعليق العام رقم 4 — الحق في التعليم الجامع",
+      "articles": [
+        24
+      ],
+      "body": "التعليم الدامج والمساواة وإزالة الحواجز في النظام التعليمي.",
+      "symbol": "CRPD/C/GC/4",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/4",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-5",
+      "n": 5,
+      "year": 2017,
+      "title": "التعليق العام رقم 5 — العيش المستقل والإدماج في المجتمع",
+      "articles": [
+        19
+      ],
+      "body": "اختيار مكان العيش والمساعدة الشخصية والخدمات المجتمعية وعدم العزل.",
+      "symbol": "CRPD/C/GC/5",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/5",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-6",
+      "n": 6,
+      "year": 2018,
+      "title": "التعليق العام رقم 6 — المساواة وعدم التمييز",
+      "articles": [
+        5
+      ],
+      "body": "المساواة الشاملة وحظر التمييز والحرمان من الترتيبات التيسيرية المعقولة.",
+      "symbol": "CRPD/C/GC/6",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/6",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-7",
+      "n": 7,
+      "year": 2018,
+      "title": "التعليق العام رقم 7 — المشاركة من خلال المنظمات الممثلة",
+      "articles": [
+        4,
+        33
+      ],
+      "body": "المشاركة الفعلية للأشخاص ذوي الإعاقة، بمن فيهم الأطفال، في تنفيذ الاتفاقية ورصدها، من خلال منظماتهم.",
+      "symbol": "CRPD/C/GC/7",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/7",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-8",
+      "n": 8,
+      "year": 2022,
+      "title": "التعليق العام رقم 8 — الحق في العمل والعمالة",
+      "articles": [
+        27
+      ],
+      "body": "الحق في العمل في سوق عمل مفتوحة ودامجة ومتاحة وعدم التمييز.",
+      "symbol": "CRPD/C/GC/8",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/8",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-9",
+      "n": 9,
+      "year": 2026,
+      "title": "التعليق العام رقم 9 — التزامات الدول في حالات الخطر والطوارئ الإنسانية",
+      "articles": [
+        11
+      ],
+      "body": "إحالة تفسيرية للمادة 11 بشأن التزامات الدول في حالات الخطر.",
+      "symbol": "CRPD/C/GC/9",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/9",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-10",
+      "n": 10,
+      "year": 2026,
+      "title": "التعليق العام رقم 10 — معالجة آثار حالات الخطر",
+      "articles": [
+        11
+      ],
+      "body": "إحالة تفسيرية للمادة 11 بشأن التدابير اللازمة لمعالجة آثار حالات الخطر والطوارئ.",
+      "symbol": "CRPD/C/GC/10",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/10",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "id": "gc-11",
+      "n": 11,
+      "year": 2026,
+      "title": "التعليق العام رقم 11 — المشاركة في الحياة السياسية والعامة",
+      "articles": [
+        29
+      ],
+      "body": "إحالة تفسيرية للمادة 29 بشأن المشاركة السياسية والعامة.",
+      "symbol": "CRPD/C/GC/11",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/11",
+      "page": "committee.html",
+      "kind": "تفسير صادر عن لجنة الاتفاقية؛ الملخص تحريري وليس النص الرسمي"
+    },
+    {
+      "page": "committee.html",
+      "id": "mandate",
+      "title": "لجنة الاتفاقية — الاختصاص",
+      "body": "هيئة خبراء مستقلين أنشأتها المادة 34 من الاتفاقية لمراقبة تنفيذ الدول الأطراف لالتزاماتها. تقرأ التقارير وتصدر الملاحظات الختامية والتعليقات العامة، وتتعامل مع البلاغات والتحقيقات وفق شروط البروتوكول الاختياري.",
+      "source": "https://www.ohchr.org/en/treaty-bodies/crpd",
+      "kind": "آلية تعاهدية",
+      "year": ""
+    },
+    {
+      "page": "committee.html",
+      "id": "reports",
+      "title": "التقارير الدورية وقوائم المسائل",
+      "body": "المادة 35: تقرير أولي خلال سنتين من دخول الاتفاقية حيز النفاذ للدولة، ثم كل أربع سنوات على الأقل وعندما تطلب اللجنة. تعرض اللجنة قوائم المسائل وتناقش التقارير وتصدر الملاحظات الختامية. وقد تقوم إجابات الدولة على قائمة المسائل السابقة للتقرير مقام التقرير في الإجراء المبسط.",
+      "source": "https://docs.un.org/ar/A/RES/61/106",
+      "kind": "التزام تعاهدي",
+      "year": ""
+    },
+    {
+      "page": "committee.html",
+      "id": "guidelines",
+      "title": "المبادئ التوجيهية للتقارير",
+      "body": "راجع المبادئ التوجيهية الأولية والدورية، بما فيها الإجراء المبسط؛ لا تستخدم هذه الإحالة بدل قراءة آخر تعليمات اللجنة ومواعيدها.",
+      "source": "https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=wnbd8FcfTB0FM28u%2BTjTumhCKw7MnALHurX%2FEyCObwyMhLuopuJ3jzCtzICiReCPmSvASwZY4zwhwT3shzfzjg%3D%3D",
+      "kind": "وثيقة أممية",
+      "year": ""
+    },
+    {
+      "page": "committee.html",
+      "id": "observations",
+      "title": "الملاحظات الختامية والتوصيات",
+      "body": "تقيّم اللجنة تنفيذ الدولة وتحدد مواطن القلق وتقدم توصيات. للوثائق قيمة تفسيرية ورقابية، ولا تساوي بذاتها نص المعاهدة في القوة الإلزامية. التقارير الموازية لمنظمات الأشخاص ذوي الإعاقة مصدر مهم للمراجعة المستقلة.",
+      "source": "https://www.ohchr.org/en/treaty-bodies/crpd",
+      "kind": "شرح حقوقي",
+      "year": ""
+    },
+    {
+      "page": "committee.html",
+      "id": "communications",
+      "title": "البلاغات الفردية والتحقيقات",
+      "body": "آلية البروتوكول الاختياري مشروطة بكون الدولة طرفًا فيه واستيفاء شروط المقبولية، ومنها استنفاد سبل الانتصاف المحلية وفق الاستثناءات الواردة في المادة 2. لا يضمن تقديم البلاغ قبوله أو نتيجة معينة.",
+      "source": "https://juris.ohchr.org/",
+      "kind": "قاعدة الاجتهادات الأممية",
+      "year": ""
+    },
+    {
+      "page": "committee.html",
+      "id": "statements",
+      "title": "البيانات والإعلانات والقرارات",
+      "body": "تنشر اللجنة بيانات وقرارات ووثائق دوراتها. راجع موقع اللجنة وسجل الدورات لمعرفة تاريخ كل وثيقة وطبيعتها، ولا تعامل البيانات بوصفها تعديلات على الاتفاقية.",
+      "source": "https://www.ohchr.org/en/treaty-bodies/crpd",
+      "kind": "فهرس رسمي",
+      "year": ""
+    },
+    {
+      "page": "committee.html",
+      "id": "rapporteur",
+      "title": "المقرر الخاص المعني بحقوق الأشخاص ذوي الإعاقة",
+      "body": "ولاية مستقلة ضمن الإجراءات الخاصة لمجلس حقوق الإنسان، تنشر تقارير مواضيعية وزيارات قطرية ومراسلات. ليست لجنة الاتفاقية، ولا تملك إصدار أحكام ملزمة. أسماء شاغلي الولاية وتقاريرهم في صفحة الولاية الرسمية.",
+      "source": "https://www.ohchr.org/en/special-procedures/sr-disability",
+      "kind": "إجراء خاص أممي",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-lby",
+      "title": "ليبيا — رصد الاتفاقية",
+      "body": "تقرير أولي متأخر وفق السجل الأممي المتاح. الموعد المسجل للتقرير الأولي 2020-03-13. السجل المتاح يصنفه Overdue report؛ لا يثبت هذا وحده حالة تنفيذ جميع الحقوق. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2018-02-13.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBY&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-dza",
+      "title": "الجزائر — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-12-04.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DZA&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-bhr",
+      "title": "البحرين — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2011-09-22.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=BHR&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-com",
+      "title": "جزر القمر — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2016-06-16.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=COM&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-dji",
+      "title": "جيبوتي — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2012-06-18.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=DJI&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-egy",
+      "title": "مصر — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-04-14.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=EGY&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-irq",
+      "title": "العراق — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2013-03-20.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=IRQ&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-jor",
+      "title": "الأردن — رصد الاتفاقية",
+      "body": "ملاحظات ختامية موثقة للتقرير الأولي. تتوفر الملاحظات الختامية للتقرير الأولي. هذه إحالة تاريخية وليست تصنيفًا لآخر وضع للتقارير. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-03-31.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=JOR&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-kwt",
+      "title": "الكويت — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2013-08-22.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=KWT&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-lbn",
+      "title": "لبنان — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2025-06-05.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=LBN&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-mrt",
+      "title": "موريتانيا — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2012-04-03.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MRT&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-mar",
+      "title": "المغرب — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-04-08.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=MAR&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-omn",
+      "title": "عمان — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-01-06.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=OMN&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-pse",
+      "title": "فلسطين — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2014-04-02.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=PSE&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-qat",
+      "title": "قطر — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-05-13.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=QAT&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-sau",
+      "title": "السعودية — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-06-24.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SAU&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-som",
+      "title": "الصومال — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2019-08-06.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SOM&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-sdn",
+      "title": "السودان — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-04-24.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SDN&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-syr",
+      "title": "سوريا — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-07-10.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=SYR&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-tun",
+      "title": "تونس — رصد الاتفاقية",
+      "body": "ملاحظات ختامية موثقة للتقريرين الثاني والثالث. تتوفر وثيقة الملاحظات الختامية لعام 2023. لا يُستنتج منها وضع جميع الاستحقاقات اللاحقة. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2008-04-02.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=TUN&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-are",
+      "title": "الإمارات — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2010-03-19.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=ARE&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "monitoring.html",
+      "id": "country-yem",
+      "title": "اليمن — رصد الاتفاقية",
+      "body": "حالة التقارير قيد التحقق. راجع سجل الدولة الرسمي للتقارير الحكومية والموازية وقوائم المسائل والملاحظات الختامية. لم تُدقّق حالة آخر تقرير بعد. تاريخ إيداع صك الاتفاقية في نسخة الأطلس: 2009-03-26.",
+      "source": "https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/Countries.aspx?CountryCode=YEM&Lang=AR",
+      "kind": "رصد وثائقي؛ لا يمثل تقييم الامتثال",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "undis",
+      "title": "استراتيجية الأمم المتحدة لإدماج منظور الإعاقة UNDIS 2.0",
+      "body": "إطار إدماج الإعاقة في عمل منظومة الأمم المتحدة للفترة 2026–2030؛ القيادة والمساءلة والبرامج والإتاحة.",
+      "source": "https://www.un.org/en/disabilitystrategy",
+      "kind": "استراتيجية مؤسسية",
+      "year": "2026–2030"
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "undis-report",
+      "title": "تقرير الأمين العام عن إدماج الإعاقة",
+      "body": "تقرير 2025 عن تنفيذ الاستراتيجية في منظومة الأمم المتحدة والانتقال إلى المرحلة الثانية.",
+      "source": "https://www.un.org/disabilitystrategy/sgreport",
+      "kind": "تقرير أممي",
+      "year": "2025"
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "escwa-2023",
+      "title": "الإعاقة في المنطقة العربية 2023",
+      "body": "تقرير إقليمي للإسكوا عن الإعاقة في الدول العربية؛ ارجع إلى منهجية التقرير قبل المقارنة الإحصائية.",
+      "source": "https://www.unescwa.org/sites/default/files/pubs/pdf/disability-arab-region-2023-english.pdf",
+      "kind": "تقرير إقليمي",
+      "year": "2023 (عنوان الإصدار)"
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "escwa-assessment",
+      "title": "تقييم وتحديد الإعاقة في الدول العربية",
+      "body": "دراسة الإسكوا حول ممارسات التقييم والتحديد، والانتقال من المقاربة الطبية إلى المقاربات الوظيفية والاجتماعية.",
+      "source": "https://www.unescwa.org/sites/default/files/pubs/pdf/disisability-assessment-determination-arab-countries-english_0.pdf",
+      "kind": "دراسة إقليمية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "escwa-platform",
+      "title": "المنصة العربية للإدماج الرقمي",
+      "body": "مصدر إقليمي للتشريعات والسياسات والإتاحة الرقمية من الإسكوا.",
+      "source": "https://e-inclusion.unescwa.org/",
+      "kind": "بوابة معرفية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "escwa",
+      "title": "إصدارات الإسكوا",
+      "body": "بوابة الناشر للبحث عن موجزات السياسات والتقارير الوطنية والحماية الاجتماعية والإعاقة.",
+      "source": "https://www.unescwa.org/publications",
+      "kind": "فهرس ناشر",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "icf",
+      "title": "التصنيف الدولي لتأدية الوظائف والعجز والصحة ICF",
+      "body": "تصنيف منظمة الصحة العالمية للوظائف والعجز والصحة منذ 2001؛ يصف الوظائف والأنشطة والمشاركة والعوامل البيئية ولا يلغي جميع التصنيفات الطبية.",
+      "source": "https://www.who.int/classifications/international-classification-of-functioning-disability-and-health",
+      "kind": "تصنيف دولي",
+      "year": "2001"
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "world-report",
+      "title": "التقرير العالمي حول الإعاقة",
+      "body": "تقرير منظمة الصحة العالمية والبنك الدولي عن أوضاع الإعاقة والسياسات والخدمات؛ بياناته تاريخية ولا تمثل تقديرات اليوم.",
+      "source": "https://www.who.int/publications/i/item/9789241564182",
+      "kind": "كتاب وتقرير",
+      "year": "2011"
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "cbr",
+      "title": "دليل التأهيل المرتكز على المجتمع CBR",
+      "body": "أدلة للتأهيل المجتمعي والصحة والتعليم وسبل العيش والمشاركة والتمكين.",
+      "source": "https://www.who.int/publications/i/item/9789241548052",
+      "kind": "دليل عملي",
+      "year": "2010"
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "ilo",
+      "title": "منظمة العمل الدولية — NORMLEX",
+      "body": "الاتفاقيات C111 (التمييز في الاستخدام والمهنة) وC159 (التأهيل المهني والعمالة) وC102 (الضمان الاجتماعي) والتوصية R168؛ تحقق من تصديق كل دولة قبل الاستدلال بالإلزام.",
+      "source": "https://normlex.ilo.org/",
+      "kind": "قاعدة معايير العمل",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "unesco",
+      "title": "اليونسكو — الحق في التعليم",
+      "body": "مصدر للحق في التعليم وعدم التمييز والسياسات التعليمية؛ راجع النصوص وحالة التصديق.",
+      "source": "https://www.unesco.org/en/right-education",
+      "kind": "بوابة دولية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "unicef",
+      "title": "اليونيسف — الأطفال ذوو الإعاقة",
+      "body": "دراسات وأدلة حول حقوق الأطفال ذوي الإعاقة والتعليم الدامج والمشاركة.",
+      "source": "https://www.unicef.org/disabilities",
+      "kind": "بوابة دولية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "ohchr",
+      "title": "المفوضية السامية لحقوق الإنسان",
+      "body": "مواد حقوقية وآليات أممية وتقارير ومصادر متخصصة في الإعاقة.",
+      "source": "https://www.ohchr.org/en/disabilities",
+      "kind": "بوابة دولية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "cedaw",
+      "title": "حقوق المرأة — لجنة القضاء على التمييز ضد المرأة",
+      "body": "وثائق اللجنة المتعلقة بحقوق النساء، ومنها التوصية العامة رقم 18 بشأن النساء ذوات الإعاقة. ترتبط أيضًا بالمادة 6 والتعليق العام رقم 3 من اتفاقية الإعاقة.",
+      "source": "https://www.ohchr.org/en/treaty-bodies/cedaw",
+      "kind": "آلية تعاهدية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "digital-library",
+      "title": "مكتبة الأمم المتحدة الرقمية",
+      "body": "البحث بالرمز الأممي أو العنوان للوصول إلى التقارير والوثائق بلغاتها الرسمية.",
+      "source": "https://digitallibrary.un.org/?ln=ar",
+      "kind": "فهرس رسمي",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "almanal",
+      "title": "مجلة المنال",
+      "body": "دورية معرفية وتوعوية متخصصة؛ الرجوع إلى موقع المجلة لمعرفة الأعداد والناشر.",
+      "source": "https://almanalmagazine.com/",
+      "kind": "دورية عربية",
+      "year": ""
+    },
+    {
+      "page": "knowledge-library.html",
+      "id": "egypt-journals",
+      "title": "بنك المعرفة المصري — الدوريات العلمية",
+      "body": "فهرس للبحث عن مجلات التربية الخاصة والتأهيل والدمج؛ لا يُستنتج من الإدراج تصنيف المجلة أو معامل تأثيرها.",
+      "source": "https://journals.ekb.eg/",
+      "kind": "فهرس دوريات",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "aopd",
+      "title": "المنظمة العربية للأشخاص ذوي الإعاقة AOPD",
+      "body": "شبكة إقليمية عربية مدرجة في شبكة التحالف الدولي للإعاقة؛ راجع بيانات العضوية والتمثيل من المصدر.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات عربية وإقليمية",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "ida",
+      "title": "التحالف الدولي للإعاقة IDA",
+      "body": "تحالف لشبكات عالمية وإقليمية في مجال حقوق الأشخاص ذوي الإعاقة.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "تحالفات تمثيلية",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "wfd",
+      "title": "الاتحاد العالمي للصم WFD",
+      "body": "حقوق الصم ولغات الإشارة. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "wbu",
+      "title": "الاتحاد العالمي للمكفوفين WBU",
+      "body": "حقوق الأشخاص المكفوفين وضعاف البصر. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "wfdb",
+      "title": "الاتحاد العالمي للصم المكفوفين WFDB",
+      "body": "حقوق الأشخاص ذوي الإعاقة السمعية البصرية المزدوجة. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "wnusp",
+      "title": "الشبكة العالمية لمستخدمي والناجين من الطب النفسي WNUSP",
+      "body": "حقوق الأشخاص ذوي الإعاقة النفسية الاجتماعية. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "ifhoh",
+      "title": "الاتحاد الدولي لضعاف السمع IFHOH",
+      "body": "حقوق الأشخاص ضعاف السمع. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "adf",
+      "title": "المنتدى الأفريقي للإعاقة ADF",
+      "body": "شبكة إقليمية أفريقية. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "edf",
+      "title": "المنتدى الأوروبي للإعاقة EDF",
+      "body": "شبكة إقليمية أوروبية. مدرج في شبكة IDA؛ راجع ملف العضو.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات تمثيلية بحسب دليل IDA",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "ii",
+      "title": "Inclusion International — الاحتواء الشامل الدولي",
+      "body": "شبكة تعمل مع الأشخاص ذوي الإعاقة الذهنية وأسرهم، مدرجة لدى IDA؛ لا نجزم بتصنيفها وفق التعليق العام 7 دون مراجعة حوكمتها.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات مشتركة وتمثيل أسري",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "dsi",
+      "title": "Down Syndrome International — متلازمة داون الدولية",
+      "body": "شبكة معنية بحقوق الأشخاص ذوي متلازمة داون؛ مدرجة لدى IDA، ويحتاج تصنيف الحوكمة إلى مراجعة مستقلة.",
+      "source": "https://www.internationaldisabilityalliance.org/our-network",
+      "kind": "شبكات مشتركة وتمثيل أسري",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "iddc",
+      "title": "الاتحاد الدولي للإعاقة والتنمية IDDC",
+      "body": "تحالف يعمل في التنمية الدولية الدامجة.",
+      "source": "https://www.iddcconsortium.net/",
+      "kind": "جهات داعمة وتنموية",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "hi",
+      "title": "الإنسانية والإدماج Humanity & Inclusion",
+      "body": "منظمة تنمية وعمل إنساني دامجة.",
+      "source": "https://www.hi.org/",
+      "kind": "جهات داعمة وتنموية",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "cbm",
+      "title": "CBM Global Disability Inclusion",
+      "body": "منظمة تنموية تدعم الإدماج والعمل مع الشركاء.",
+      "source": "https://cbm-global.org/",
+      "kind": "جهات داعمة وتنموية",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "sightsavers",
+      "title": "Sightsavers",
+      "body": "منظمة تعمل في صحة العيون وحقوق الأشخاص ذوي الإعاقة.",
+      "source": "https://www.sightsavers.org/",
+      "kind": "جهات داعمة وتنموية",
+      "year": ""
+    },
+    {
+      "page": "organizations.html",
+      "id": "drf",
+      "title": "صندوق حقوق الإعاقة DRF",
+      "body": "جهة مانحة متخصصة في دعم العمل الحقوقي؛ راجع شروط الأهلية والدول والدعوات الحالية، ولا يمثل الإدراج فرصة تمويل مفتوحة.",
+      "source": "https://disabilityrightsfund.org/",
+      "kind": "جهات مانحة",
+      "year": ""
+    },
+    {
+      "page": "advocacy.html",
+      "id": "opd",
+      "title": "منظمات الأشخاص ذوي الإعاقة OPDs",
+      "body": "منظمات يقودها ويديرها الأشخاص ذوو الإعاقة وفق المعايير الموضحة في التعليق العام 7. يختلف هذا عن منظمات الخدمات؛ افحص الحوكمة والعضوية قبل التصنيف.",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/7",
+      "kind": "قاموس حقوقي",
+      "year": ""
+    },
+    {
+      "page": "advocacy.html",
+      "id": "accommodation",
+      "title": "الترتيبات التيسيرية المعقولة",
+      "body": "تعديلات لازمة ومناسبة لحالة فردية لا تفرض عبئًا غير متناسب أو غير ضروري؛ يندرج الحرمان منها ضمن التمييز وفق المادة 2.",
+      "source": "https://docs.un.org/ar/A/RES/61/106",
+      "kind": "قاموس حقوقي",
+      "year": ""
+    },
+    {
+      "page": "advocacy.html",
+      "id": "accessibility",
+      "title": "إمكانية الوصول",
+      "body": "تدابير عامة لإزالة الحواجز في البيئة والنقل والمعلومات والخدمات؛ تختلف عن الترتيبات الفردية المعقولة.",
+      "source": "https://docs.un.org/ar/CRPD/C/GC/2",
+      "kind": "قاموس حقوقي",
+      "year": ""
+    },
+    {
+      "page": "advocacy.html",
+      "id": "parallel",
+      "title": "التقرير الموازي",
+      "body": "وثيقة مستقلة تقدمها منظمات المجتمع المدني أو الأشخاص ذوو الإعاقة إلى اللجنة لعرض أدلة وملاحظات حول التنفيذ، مع تحديد المادة والمصدر والتوصية.",
+      "source": "https://www.ohchr.org/en/treaty-bodies/crpd",
+      "kind": "أداة مناصرة",
+      "year": ""
+    },
+    {
+      "page": "advocacy.html",
+      "id": "information",
+      "title": "طلب معلومات أو مراسلة رسمية",
+      "body": "نموذج عملي: حدد الجهة، والموضوع، والمعلومات المطلوبة، والفترة، والصيغة المتاحة، واطلب الرد عبر وسيلة مناسبة. لا تفترض وجود مهلة ملزمة دون سند وطني.",
+      "source": "https://docs.un.org/ar/A/RES/61/106",
+      "kind": "نموذج تحريري",
+      "year": ""
+    },
+    {
+      "page": "advocacy.html",
+      "id": "complaint",
+      "title": "شكوى بشأن الإتاحة أو التمييز",
+      "body": "وثق الواقعة والتاريخ والحاجز والجهة المعنية والأثر والطلب المحدد والسند القانوني. تحقق من جهة الاختصاص والمهل الوطنية. لا تدخل بيانات شخصية في المنصة.",
+      "source": "https://docs.un.org/ar/A/RES/61/106",
+      "kind": "نموذج تحريري",
+      "year": ""
+    }
+  ]
+}
