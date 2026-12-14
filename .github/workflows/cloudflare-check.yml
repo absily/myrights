@@ -1,0 +1,44 @@
+name: Cloudflare connection check
+on:
+  push:
+    branches: [platform]
+    paths:
+      - '.github/workflows/cloudflare-check.yml'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+    steps:
+      - name: Verify credentials and service access without changes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, urllib.request, urllib.error, json
+          token = os.environ.get('CF_API_TOKEN', '')
+          account = os.environ.get('CF_ACCOUNT_ID', '')
+          if not token or not re.fullmatch(r'[0-9a-fA-F]{32}', account):
+              raise SystemExit('Missing token or invalid account ID format.')
+          base = 'https://api.cloudflare.com/client/v4'
+          def check(label, path):
+              req = urllib.request.Request(base + path, headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/json'})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      data = json.load(response)
+                  ok = data.get('success') is True
+                  print(label + ': ' + ('OK' if ok else 'API rejected request'))
+                  return ok
+              except urllib.error.HTTPError as err:
+                  print(label + ': HTTP ' + str(err.code))
+              except Exception:
+                  print(label + ': connection failed')
+              return False
+          prefix = '/accounts/' + account
+          results = [check('D1', prefix + '/d1/database'), check('R2', prefix + '/r2/buckets'), check('Workers', prefix + '/workers/scripts')]
+          if not all(results):
+              raise SystemExit('One or more services could not be accessed.')
+          PY
