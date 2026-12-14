@@ -1,0 +1,37 @@
+name: Configure MyRights admin binding
+on:
+  push:
+    branches: [platform]
+    paths: ['.github/workflows/myrights-admin-binding.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Set admin binding on dedicated Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          ADMIN_TOKEN: ${{ secrets.MYRIGHTS_ADMIN_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re,urllib.request,urllib.error
+          token=os.environ['ADMIN_TOKEN']
+          if len(token)<32: raise SystemExit('Admin token must be at least 32 characters')
+          account=os.environ['CLOUDFLARE_ACCOUNT_ID']
+          if not re.fullmatch('[0-9a-fA-F]{32}',account): raise SystemExit('Invalid account ID')
+          url='https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/scripts/myrights-downloads/secrets'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          req=urllib.request.Request(url,method='PUT',headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],'Content-Type':'application/json','User-Agent':'MyRights-Deployment/1.0'},data=json.dumps({'name':'ADMIN_TOKEN','type':'secret_text','text':token}).encode())
+          try:
+              with urllib.request.build_opener(NoRedirect).open(req,timeout=25) as r:
+                  result=json.load(r)
+          except urllib.error.HTTPError as e:
+              raise SystemExit('Cloudflare returned HTTP '+str(e.code))
+          if result.get('success') is not True: raise SystemExit('Cloudflare rejected binding')
+          print('Admin binding configured successfully.')
+          PY
