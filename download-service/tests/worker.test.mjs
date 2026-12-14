@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {randomUUID} from 'node:crypto';
+
+const catalog = JSON.parse(readFileSync(new URL('../src/catalog.json', import.meta.url), 'utf8'));
+const frontend = JSON.parse(readFileSync(new URL('../../engineering-codes.json', import.meta.url), 'utf8'));
+const source = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+const worker = (await import('data:text/javascript;base64,' + Buffer.from(source.replace('import catalog from "./catalog.json";', 'const catalog = '+JSON.stringify(catalog)+';')).toString('base64'))).default;
+const origin='https://myrights.ly', token='a'.repeat(40);
+function setup(pdf=true){
+ const sql=new DatabaseSync(':memory:');
+ sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
+ const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(){return pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null}}};
+ const call=(path,options={})=>worker.fetch(new Request('https://downloads.myrights.ly'+path,options),env);
+ const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
+ const stats=(key=token)=>call('/v1/stats',{headers:{Authorization:'Bearer '+key}});
+ return {sql,env,call,download,stats};
+}
+test('front and back catalogs agree; 249 distinct regions',()=>{assert.deepEqual(frontend,catalog);assert.equal(new Set(catalog.countries).size,249)});
+test('private PDF returned, request counted only once on retry',async()=>{const s=setup();const requestId=randomUUID();for(let i=0;i<2;i++){const r=await s.download({requestId});assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'application/pdf');assert.equal(r.headers.get('cache-control'),'no-store');assert.equal((await r.arrayBuffer()).byteLength,4)}const d=await (await s.stats()).json();assert.equal(d.total,1);assert.equal(d.countries,1);assert.deepEqual(d.byCountry,[{label:'LY',count:1}]);s.sql.close()});
+test('external reference recorded and returned from catalog',async()=>{const s=setup();const r=await s.download({code:'ada-2010',country:'US',role:'engineer',purpose:'design'});assert.equal(r.status,200);assert.equal((await r.json()).url,catalog.codes.find(c=>c.id==='ada-2010').external);const d=await (await s.stats()).json();assert.equal(d.total,1);assert.deepEqual(d.byRole,[{label:'engineer',count:1}]);s.sql.close()});
+test('invalid inputs and origin do not enter database',async()=>{const s=setup();for(const body of [{country:'XX'},{code:'not-a-code'},{role:'<script>'},{purpose:'bogus'},{requestId:'bad'}])assert.equal((await s.download(body)).status,400);assert.equal((await s.download({},'https://example.org')).status,403);assert.equal((await (await s.stats()).json()).total,0);s.sql.close()});
+test('missing PDF fails without false statistics',async()=>{const s=setup(false);assert.equal((await s.download()).status,503);assert.equal((await (await s.stats()).json()).total,0);s.sql.close()});
+test('stats deny wrong, absent, and unconfigured admin secrets',async()=>{const s=setup();assert.equal((await s.stats('wrong')).status,401);assert.equal((await s.call('/v1/stats')).status,401);delete s.env.ADMIN_TOKEN;assert.equal((await s.stats()).status,401);s.sql.close()});
+test('CORS preflight restricts origin and exposes no cached data',async()=>{const s=setup();const r=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:origin}});assert.equal(r.status,204);assert.equal(r.headers.get('access-control-allow-origin'),origin);assert.equal(r.headers.get('cache-control'),'no-store');const bad=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:'https://example.org'}});assert.equal(bad.status,403);assert.equal(bad.headers.get('access-control-allow-origin'),null);s.sql.close()});
