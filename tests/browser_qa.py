@@ -34,6 +34,29 @@ try:
                     page.wait_for_timeout(200)
                     # Isolate the actual rendered footer from sticky header and floating widgets for the design review.
                     footer.screenshot(path=str(shots/f"{viewport['width']}-{f.stem}-footer.png"),timeout=15000,style=".rights-header{visibility:hidden!important} #haqqi-launch,#back-to-top{visibility:hidden!important}")
+            # Validate every local footer link against the rendered destination, including fragments.
+            # Cache destination metadata per viewport to avoid hundreds of duplicate HTTP requests.
+            from urllib.parse import urlsplit, urlunsplit, unquote
+            footer_targets = {}
+            for f in sorted(root.glob("*.html")):
+                page.goto(base+f.name,wait_until="domcontentloaded")
+                hrefs=page.locator(".rights-footer.rf-v2 a").evaluate_all("(links) => links.map(a => a.href)")
+                failures=[]
+                for href in hrefs:
+                    u=urlsplit(href)
+                    if (u.scheme,u.netloc)!=(urlsplit(base).scheme,urlsplit(base).netloc):
+                        continue
+                    target=urlunsplit((u.scheme,u.netloc,u.path,u.query,""))
+                    if target not in footer_targets:
+                        destination=browser.new_page(viewport=viewport)
+                        response=destination.goto(target,wait_until="domcontentloaded")
+                        ids=destination.locator("[id]").evaluate_all("(nodes) => nodes.map(n => n.id)")
+                        footer_targets[target]=(bool(response and response.ok),set(ids))
+                        destination.close()
+                    ok,ids=footer_targets[target]
+                    if not ok or (u.fragment and unquote(u.fragment) not in ids):
+                        failures.append(href)
+                check(f"{viewport['width']} {f.name} footer local links and fragments {failures}",bool(hrefs) and not failures)
             page.goto(base+"monitoring.html")
             page.locator("#k-search").fill("ليبيا")
             check("monitoring filter Libya",page.locator("#countries .k-record:visible").count()==1)
