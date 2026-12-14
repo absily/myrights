@@ -13,7 +13,7 @@ jobs:
   integration:
     if: github.ref == 'refs/heads/platform'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -105,15 +105,26 @@ jobs:
               cf('/workers/scripts/'+name,'PUT',payload,'multipart/form-data; boundary='+boundary)
               worker=True
               cf('/workers/scripts/'+name+'/subdomain','POST',{'enabled':True,'previews_enabled':False})
+              route=cf('/workers/scripts/'+name+'/subdomain')
+              print('Script subdomain enabled:',route.get('enabled'))
               host='https://'+name+'.'+sd+'.workers.dev'
+              print('QA host:',host)
               auth={'Authorization':'Bearer '+key}
-              for attempt in range(12):
+              for attempt in range(24):
                   try:
                       status,_,raw=request(host+'/v1/stats',headers=auth)
                       if status==200: break
-                  except OSError: pass
-                  time.sleep(4)
-              else: raise RuntimeError('Worker endpoint not ready')
+                      detail=''
+                      try:
+                          code=json.loads(raw).get('error','')
+                          if code in ('unavailable','unauthorized','not_found','origin'): detail=code
+                      except Exception:
+                          match=re.search(rb'Error\s+(\d{4})',raw[:8192],re.I)
+                          if match: detail=match.group(1).decode()
+                      print('Worker response attempt',attempt+1,'HTTP',status,detail)
+                  except OSError as e: print('Worker connection attempt',attempt+1,type(e).__name__,type(getattr(e,'reason',None)).__name__)
+                  time.sleep(5)
+              else: raise RuntimeError('Worker endpoint not ready; see HTTP diagnostics above')
               assert json.loads(raw)['total']==0
               assert request(host+'/v1/stats')[0]==401
               assert request(host+'/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
