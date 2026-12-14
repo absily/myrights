@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1]
 server=subprocess.Popen([sys.executable,"-m","http.server","8766","--bind","127.0.0.1"],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 base="http://127.0.0.1:8766/"
-api="https://downloads.myrights.ly"
+api="https://myrights-downloads.3bdusalam.workers.dev"
 data={"total":2,"countries":2,"byCountry":[{"label":"LY","count":1},{"label":"GB","count":1}],"byNetworkCountry":[{"label":"US","count":2}],"byCode":[{"label":"ludc-2025","count":2}],"byMonth":[{"label":"2026-12","count":2}],"byRole":[],"byPurpose":[]}
 received=[]
 def mock(route):
