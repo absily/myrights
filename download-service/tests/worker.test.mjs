@@ -12,8 +12,9 @@ const origin='https://myrights.ly', token='a'.repeat(40);
 function setup(pdf=true){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
+ sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
  const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(){return pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null}}};
- const call=(path,options={})=>worker.fetch(new Request('https://downloads.myrights.ly'+path,options),env);
+ const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
  const stats=(key=token)=>call('/v1/stats',{headers:{Authorization:'Bearer '+key}});
  return {sql,env,call,download,stats};
@@ -25,3 +26,5 @@ test('invalid inputs and origin do not enter database',async()=>{const s=setup()
 test('missing PDF fails without false statistics',async()=>{const s=setup(false);assert.equal((await s.download()).status,503);assert.equal((await (await s.stats()).json()).total,0);s.sql.close()});
 test('stats deny wrong, absent, and unconfigured admin secrets',async()=>{const s=setup();assert.equal((await s.stats('wrong')).status,401);assert.equal((await s.call('/v1/stats')).status,401);delete s.env.ADMIN_TOKEN;assert.equal((await s.stats()).status,401);s.sql.close()});
 test('CORS preflight restricts origin and exposes no cached data',async()=>{const s=setup();const r=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:origin}});assert.equal(r.status,204);assert.equal(r.headers.get('access-control-allow-origin'),origin);assert.equal(r.headers.get('cache-control'),'no-store');const bad=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:'https://example.org'}});assert.equal(bad.status,403);assert.equal(bad.headers.get('access-control-allow-origin'),null);s.sql.close()});
+
+test('network country is distinct from declared country; ignores client-provided location',async()=>{const s=setup();const requestId=randomUUID();const r=await s.call('/v1/download',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-IPCountry':'DE'},body:JSON.stringify({code:'ludc-2025',country:'LY',network_country:'FR',requestId})},{country:'GB'});assert.equal(r.status,200);assert.equal((await s.download({network_country:'FR'})).status,200);const d=await(await s.stats()).json();assert.deepEqual(d.byCountry,[{label:'LY',count:2}]);assert.deepEqual(d.byNetworkCountry,[{label:'',count:1},{label:'GB',count:1}]);assert.deepEqual(s.sql.prepare('SELECT network_country FROM download_requests WHERE request_id=?').get(requestId).network_country,'GB');s.sql.close()});
