@@ -23,7 +23,7 @@ try:
                 check(f"{viewport['width']} {f.name} HTTP",res and res.ok)
                 check(f"{viewport['width']} {f.name} no horizontal overflow",page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"))
                 footer=page.locator(".rights-footer.rf-v2")
-                check(f"{viewport['width']} {f.name} footer 4 groups / 20 links",footer.locator(".rf-group").count()==4 and footer.locator(".rf-group a").count()==20)
+                check(f"{viewport['width']} {f.name} footer 4 groups / 21 links",footer.locator(".rf-group").count()==4 and footer.locator(".rf-group a").count()==21)
                 check(f"{viewport['width']} {f.name} footer responsive columns",footer.locator(".rf-directory").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")== (4 if viewport["width"]>760 else 2))
                 check(f"{viewport['width']} {f.name} footer within viewport",footer.evaluate("(e) => e.scrollWidth <= e.clientWidth+2"))
                 if f.name in ["index.html","monitoring.html","committee.html","knowledge-library.html","organizations.html"]:
