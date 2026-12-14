@@ -1,0 +1,125 @@
+name: Prepare MyRights permanent service (locked)
+on:
+  push:
+    branches: [platform]
+    paths: ['.github/workflows/myrights-provision.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: myrights-production-provision
+  cancel-in-progress: false
+jobs:
+  provision:
+    if: github.ref == 'refs/heads/platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare dedicated resources and locked Worker
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          MYRIGHTS_ADMIN_TOKEN: ${{ secrets.MYRIGHTS_ADMIN_TOKEN }}
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import os, re, json, secrets, time, uuid, urllib.request as u, urllib.error as ue
+          from pathlib import Path
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=u.build_opener(NoRedirect)
+          token=os.environ['CF_API_TOKEN']
+          account=os.environ['CF_ACCOUNT_ID']
+          assert token and re.fullmatch('[0-9a-fA-F]{32}',account)
+          base='https://api.cloudflare.com/client/v4/accounts/'+account
+          worker='myrights-downloads'
+          bucket='myrights-documents'
+          key=os.environ.get('MYRIGHTS_ADMIN_TOKEN','')
+          if key and len(key)<32: raise RuntimeError('Admin token must be at least 32 characters.')
+          generated=not key
+          if generated: key=secrets.token_urlsafe(48)
+          print('::add-mask::'+key)
+          def request(url,method='GET',data=None,headers=None):
+              try:
+                  with opener.open(u.Request(url,data=data,headers=headers or {},method=method),timeout=20) as r:
+                      return r.status,r.headers,r.read()
+              except ue.HTTPError as e:
+                  return e.code,e.headers,e.read()
+          def cf(path,method='GET',body=None,ctype='application/json'):
+              if body is not None and not isinstance(body,bytes): body=json.dumps(body).encode()
+              status,_,raw=request(base+path,method,body,{'Authorization':'Bearer '+token,'Content-Type':ctype})
+              try: d=json.loads(raw)
+              except Exception: d={}
+              if not (200<=status<300 and d.get('success') is True):
+                  codes=[x.get('code') for x in d.get('errors',[]) if isinstance(x,dict)]
+                  raise RuntimeError(method+' '+re.sub(r'[0-9a-f-]{32,36}','[id]',path)+' HTTP '+str(status)+' codes '+str(codes))
+              return d.get('result')
+          sd=cf('/workers/subdomain').get('subdomain','')
+          assert re.fullmatch('[a-z0-9][a-z0-9-]{0,62}',sd), 'Existing workers.dev hostname required'
+          scripts=cf('/workers/scripts')
+          if not isinstance(scripts,list): raise RuntimeError('Unexpected Worker inventory')
+          if any(x.get('id')==worker or x.get('name')==worker for x in scripts):
+              raise RuntimeError('Named Worker already exists; refusing to overwrite it during initial provisioning')
+          dbs=cf('/d1/database?name='+worker)
+          if not isinstance(dbs,list): raise RuntimeError('Unexpected D1 inventory')
+          existing=[x for x in dbs if x.get('name')==worker]
+          if existing: raise RuntimeError('Named D1 database already exists; refusing to modify it in initial provisioning')
+          buckets=cf('/r2/buckets')
+          if not isinstance(buckets,dict) or not isinstance(buckets.get('buckets'),list): raise RuntimeError('Unexpected R2 inventory')
+          if any(x.get('name')==bucket for x in buckets['buckets']):
+              raise RuntimeError('Named R2 bucket already exists; refusing to modify it in initial provisioning')
+          # No subscriptions, account-wide settings, DNS zones, or unrelated resources are modified.
+          db=cf('/d1/database','POST',{'name':worker})['uuid']
+          assert re.fullmatch('[0-9a-f-]{36}',db)
+          for migration in sorted(Path('download-service/migrations').glob('*.sql')):
+              for stmt in migration.read_text().split(';'):
+                  if stmt.strip():
+                      out=cf('/d1/database/'+db+'/query','POST',{'sql':stmt})
+                      assert isinstance(out,list) and all(x.get('success') for x in out)
+          print('Permanent D1 database initialized:',worker)
+          cf('/r2/buckets','POST',{'name':bucket})
+          print('Permanent private R2 bucket initialized:',bucket)
+          catalog=json.loads(Path('download-service/src/catalog.json').read_text())
+          source=Path('download-service/src/index.js').read_text()
+          assert 'import catalog from "./catalog.json";' in source and 'export default {' in source
+          source=source.replace('import catalog from "./catalog.json";','const catalog='+json.dumps(catalog,ensure_ascii=True)+';',1).replace('export default {','const actual = {',1)
+          source+='\nexport default {async fetch(req,env){const path=new URL(req.url).pathname;if(path==="/healthz"&&req.method==="GET")return respond({service:"MY RIGHTS",status:"maintenance" },200,{"X-Robots-Tag":"noindex"});if(path==="/v1/download")return respond({error:"not_ready"},503);return actual.fetch(req,env)}};'
+          metadata={'main_module':'worker.mjs','compatibility_date':'2025-08-01','observability':{'enabled':False},'bindings':[{'type':'d1','name':'DB','id':db},{'type':'r2_bucket','name':'DOCUMENTS','bucket_name':bucket},{'type':'secret_text','name':'ADMIN_TOKEN','text':key}]}
+          boundary='myrights'+secrets.token_hex(12)
+          parts=[]
+          for field,filename,mime,value in [('metadata',None,'application/json',json.dumps(metadata).encode()),('worker.mjs','worker.mjs','application/javascript+module',source.encode())]:
+              disp='Content-Disposition: form-data; name="'+field+'"'+('; filename="'+filename+'"' if filename else '')
+              parts.append(('--'+boundary+'\r\n'+disp+'\r\nContent-Type: '+mime+'\r\n\r\n').encode()+value+b'\r\n')
+          payload=b''.join(parts)+('--'+boundary+'--\r\n').encode()
+          cf('/workers/scripts/'+worker,'PUT',payload,'multipart/form-data; boundary='+boundary)
+          cf('/workers/scripts/'+worker+'/subdomain','POST',{'enabled':True,'previews_enabled':False})
+          route=cf('/workers/scripts/'+worker+'/subdomain')
+          assert route.get('enabled') is True
+          host='https://'+worker+'.'+sd+'.workers.dev'
+          print('Dedicated locked Worker deployed:',host)
+          print('Health URL:',host+'/healthz')
+          print('Admin token:', 'temporary random key; owner needs to set permanent key' if generated else 'configured from dedicated GitHub secret')
+          def diagnostic(path,headers=None):
+              status,h,raw=request(host+path,headers=headers or {})
+              print(path,'HTTP',status,'server',str(h.get('Server',''))[:80],'content-type',str(h.get('Content-Type',''))[:80],'cf-ray-present',bool(h.get('CF-Ray')),'access-header-present',any(k.lower().startswith('cf-access') for k in h.keys()))
+              body=raw[:20000].lower()
+              print('Response classification:', [s.decode() for s in [b'cloudflare access',b'error 1020',b'error 1010',b'forbidden',b'access denied',b'blocked',b'cloudflare',b'not_ready'] if s in body])
+              return status,raw
+          for _ in range(3):
+              try:
+                  status,body=diagnostic('/healthz',{'User-Agent':'MyRights-Health/1.0','Accept':'application/json'})
+                  if status==200:
+                      assert json.loads(body).get('status')=='maintenance'
+                      break
+              except OSError as e: print('Health connection error:',type(e).__name__)
+              time.sleep(5)
+          else: raise RuntimeError('Worker published but HTTP health check blocked; public downloads remain locked')
+          status,body=diagnostic('/v1/stats',{'Authorization':'Bearer '+key,'Accept':'application/json'})
+          assert status==200 and json.loads(body).get('total')==0
+          assert diagnostic('/v1/stats')[0]==401
+          assert diagnostic('/v1/download')[0]==503
+          print('Live health, authenticated database stats, unauthorized rejection, and maintenance lock: OK')
+          PY
