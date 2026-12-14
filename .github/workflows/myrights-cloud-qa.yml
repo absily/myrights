@@ -1,0 +1,153 @@
+name: MyRights isolated Cloudflare integration
+on:
+  push:
+    branches: [platform]
+    paths: ['.github/workflows/myrights-cloud-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: myrights-cloud-qa
+  cancel-in-progress: false
+jobs:
+  integration:
+    if: github.ref == 'refs/heads/platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Provision isolated resources, test, and clean up
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import os, json, re, secrets, time, uuid, urllib.request as u, urllib.error as ue
+          from pathlib import Path
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=u.build_opener(NoRedirect)
+          token=os.environ['CF_API_TOKEN']
+          account=os.environ['CF_ACCOUNT_ID']
+          assert token and re.fullmatch('[0-9a-fA-F]{32}',account), 'Missing credentials'
+          base='https://api.cloudflare.com/client/v4/accounts/'+account
+          name='myrights-qa-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          key=secrets.token_urlsafe(48)
+          print('::add-mask::'+key)
+          def request(url,method='GET',data=None,headers=None):
+              try:
+                  with opener.open(u.Request(url,data=data,headers=headers or {},method=method),timeout=30) as r:
+                      return r.status,r.headers,r.read()
+              except ue.HTTPError as e:
+                  return e.code,e.headers,e.read()
+          def cf(path,method='GET',body=None,ctype='application/json'):
+              if body is not None and not isinstance(body,bytes): body=json.dumps(body).encode()
+              status,_,raw=request(base+path,method,body,{'Authorization':'Bearer '+token,'Content-Type':ctype})
+              try: d=json.loads(raw)
+              except Exception: d={}
+              if not (200<=status<300 and d.get('success') is True):
+                  codes=[x.get('code') for x in d.get('errors',[]) if isinstance(x,dict)]
+                  raise RuntimeError(method+' '+re.sub(r'[0-9a-f-]{32,36}','[id]',path)+' HTTP '+str(status)+' codes '+str(codes))
+              return d.get('result')
+          def sql(stmt):
+              out=cf('/d1/database/'+db+'/query','POST',{'sql':stmt})
+              if not isinstance(out,list) or not all(x.get('success') for x in out): raise RuntimeError('D1 query failed')
+              return out
+          db=None
+          bucket=False
+          worker=False
+          object_uploaded=False
+          cleanup_failed=False
+          try:
+              sd=cf('/workers/subdomain').get('subdomain','')
+              if not re.fullmatch('[a-z0-9][a-z0-9-]{0,62}',sd): raise RuntimeError('No existing workers.dev subdomain; not changing account settings')
+              print('Existing Workers subdomain available')
+              # Never upgrade a plan, add a billing subscription, or change a DNS zone.
+              cf('/r2/buckets')
+              db=cf('/d1/database','POST',{'name':name})['uuid']
+              assert re.fullmatch('[0-9a-f-]{36}',db)
+              for migration in sorted(Path('download-service/migrations').glob('*.sql')):
+                  for stmt in migration.read_text().split(';'):
+                      if stmt.strip(): sql(stmt)
+              print('D1 isolated database and migrations: OK')
+              cf('/r2/buckets','POST',{'name':name})
+              bucket=True
+              print('R2 isolated private bucket: OK')
+              catalog=json.loads(Path('download-service/src/catalog.json').read_text())
+              doc=next(c for c in catalog['codes'] if c['id']=='ludc-2025')
+              assert doc['object']=='ludc.pdf'
+              # A minimal valid PDF fixture, never the real legal document.
+              pdf=b'%PDF-1.4\n'
+              objs=[b'<< /Type /Catalog /Pages 2 0 R >>',b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] >>']
+              offsets=[]
+              for i,obj in enumerate(objs,1):
+                  offsets.append(len(pdf))
+                  pdf+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
+              xref=len(pdf)
+              pdf+=b'xref\n0 4\n0000000000 65535 f \n'+b''.join(f'{n:010d} 00000 n \n'.encode() for n in offsets)+b'trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n'+str(xref).encode()+b'\n%%EOF\n'
+              cf('/r2/buckets/'+name+'/objects/ludc.pdf','PUT',pdf,'application/pdf')
+              object_uploaded=True
+              print('R2 test PDF uploaded')
+              source=Path('download-service/src/index.js').read_text()
+              assert 'import catalog from "./catalog.json";' in source and 'export default {' in source
+              source=source.replace('import catalog from "./catalog.json";','const catalog='+json.dumps(catalog,ensure_ascii=True)+';',1).replace('export default {','const actual = {',1)
+              source+='\nexport default {async fetch(req,env){if(new URL(req.url).pathname!=="/v1/stats" && !(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return new Response("Unauthorized",{status:401});return actual.fetch(req,env)}};'
+              metadata={'main_module':'worker.mjs','compatibility_date':'2025-08-01','observability':{'enabled':False},'bindings':[{'type':'d1','name':'DB','id':db},{'type':'r2_bucket','name':'DOCUMENTS','bucket_name':name},{'type':'secret_text','name':'ADMIN_TOKEN','text':key}]}
+              boundary='myrights'+secrets.token_hex(12)
+              parts=[]
+              for field,filename,mime,value in [('metadata',None,'application/json',json.dumps(metadata).encode()),('worker.mjs','worker.mjs','application/javascript+module',source.encode())]:
+                  disp='Content-Disposition: form-data; name="'+field+'"'+('; filename="'+filename+'"' if filename else '')
+                  parts.append(('--'+boundary+'\r\n'+disp+'\r\nContent-Type: '+mime+'\r\n\r\n').encode()+value+b'\r\n')
+              payload=b''.join(parts)+('--'+boundary+'--\r\n').encode()
+              cf('/workers/scripts/'+name,'PUT',payload,'multipart/form-data; boundary='+boundary)
+              worker=True
+              cf('/workers/scripts/'+name+'/subdomain','POST',{'enabled':True,'previews_enabled':False})
+              host='https://'+name+'.'+sd+'.workers.dev'
+              auth={'Authorization':'Bearer '+key}
+              for attempt in range(12):
+                  try:
+                      status,_,raw=request(host+'/v1/stats',headers=auth)
+                      if status==200: break
+                  except OSError: pass
+                  time.sleep(4)
+              else: raise RuntimeError('Worker endpoint not ready')
+              assert json.loads(raw)['total']==0
+              assert request(host+'/v1/stats')[0]==401
+              assert request(host+'/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
+              print('Live Worker and admin authentication: OK')
+              headers={**auth,'Origin':'https://myrights.ly','Content-Type':'application/json'}
+              reqid=str(uuid.uuid4())
+              def download(code,country,request_id,extra=None):
+                  return request(host+'/v1/download','POST',json.dumps({'code':code,'country':country,'requestId':request_id}).encode(),extra or headers)
+              for i in range(2):
+                  status,h,raw=download('ludc-2025','LY',reqid)
+                  assert status==200 and h.get('Content-Type')=='application/pdf' and raw==pdf
+                  assert h.get('Access-Control-Allow-Origin')=='https://myrights.ly'
+              assert download('ludc-2025','XX',str(uuid.uuid4()))[0]==400
+              assert download('ludc-2025','LY',str(uuid.uuid4()),{'Origin':'https://myrights.ly','Content-Type':'application/json'})[0]==401
+              status,_,raw=download('ada-2010','GB',str(uuid.uuid4()))
+              assert status==200 and json.loads(raw)['url']==next(c['external'] for c in catalog['codes'] if c['id']=='ada-2010')
+              status,_,raw=request(host+'/v1/stats',headers=auth)
+              assert status==200
+              data=json.loads(raw)
+              assert data['total']==2 and data['countries']==2
+              assert {x['label']:x['count'] for x in data['byCountry']}=={'LY':1,'GB':1}
+              assert sum(x['count'] for x in data['byNetworkCountry'])==2
+              print('Live PDF delivery, reference link, duplicate prevention, CORS, and country statistics: OK')
+          finally:
+              def clean(path):
+                  global cleanup_failed
+                  try: cf(path,'DELETE')
+                  except Exception as e:
+                      cleanup_failed=True
+                      print('Cleanup failed:',str(e))
+              if worker: clean('/workers/scripts/'+name)
+              if object_uploaded: clean('/r2/buckets/'+name+'/objects/ludc.pdf')
+              if bucket: clean('/r2/buckets/'+name)
+              if db: clean('/d1/database/'+db)
+              if cleanup_failed: raise RuntimeError('Review isolated QA resources only: '+name)
+              print('Temporary QA resources removed; no production changes.')
+          PY
