@@ -81,6 +81,7 @@ status,h,raw=live('/admin/')
 assert status==200 and b'id="token"' in raw and 'frame-ancestors' in h.get('Content-Security-Policy','')
 assert live('/admin/admin.js')[0]==200 and live('/admin/admin.css')[0]==200
 assert live('/v1/stats')[0]==401
+assert live('/v1/admin/stats/reset','POST',b'{}',{'Content-Type':'application/json'})[0]==401
 assert live('/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
 assert live('/v1/admin/documents')[0]==401
 status,_,raw=live('/v1/admin/documents/ludc-2025')
@@ -88,6 +89,8 @@ assert status==401, 'Draft denial HTTP '+str(status)
 assert live('/v1/admin/documents/ludc-2025/approval','POST',b'{}',{'Content-Type':'application/json'})[0]==401
 assert live('/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-Type':'application/pdf'})[0]==401
 admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
+assert live('/v1/admin/stats/reset','POST',b'{}',{**admin_headers,'Content-Type':'application/json'})[0]==400
+print('Reset endpoint authentication and confirmation guard verified; production counters not reset')
 status,_,raw=live('/v1/admin/documents',headers=admin_headers)
 assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
 admin_docs={d['id']:d for d in json.loads(raw)['documents']}

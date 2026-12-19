@@ -6,13 +6,23 @@ base="http://127.0.0.1:8766/"
 api="https://myrights-downloads.3bdusalam.workers.dev"
 data={"total":2,"countries":2,"byCountry":[{"label":"LY","count":1},{"label":"GB","count":1}],"byNetworkCountry":[{"label":"US","count":2}],"byCode":[{"label":"ludc-2025","count":2}],"byMonth":[{"label":"2026-12","count":2}],"byRole":[],"byPurpose":[]}
 received=[]
+reset_calls=[]
+reset_done=False
 def mock(route):
+    global reset_done
     req=route.request
     headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}
     if req.method=="OPTIONS":
         return route.fulfill(status=204,headers=headers)
     if req.url.split("?")[0].endswith("/v1/admin/documents"):
         return route.fulfill(status=200,headers=headers,json={"documents":[{"id":"ludc-2025","title":"اللائحة الليبية","source":"https://tadamon.gov.ly/ludc2025/","status":"not_uploaded","size":0,"sha256":""}],"maxBytes":20971520})
+    if req.url.endswith("/v1/admin/stats/reset"):
+        assert req.headers.get("authorization")=="Bearer qa-browser-only-key"
+        payload=req.post_data_json
+        assert payload["confirm"]=="RESET_DOWNLOAD_STATISTICS"
+        reset_calls.append(payload)
+        reset_done=True
+        return route.fulfill(status=200,headers=headers,json={"status":"reset","resetId":payload["resetId"],"archived":2,"total":0})
     if req.url.split("?")[0].endswith("/v1/stats"):
         if req.headers.get("authorization")!="Bearer qa-browser-only-key":
             return route.fulfill(status=401,headers=headers,json={"error":"unauthorized"})
@@ -21,6 +31,7 @@ def mock(route):
         d={**data,"filters":filters,"catalog":{"countries":["LY","GB"],"codes":[{"id":"ludc-2025","title":"اللائحة الليبية"}],"roles":{},"purposes":{}}}
         if filters.get("country")=="LY":
             d.update(total=1,countries=1,byCountry=[{"label":"LY","count":1}],byNetworkCountry=[{"label":"US","count":1}],byCode=[{"label":"ludc-2025","count":1}],byMonth=[{"label":"2026-12","count":1}])
+        if reset_done:d.update(total=0,countries=0,byCountry=[],byNetworkCountry=[],byCode=[],byMonth=[],byRole=[],byPurpose=[])
         return route.fulfill(status=200,headers=headers,json=d)
     if req.url.endswith("/v1/download"):
         received.append(req.post_data_json)
@@ -31,6 +42,8 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
         for width in [390,1440]:
+            reset_done=False
+            reset_calls.clear()
             page=browser.new_page(viewport={"width":width,"height":900},accept_downloads=True)
             errors=[]
             page.on("pageerror",lambda err: errors.append(str(err)))
@@ -72,6 +85,15 @@ try:
                 page.locator("#csv").click()
             csv=pathlib.Path(exported.value.path()).read_text(encoding="utf-8-sig")
             assert "byNetworkCountry" in csv and "LY" in csv
+            page.once("dialog",lambda d:d.dismiss())
+            page.locator("#reset-stats").click()
+            assert not reset_calls
+            page.once("dialog",lambda d:d.accept())
+            page.locator("#reset-stats").click()
+            page.wait_for_function("document.querySelector('#total').textContent === '0'")
+            page.locator("#reset-status").filter(has_text="تم التصفير").wait_for()
+            assert len(reset_calls)==1
+            assert page.locator("#doc-code option").nth(1).count()==1
             page.locator("#logout").click()
             assert not page.locator("#dashboard").is_visible()
             assert not page.locator("#tables").inner_text().strip()

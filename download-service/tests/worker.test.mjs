@@ -13,7 +13,7 @@ function setup(pdf=true){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
- const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return (k.startsWith("drafts/")||k.startsWith("approved/"))?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const bytes=b instanceof Uint8Array?b:new Uint8Array(b);const h={body:bytes,size:bytes.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID(),async arrayBuffer(){return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}};drafts.set(k,h);return h},async delete(k){drafts.delete(k)}}};
+ const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{async batch(stmts){sql.exec("BEGIN");try{const out=[];for(const s of stmts){const result=await s._execute();out.push(result)}sql.exec("COMMIT");return out}catch(e){sql.exec("ROLLBACK");throw e}},prepare(query){const exec=(args)=>async()=>{const stmt=sql.prepare(query);return {success:true,results:/^SELECT\s/i.test(query)?stmt.all(...args):(stmt.run(...args),[])}};return {_execute:exec([]),bind(...args){return {_execute:exec(args),async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return (k.startsWith("drafts/")||k.startsWith("approved/"))?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const bytes=b instanceof Uint8Array?b:new Uint8Array(b);const h={body:bytes,size:bytes.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID(),async arrayBuffer(){return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}};drafts.set(k,h);return h},async delete(k){drafts.delete(k)}}};
  const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
  const stats=(key=token)=>call('/v1/stats',{headers:{Authorization:'Bearer '+key}});
@@ -91,4 +91,20 @@ test('specific review origins can retrieve approved documents only, without visi
  assert.equal((await(await s.stats()).json()).total,0);
  assert.equal((await s.download()).status,200);assert.equal((await(await s.stats()).json()).total,1);
  s.sql.close();
+});
+
+test('authenticated reset archives all requests atomically and repeat ID preserves new requests',async()=>{
+ const s=setup(),path='/v1/admin/stats/reset',resetId=randomUUID(),auth={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+ const body=JSON.stringify({confirm:'RESET_DOWNLOAD_STATISTICS',resetId});
+ await s.download();await s.download({code:'ada-2010',country:'US'});
+ assert.equal((await s.call(path,{method:'POST',headers:{'Content-Type':'application/json'},body})).status,401);
+ assert.equal((await s.call(path,{method:'POST',headers:{...auth,Origin:origin},body})).status,403);
+ assert.equal((await s.call(path,{method:'POST',headers:auth,body:'{}'})).status,400);
+ assert.equal((await(await s.stats()).json()).total,2);
+ const r=await s.call(path,{method:'POST',headers:auth,body});assert.equal(r.status,200);const d=await r.json();assert.equal(d.archived,2);assert.equal(d.total,0);
+ assert.equal(s.sql.prepare('SELECT COUNT(*) n FROM download_requests_archive').get().n,2);
+ await s.download();
+ const retry=await s.call(path,{method:'POST',headers:auth,body});assert.equal(retry.status,200);assert.equal((await retry.json()).total,1);
+ assert.equal((await(await s.stats()).json()).total,1);
+ assert.equal(s.sql.prepare('SELECT COUNT(*) n FROM download_requests_archive').get().n,2);s.sql.close();
 });

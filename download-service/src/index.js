@@ -156,6 +156,32 @@ const networkCountry=catalog.countries.includes(req.cf?.country)?req.cf.country:
 if(!reviewDownload)await env.DB.prepare("INSERT OR IGNORE INTO download_requests (request_id, day, country, code, role, purpose, network_country) VALUES (?,date('now'),?,?,?,?,?)").bind(d.requestId,d.country,c.id,role,purpose,networkCountry).run();
 if(file)return new Response(file.body,{headers:{...headers,...cors,"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+(c.filename||c.id+".pdf")+'"',"Content-Length":String(file.size)}});
 return json({url:c.external||c.source})}
+if(path==="/v1/admin/stats/reset"&&req.method==="POST"){
+ if(origin&&origin!==new URL(req.url).origin)return json({error:"origin"},403);
+ if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);
+ if(req.headers.get("Content-Type")!=="application/json")return json({error:"file_type"},415);
+ if(Number(req.headers.get("Content-Length")||0)>1024)return json({error:"size"},413);
+ if(!req.body)return json({error:"confirmation"},400);
+ const reader=req.body.getReader();let size=0;const parts=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>1024){await reader.cancel();return json({error:"size"},413)}parts.push(value)}}finally{reader.releaseLock()}
+ const bytes=new Uint8Array(size);let pos=0;for(const p of parts){bytes.set(p,pos);pos+=p.byteLength}
+ let d;try{d=JSON.parse(new TextDecoder().decode(bytes))}catch{return json({error:"json"},400)}
+ if(d?.confirm!=="RESET_DOWNLOAD_STATISTICS"||!validUuid(d.resetId))return json({error:"confirmation"},400);
+ // All archive, delete and audit statements run in one atomic D1 batch.
+ // Retrying a completed reset ID cannot delete requests received after it.
+ const db=env.DB,id=d.resetId;
+ const results=await db.batch([
+   db.prepare("CREATE TABLE IF NOT EXISTS download_reset_events (reset_id TEXT PRIMARY KEY, archived_at TEXT NOT NULL, archived_count INTEGER NOT NULL)"),
+   db.prepare("CREATE TABLE IF NOT EXISTS download_requests_archive (reset_id TEXT NOT NULL, request_id TEXT NOT NULL, day TEXT NOT NULL, country TEXT NOT NULL, code TEXT NOT NULL, role TEXT NOT NULL, purpose TEXT NOT NULL, network_country TEXT NOT NULL, PRIMARY KEY(reset_id,request_id))"),
+   db.prepare("INSERT INTO download_requests_archive (reset_id,request_id,day,country,code,role,purpose,network_country) SELECT ?,request_id,day,country,code,role,purpose,network_country FROM download_requests WHERE NOT EXISTS (SELECT 1 FROM download_reset_events WHERE reset_id=?)").bind(id,id),
+   db.prepare("DELETE FROM download_requests WHERE NOT EXISTS (SELECT 1 FROM download_reset_events WHERE reset_id=?) AND request_id IN (SELECT request_id FROM download_requests_archive WHERE reset_id=?)").bind(id,id),
+   db.prepare("INSERT OR IGNORE INTO download_reset_events (reset_id,archived_at,archived_count) SELECT ?,datetime('now'),COUNT(*) FROM download_requests_archive WHERE reset_id=?").bind(id,id),
+   db.prepare("SELECT reset_id,archived_at,archived_count FROM download_reset_events WHERE reset_id=?").bind(id),
+   db.prepare("SELECT COUNT(*) AS total FROM download_requests")
+ ]);
+ if(!results.every(r=>r.success)||!results[5]?.results?.[0])return json({error:"unavailable"},503);
+ return json({status:"reset",resetId:id,archived:results[5].results[0].archived_count,archivedAt:results[5].results[0].archived_at,total:results[6].results[0].total});
+}
 if(path==="/v1/stats"&&req.method==="GET"){if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);const p=new URL(req.url).searchParams,from=p.get("from")||"",to=p.get("to")||"",country=p.get("country")||"",code=p.get("code")||"";
 const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+"T00:00:00Z"))&&new Date(s+"T00:00:00Z").toISOString().slice(0,10)===s;
 if((from&&!validDate(from))||(to&&!validDate(to))||(from&&to&&from>to)||(country&&!catalog.countries.includes(country))||(code&&!catalog.codes.some(c=>c.id===code)))return json({error:"invalid_filter"},400);
