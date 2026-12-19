@@ -14,7 +14,7 @@ def audit(page,name,width):
       return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),manual:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length})),passes:r.passes.length}
     }""")
     records.append({"page":name,"width":width,**result})
-    print("AUDIT",name,width,"violations",[(v["id"],len(v["nodes"])) for v in result["violations"]],"manual",len(result["manual"]),flush=True)
+    print("AUDIT",name,width,"violations",[(v["id"],len(v["nodes"]),[n["target"] for n in v["nodes"][:3]]) for v in result["violations"]],"manual",len(result["manual"]),flush=True)
 try:
     time.sleep(1)
     with sync_playwright() as p:
@@ -28,8 +28,30 @@ try:
                 dismiss=page.locator("#pn-dismiss")
                 if dismiss.is_visible():dismiss.click()
                 audit(page,f.name,width)
+            page.goto(base+"engineering-codes.html",wait_until="domcontentloaded")
+            page.locator("#download-country option").nth(249).wait_for(state="attached")
+            page.locator("[data-download=ludc-2025]").click()
+            page.locator("#download-dialog").wait_for(state="visible")
+            audit(page,"engineering/download-dialog",width)
+            page.keyboard.press("Escape")
+            api="https://myrights-downloads.3bdusalam.workers.dev"
+            def mock(route):
+                req=route.request
+                h={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, OPTIONS"}
+                if req.method=="OPTIONS":return route.fulfill(status=204,headers=h)
+                if "/v1/stats" in req.url:
+                    return route.fulfill(status=200,headers=h,json={"total":2,"countries":1,"networkCountries":1,"documents":1,"byCountry":[{"label":"LY","count":2}],"byNetworkCountry":[{"label":"LY","count":2}],"byMonth":[{"label":"2026-12","count":2}],"byCode":[{"label":"ludc-2025","count":2}],"byRole":[],"byPurpose":[],"catalog":{"countries":["LY"],"codes":[{"id":"ludc-2025","title":"اللائحة الليبية"}],"roles":{},"purposes":{}}})
+                if "/v1/admin/documents" in req.url:
+                    return route.fulfill(status=200,headers=h,json={"documents":[{"id":"ludc-2025","title":"اللائحة الليبية","source":"https://tadamon.gov.ly/ludc2025/","status":"draft","size":13573883,"sha256":"a"*64}],"maxBytes":20971520})
+                return route.fulfill(status=404,headers=h)
+            page.route(api+"/**",mock)
             page.goto(base+"admin/",wait_until="domcontentloaded")
             audit(page,"admin/login",width)
+            page.locator("#token").fill("qa-browser-only-key")
+            page.locator("#login button[type=submit]").click()
+            page.locator("#dashboard").wait_for(state="visible")
+            page.locator("#docs-table table").wait_for(state="visible")
+            audit(page,"admin/dashboard",width)
             page.close()
         browser.close()
     (out/"wcag-automated.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
