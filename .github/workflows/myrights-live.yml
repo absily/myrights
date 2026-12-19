@@ -1,4 +1,4 @@
-name: Deploy MyRights admin and reference service (verified)
+name: Deploy MyRights admin and reference service (gated QA)
 on:
   push:
     branches: [platform]

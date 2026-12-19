@@ -30,6 +30,8 @@ try:
         browser=p.chromium.launch()
         for width in [390,1440]:
             page=browser.new_page(viewport={"width":width,"height":900},accept_downloads=True)
+            errors=[]
+            page.on("pageerror",lambda err: errors.append(str(err)))
             page.route(api+"/**",mock)
             page.goto(base+"admin/",wait_until="domcontentloaded")
             assert not page.locator("#dashboard").is_visible()
@@ -39,7 +41,9 @@ try:
             assert page.locator("#token").get_attribute("type")=="password"
             page.locator("#token").fill("wrong")
             page.locator("#login button[type=submit]").click()
-            page.get_by_text("مفتاح الدخول غير صحيح.",exact=True).wait_for()
+            page.get_by_text("مفتاح الدخول غير صحيح.",exact=True).wait_for(timeout=15000)
+            assert not errors, errors
+            assert not page.locator("#dashboard").is_visible()
             page.locator("#token").fill("qa-browser-only-key")
             page.locator("#login button[type=submit]").click()
             page.locator("#dashboard").wait_for(state="visible")
@@ -51,7 +55,7 @@ try:
             page.locator("#filters button[type=submit]").click()
             page.wait_for_function("document.querySelector('#total').textContent === '1'")
             assert page.locator("meter").count()>0
-            page.locator("#reset").click()
+            page.locator("#reset-filters").click()
             page.wait_for_function("document.querySelector('#total').textContent === '2'")
             with page.expect_download() as exported:
                 page.locator("#csv").click()
@@ -73,6 +77,7 @@ try:
             assert result.value.suggested_filename.endswith(".pdf")
             assert received[-1]["country"]=="LY" and received[-1]["role"]=="engineer"
             print("PASS download form and admin mock integration",width,flush=True)
+            assert not errors, errors
             page.close()
         browser.close()
 finally:
