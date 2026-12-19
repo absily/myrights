@@ -99,6 +99,8 @@ try:
             with page.expect_download() as result:
                 page.locator("#download-submit").click()
             assert result.value.suggested_filename.endswith(".pdf")
+            assert page.locator("#download-percent").inner_text()=="100%"
+            assert page.locator("#download-meter").is_visible()
             assert received[-1]["country"]=="LY" and received[-1]["role"]=="engineer"
             print("PASS download form and admin mock integration",width,flush=True)
             assert not errors, errors

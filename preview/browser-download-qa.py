@@ -17,6 +17,7 @@ with sync_playwright() as p:
     page.locator("#download-country").select_option("LY")
     page.locator("#download-role").select_option("engineer")
     page.locator("#download-purpose").select_option("design")
+    page.evaluate("""() => {window.progressSeen=[]; new MutationObserver(()=>{const b=document.getElementById("download-progress");if(b.hasAttribute("value"))window.progressSeen.push(b.value)}).observe(document.getElementById("download-progress"),{attributes:true,attributeFilter:["value"]})}""")
     with page.expect_download(timeout=120000) as result:
         page.locator("#download-submit").click()
     download=result.value
@@ -24,6 +25,10 @@ with sync_playwright() as p:
     path=Path(download.path())
     with path.open("rb") as f:assert f.read(5)==b"%PDF-"
     assert path.stat().st_size>12 and download.suggested_filename.lower().endswith(".pdf")
-    print("Real Chromium native PDF download: OK; bytes:",path.stat().st_size)
+    assert page.locator("#download-percent").inner_text()=="100%"
+    assert page.locator("#download-meter").is_visible()
+    assert page.locator("#download-progress").evaluate("(e) => e.value")==100
+    assert any(0<=v<100 for v in page.evaluate("window.progressSeen"))
+    print("Real Chromium PDF download with actual progress 100%: OK; bytes:",path.stat().st_size)
     context.close()
     browser.close()

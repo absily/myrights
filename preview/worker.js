@@ -21,11 +21,12 @@ if(path==="/review-download"){
   if(!upstream.ok)return response("تعذر تنزيل الوثيقة (HTTP "+upstream.status+"). ارجع إلى المكتبة وحاول مجددًا.",upstream.status,{"Content-Type":"text/plain; charset=utf-8"});
   if(upstream.headers.get("Content-Type")?.includes("application/pdf")){
    const extra={"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+(doc.filename||doc.id+".pdf")+'"'};
-   const len=upstream.headers.get("Content-Length");if(len)extra["Content-Length"]=len;
+   const len=upstream.headers.get("Content-Length");if(len){extra["Content-Length"]=len;extra["X-Document-Length"]=len;}
    return response(upstream.body,200,extra);
   }
   const result=await upstream.json(),target=doc.external||doc.source;
   if(result.url!==target||new URL(target).protocol!=="https:")return response("تعذر التحقق من رابط المصدر.",502,{"Content-Type":"text/plain; charset=utf-8"});
+  if(new URL(req.url).searchParams.get("format")==="progress")return response(JSON.stringify({url:target}),200,{"Content-Type":"application/json; charset=utf-8"});
   return response(null,302,{"Location":target});
  }catch{return response("تعذر الاتصال بخدمة الوثائق. حاول مجددًا من المكتبة.",503,{"Content-Type":"text/plain; charset=utf-8"})}
 }
