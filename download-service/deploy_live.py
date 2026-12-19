@@ -8,6 +8,8 @@ if not re.fullmatch('[0-9a-fA-F]{32}',account): raise SystemExit('Invalid accoun
 base='https://api.cloudflare.com/client/v4/accounts/'+account
 host='https://myrights-downloads.3bdusalam.workers.dev'
 worker='myrights-downloads'
+revision=os.environ['GITHUB_SHA']
+assert re.fullmatch('[0-9a-f]{40}',revision)
 bucket='myrights-documents'
 def request(url,method='GET',data=None,headers=None):
     hdr={'User-Agent':'MyRights-Deployment/1.0',**(headers or {})}
@@ -47,6 +49,8 @@ source=Path('download-service/src/index.js').read_text()
 assert 'import catalog from "./catalog.json";' in source and 'export default {' in source
 source=source.replace('import catalog from "./catalog.json";','const catalog='+json.dumps(catalog,ensure_ascii=True)+';',1).replace('export default {','const actual = {',1)
 source=source.replace('const allowed=new Set([','const allowed=new Set(['+json.dumps(host)+',',1)
+assert 'const headers={' in source
+source=source.replace('const headers={','const headers={"X-MyRights-Revision":'+json.dumps(revision)+',',1)
 html=Path('admin/index.html').read_text()
 html=html.replace('href="./admin.css"','href="/admin/admin.css"').replace('href="../engineering-codes.html">← المكتبة الهندسية','href="https://myrights.ly/">← منصة حقوقي').replace('src="./admin.js"','src="/admin/admin.js"')
 js=Path('admin/admin.js').read_text().replace('api="'+host+'"','api=location.origin')
@@ -61,28 +65,36 @@ for field,filename,mime,value in [('metadata',None,'application/json',json.dumps
 cf('/workers/scripts/'+worker,'PUT',b''.join(parts)+('--'+boundary+'--\r\n').encode(),'multipart/form-data; boundary='+boundary)
 assert cf('/workers/scripts/'+worker+'/secrets/ADMIN_TOKEN').get('type')=='secret_text'
 print('Worker deployed and existing admin binding preserved')
-for _ in range(10):
-    status,_,body=request(host+'/healthz')
-    if status==200 and json.loads(body).get('status')=='reference-service-ready': break
-    time.sleep(3)
-else: raise RuntimeError('New deployment did not become ready')
-status,h,raw=request(host+'/admin/')
+def live(path,method='GET',data=None,headers=None):
+    for attempt in range(10):
+        status,h,body=request(host+path,method,data,headers)
+        if h.get('X-MyRights-Revision')==revision:
+            return status,h,body
+        if method not in ('GET','HEAD'):
+            raise RuntimeError('Version not confirmed for write: HTTP '+str(status))
+        print('Awaiting current revision:',path.split('?')[0],'HTTP',status,flush=True)
+        time.sleep(3)
+    raise RuntimeError('Current revision not verified: '+path)
+status,_,body=live('/healthz')
+assert status==200 and json.loads(body).get('status')=='reference-service-ready'
+status,h,raw=live('/admin/')
 assert status==200 and b'id="token"' in raw and 'frame-ancestors' in h.get('Content-Security-Policy','')
-assert request(host+'/admin/admin.js')[0]==200 and request(host+'/admin/admin.css')[0]==200
-assert request(host+'/v1/stats')[0]==401
-assert request(host+'/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
-assert request(host+'/v1/admin/documents')[0]==401
-assert request(host+'/v1/admin/documents/ludc-2025')[0]==401
-assert request(host+'/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-Type':'application/pdf'})[0]==401
+assert live('/admin/admin.js')[0]==200 and live('/admin/admin.css')[0]==200
+assert live('/v1/stats')[0]==401
+assert live('/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
+assert live('/v1/admin/documents')[0]==401
+status,_,raw=live('/v1/admin/documents/ludc-2025')
+assert status==401, 'Draft denial HTTP '+str(status)
+assert live('/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-Type':'application/pdf'})[0]==401
 admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
-status,_,raw=request(host+'/v1/admin/documents',headers=admin_headers)
+status,_,raw=live('/v1/admin/documents',headers=admin_headers)
 assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
-assert request(host+'/v1/stats?country=LY&code=ludc-2025',headers=admin_headers)[0]==200
+assert live('/v1/stats?country=LY&code=ludc-2025',headers=admin_headers)[0]==200
 print('Production authenticated documents, filters and unauthorized rejection: OK')
 rid=str(uuid.uuid4())
 form={'Origin':'https://myrights.ly','Content-Type':'application/json'}
 def download(code):
-    return request(host+'/v1/download','POST',json.dumps({'code':code,'country':'LY','requestId':rid}).encode(),form)
+    return live('/v1/download','POST',json.dumps({'code':code,'country':'LY','requestId':rid}).encode(),form)
 try:
     status,_,raw=download('ludc-2025')
     assert status==200 and json.loads(raw)['url']==next(c['source'] for c in catalog['codes'] if c['id']=='ludc-2025'),'Only official referral may be returned before PDF approval'

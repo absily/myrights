@@ -1,4 +1,4 @@
-name: Deploy MyRights library and private document management
+name: Deploy verified MyRights library and private document management
 on:
   push:
     branches: [platform]

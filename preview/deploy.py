@@ -9,6 +9,8 @@ key=os.environ['MYRIGHTS_ADMIN_TOKEN']
 assert len(key)>=32
 base='https://api.cloudflare.com/client/v4/accounts/'+account
 name='myrights-review'
+revision=os.environ['GITHUB_SHA']
+assert re.fullmatch('[0-9a-f]{40}',revision)
 def request(url,method='GET',body=None,headers=None):
     try:
         with opener.open(u.Request(url,data=body,headers={'User-Agent':'MyRights-Preview/1.0',**(headers or {})},method=method),timeout=35) as r:
@@ -45,6 +47,8 @@ for p in [*Path('.').iterdir(),*Path('components').glob('*')]:
     assets[p.as_posix()]=[types[p.suffix],base64.b64encode(raw).decode()]
 assert all(p in assets for p in ['index.html','engineering-codes.html','universal-design.html','ludc.html','logo.png'])
 src='const ASSETS='+json.dumps(assets,separators=(',',':'))+';\n'+Path('preview/worker.js').read_text()
+assert 'const headers={' in src
+src=src.replace('const headers={','const headers={"X-MyRights-Revision":'+json.dumps(revision)+',',1)
 assert len(src.encode())<6*1024*1024
 metadata={'main_module':'preview.mjs','compatibility_date':'2025-08-01','observability':{'enabled':False},'bindings':[{'type':'ratelimit','name':'LOGIN_LIMIT','namespace_id':'1836402913','simple':{'limit':10,'period':60}}]}
 if existing: metadata['keep_bindings']=['secret_text']
@@ -56,16 +60,22 @@ for field,filename,mime,value in [('metadata',None,'application/json',json.dumps
 cf('/workers/scripts/'+name,'PUT',b''.join(parts)+('--'+boundary+'--\r\n').encode(),'multipart/form-data; boundary='+boundary)
 cf('/workers/scripts/'+name+'/secrets','PUT',{'name':'PREVIEW_KEY','type':'secret_text','text':key})
 cf('/workers/scripts/'+name+'/subdomain','POST',{'enabled':True,'previews_enabled':False})
-for _ in range(8):
-    status,_,raw=request(host+'/',headers=auth)
-    if status==200 and b'MYRIGHTS_PRIVATE_PREVIEW' in raw: break
-    time.sleep(4)
-else: raise RuntimeError('Preview endpoint not verified')
-assert request(host+'/')[0]==401
-assert request(host+'/engineering-codes.html')[0]==401
+def live(path,method='GET',body=None,headers=None):
+    for attempt in range(10):
+        status,h,raw=request(host+path,method,body,headers)
+        if h.get('X-MyRights-Revision')==revision:
+            return status,h,raw
+        print('Awaiting current preview revision:',path,'HTTP',status,flush=True)
+        time.sleep(3)
+    raise RuntimeError('Current preview revision not verified: '+path)
+status,_,raw=live('/',headers=auth)
+assert status==200 and b'MYRIGHTS_PRIVATE_PREVIEW' in raw
+assert live('/')[0]==401
+assert live('/engineering-codes.html')[0]==401
 for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html','/theme.css','/logo.png','/components/footer.html']:
-    assert request(host+path,headers=auth)[0]==200, path
-assert request(host+'/admin/admin.js',headers=auth)[0]==404
-assert request(host+'/v1/download','POST',b'{}',auth)[0]==405
+    status,_,raw=live(path,headers=auth)
+    assert status==200, path+' HTTP '+str(status)
+assert live('/admin/admin.js',headers=auth)[0]==404
+assert live('/v1/download','POST',b'{}',auth)[0]==405
 print('Private preview verified; public access rejected; read-only mode confirmed.')
 print('Preview URL: '+host+'/')
