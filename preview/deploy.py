@@ -51,6 +51,7 @@ assert 'const headers={' in src
 src=src.replace('const headers={','const headers={"X-MyRights-Revision":'+json.dumps(revision)+',',1)
 assert len(src.encode())<6*1024*1024
 metadata={'main_module':'preview.mjs','compatibility_date':'2025-08-01','observability':{'enabled':False},'bindings':[{'type':'ratelimit','name':'LOGIN_LIMIT','namespace_id':'1836402913','simple':{'limit':10,'period':60}}]}
+metadata['bindings'].append({'type':'service','name':'DOWNLOADS','service':'myrights-downloads'})
 if existing: metadata['keep_bindings']=['secret_text']
 boundary='myrights'+secrets.token_hex(12)
 parts=[]
@@ -83,5 +84,10 @@ assert live('/assistant.html?haqqi=compact')[0]==401
 status,h,raw=live('/assistant.html',headers=auth)
 assert status==200 and h.get('X-Frame-Options')=='DENY'
 assert live('/v1/download','POST',b'{}',auth)[0]==405
+assert live('/review-download?code=ludc-2025')[0]==401
+assert live('/review-download?code=not-a-code',headers=auth)[0]==404
+status,h,raw=live('/review-download?code=ludc-2025',headers=auth)
+assert (status==200 and h.get('Content-Type')=='application/pdf' and raw.startswith(b'%PDF-')) or (status==302 and h.get('Location')=='https://tadamon.gov.ly/ludc2025/'), 'Native download HTTP '+str(status)
+print('Native approved-document delivery verified:',status)
 print('Private preview verified; public access rejected; read-only mode confirmed.')
 print('Preview URL: '+host+'/')
