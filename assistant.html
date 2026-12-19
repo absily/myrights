@@ -107,7 +107,9 @@ for(const c of items||[]){const card=put(el('evidence'),'article','','law');put(
 const all=put(bot,'a','فتح المكتبة الهندسية وطلب الوثائق');all.href='./engineering-codes.html';const note='المراجع الخارجية تُفتح من مصادرها الرسمية. لا أؤكد توفر نسخة PDF محلية أو حق إعادة نشرها من خلال الفهرس وحده.';el('limit').textContent=note;lastAnswer+='\n'+note;el('q').value='';el('chat-log').scrollTop=el('chat-log').scrollHeight;el('q').focus()}
 ask=async function(raw){raw=String(raw||'').trim();if(!raw)return;const id=++seq,q=norm(raw);const ids=Object.keys(names).filter(k=>names[k].test(q));const isFollow=follow(q)&&last!==null;
 const direct=/(?:الماده|ماده)\s*\d+/.test(q)&&!engineering(q);
-const candidate=!direct&&!detailed(q)&&engineering(q);
+const specific=/تصميم شامل|تصميم عام|معايير هندسيه|مرجع هندسي|مراجع هندسيه|\bludc\b|\bprowag\b|approved document m|لائحه التصميم|لائحه ليبيه للتصميم|كود البناء|كوده البناء|كود الاتاحه|اكواد هندسيه|اكواد التصميم/.test(q);
+const unrelated=/برمجه|جافاسكريبت|بايثون|python|javascript|معاش|مرتب|اعانه|طبخ|طقس/.test(q);
+const candidate=!direct&&!unrelated&&!detailed(q)&&(specific||(ids.length>0&&/كود|كوده|دليل فني|دليل تنظيمي|معيار/.test(q)));
 if(!isFollow&&!candidate){last=null;return old(raw)}
 const codes=await load;if(id!==seq)return;let rows=codes===null?null:isFollow?last:ids.length?codes.filter(c=>ids.includes(c.id)):codes;
 if(rows&&ids.includes('prowag-2023'))rows=rows.filter(c=>c.id==='prowag-2023');
