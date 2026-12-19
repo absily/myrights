@@ -3,20 +3,93 @@ const allowed=new Set(["https://myrights.ly","https://www.myrights.ly"]);
 const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 function respond(body,status=200,extra={}){return new Response(JSON.stringify(body),{status,headers:{...headers,"Content-Type":"application/json; charset=utf-8",...extra}})}
 async function matches(a,b){if(!a||!b||b.length<32)return false;const enc=new TextEncoder(),h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s)));const x=await h(a),y=await h(b);let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0}
+
+const PART=16*1024*1024, MAXPART=64*1024*1024, MAXPARTS=10000;
+const hex=buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,"0")).join("");
+const validUuid=s=>typeof s==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s);
+const blobKeyOk=(id,k)=>typeof k==="string"&&k.startsWith("uploads/"+id+"/")&&validUuid(k.slice(("uploads/"+id+"/").length,-4))&&k.endsWith(".pdf");
+const readFile=async(bucket,id,key)=>{
+ const f=await bucket.get(key);if(!f)return null;
+ const ptr=f.customMetadata?.blobKey;if(!ptr)return f;
+ if(!blobKeyOk(id,ptr))throw Error("invalid pointer");
+ const blob=await bucket.get(ptr);if(!blob||blob.etag!==f.customMetadata.blobEtag||String(blob.size)!==f.customMetadata.blobSize)throw Error("missing blob");
+ return {body:blob.body,size:blob.size,customMetadata:f.customMetadata,arrayBuffer:()=>blob.arrayBuffer()};
+};
+const fileSize=h=>h?.customMetadata?.blobSize?Number(h.customMetadata.blobSize):h?.size??0;
+async function digestPdf(file){
+ if(crypto.DigestStream){const stream=new crypto.DigestStream("SHA-256");let size=0,first=new Uint8Array(),tail=new Uint8Array();
+ const inspect=new TransformStream({transform(chunk,ctl){size+=chunk.byteLength;if(first.length<5){const n=new Uint8Array(Math.min(5,first.length+chunk.length));n.set(first);n.set(chunk.subarray(0,n.length-first.length),first.length);first=n}const take=chunk.subarray(Math.max(0,chunk.length-2048)),keep=tail.subarray(Math.max(0,tail.length+take.length-2048));const t=new Uint8Array(keep.length+take.length);t.set(keep);t.set(take,keep.length);tail=t;ctl.enqueue(chunk)}});
+ await file.body.pipeThrough(inspect).pipeTo(stream);
+ if(size!==file.size||size<12||new TextDecoder().decode(first)!=="%PDF-"||!new TextDecoder().decode(tail).includes("%%EOF"))return null;
+ return hex(await stream.digest)
+ }
+ // Node unit tests only; production uses the streaming Cloudflare API.
+ const bytes=new Uint8Array(await file.arrayBuffer());if(bytes.length<12||new TextDecoder().decode(bytes.subarray(0,5))!=="%PDF-"||!new TextDecoder().decode(bytes.subarray(-2048)).includes("%%EOF"))return null;
+ return hex(await crypto.subtle.digest("SHA-256",bytes));
+}
+
 export default {async fetch(req,env){const origin=req.headers.get("Origin")||"",path=new URL(req.url).pathname;const cors=allowed.has(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}:{};const json=(b,s=200)=>respond(b,s,cors);if(origin&&!allowed.has(origin))return json({error:"origin"},403);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,...cors}});try{
 if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
  if(origin&&origin!==new URL(req.url).origin)return json({error:"origin"},403);
  if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);
  const draftKey=id=>"drafts/"+id+".pdf",approvedKey=id=>"approved/"+id+".pdf";
- const describe=(c,h,a)=>({id:c.id,title:c.title,source:c.source,status:h?"draft":"not_uploaded",size:h?.size??0,sha256:h?.customMetadata?.sha256??"",uploaded:h?.uploaded??null,approved:a?.customMetadata?.state==="approved"?{sha256:a.customMetadata.sha256,approvedAt:a.customMetadata.approvedAt,size:a.size}:null});
+ const describe=(c,h,a)=>({id:c.id,title:c.title,source:c.source,status:h?"draft":"not_uploaded",size:fileSize(h),sha256:h?.customMetadata?.sha256??"",uploaded:h?.uploaded??null,approved:a?.customMetadata?.state==="approved"?{sha256:a.customMetadata.sha256,approvedAt:a.customMetadata.approvedAt,size:fileSize(a)}:null});
  if(path==="/v1/admin/documents"&&req.method==="GET"){
    const docs=await Promise.all(catalog.codes.map(async c=>describe(c,await env.DOCUMENTS.head(draftKey(c.id)),await env.DOCUMENTS.head(approvedKey(c.id)))));
-   return json({documents:docs,maxBytes:20971520,note:"Private drafts are never served to visitors"});
+   return json({documents:docs,maxBytes:MAXPART*MAXPARTS, multipart:true, partBytes:PART, maxPartBytes:MAXPART, maxParts:MAXPARTS,note:"Private drafts are never served to visitors"});
  }
  const suffix=path.slice("/v1/admin/documents/".length),partsPath=suffix.split("/"),id=partsPath[0],action=partsPath[1]||"",c=catalog.codes.find(c=>c.id===id);
- if(partsPath.length>2||(action&&action!=="approval"))return json({error:"not_found"},404);
+ if(partsPath.length>2||(action&&!["approval","multipart"].includes(action)))return json({error:"not_found"},404);
  if(!c)return json({error:"not_found"},404);
  const object=draftKey(id);
+
+ if(action==="multipart"){
+   const url=new URL(req.url),phase=url.searchParams.get("phase"),sessionId=url.searchParams.get("session");
+   const bucket=env.DOCUMENTS;
+   if(phase==="start"&&req.method==="POST"){
+     if(req.headers.get("Content-Type")!=="application/json"||Number(req.headers.get("Content-Length")||0)>2048)return json({error:"fields"},400);
+     let d;try{const raw=await req.text();if(raw.length>2048)return json({error:"size"},413);d=JSON.parse(raw)}catch{return json({error:"json"},400)}
+     if(!Number.isSafeInteger(d?.size)||d.size<12||d.size>MAXPART*MAXPARTS)return json({error:"size"},413);
+     const partSize=Math.max(PART,Math.ceil(d.size/MAXPARTS/1048576)*1048576),count=Math.ceil(d.size/partSize);
+     const before=await bucket.head(object);if(before&&d.replace!==true)return json({error:"exists"},409);
+     const uuid=crypto.randomUUID(),key="uploads/"+id+"/"+uuid+".pdf",sk="upload-sessions/"+id+"/"+uuid+".json";
+     const upload=await bucket.createMultipartUpload(key,{httpMetadata:{contentType:"application/pdf"},customMetadata:{state:"private_blob"}});
+     try{await bucket.put(sk,JSON.stringify({uploadId:upload.uploadId,key,size:d.size,partSize,count,previous:before?.etag||"",expires:Date.now()+24*3600*1000}))}catch(e){await upload.abort();throw e}
+     return json({session:uuid,partSize,count},201);
+   }
+   if(!validUuid(sessionId))return json({error:"fields"},400);
+   const sk="upload-sessions/"+id+"/"+sessionId+".json",record=await bucket.get(sk);
+   if(!record)return json({error:"session"},404);
+   const s=JSON.parse(await record.text());
+   if(!blobKeyOk(id,s.key)||s.key!=="uploads/"+id+"/"+sessionId+".pdf")return json({error:"session"},400);
+   const upload=bucket.resumeMultipartUpload(s.key,s.uploadId);
+   if(phase==="abort"&&req.method==="DELETE"){try{await upload.abort()}catch{}await bucket.delete(sk);return json({status:"aborted"})}
+   if(Date.now()>s.expires)return json({error:"session_expired"},410);
+   if(phase==="part"&&req.method==="PUT"){
+     const n=Number(url.searchParams.get("part")),expected=n===s.count?s.size-s.partSize*(n-1):s.partSize;
+     if(!Number.isInteger(n)||n<1||n>s.count||Number(req.headers.get("Content-Length"))!==expected||!req.body)return json({error:"part_size"},400);
+     // Workers receives each slice as a fixed-length request; no whole-file buffering.
+     return json(await upload.uploadPart(n,req.body));
+   }
+   if(phase==="complete"&&req.method==="POST"){
+     if(req.headers.get("Content-Type")!=="application/json"||Number(req.headers.get("Content-Length")||0)>1500000)return json({error:"fields"},400);
+     let parts;try{const raw=await req.text();if(raw.length>1500000)return json({error:"size"},413);parts=JSON.parse(raw).parts}catch{return json({error:"json"},400)}
+     if(!Array.isArray(parts)||parts.length!==s.count||parts.some((p,i)=>p.partNumber!==i+1||typeof p.etag!=="string"||p.etag.length>128))return json({error:"parts"},400);
+     const before=await bucket.head(object);if((before?.etag||"")!==s.previous)return json({error:"conflict"},409);
+     let finished=await bucket.head(s.key);
+     if(!finished)finished=await upload.complete(parts);
+     try{
+       if(finished.size!==s.size)throw Error("size");
+       const f=await bucket.get(s.key),sha256=await digestPdf(f);
+       if(!sha256){await bucket.delete(s.key);await bucket.delete(sk);return json({error:"invalid_pdf"},400)}
+       const result=await bucket.put(object,"",{customMetadata:{state:"unverified_private_draft",sha256,blobKey:s.key,blobEtag:finished.etag,blobSize:String(finished.size)},onlyIf:before?{etagMatches:before.etag}:{etagDoesNotMatch:"*"}});
+       if(!result){await bucket.delete(s.key);await bucket.delete(sk);return json({error:"conflict"},409)}
+       await bucket.delete(sk);
+       return json({document:describe(c,result)},201);
+     }catch(e){throw e}
+   }
+   return json({error:"method"},405);
+ }
  if(action==="approval"){
    if(req.method!=="POST"&&req.method!=="DELETE")return json({error:"method"},405);
    if(req.headers.get("Content-Type")!=="application/json")return json({error:"file_type"},415);
@@ -38,15 +111,21 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
    if(previous&&d.previousSha!==previous.customMetadata?.sha256)return json({error:"conflict"},409);
    const draft=await env.DOCUMENTS.get(object);
    if(!draft||draft.customMetadata?.sha256!==d.sha256||draft.customMetadata?.state!=="unverified_private_draft")return json({error:"conflict"},409);
-   const bytes=await draft.arrayBuffer();
-   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),actualSha=Array.from(digest,b=>b.toString(16).padStart(2,"0")).join("");
+   const ptr=draft.customMetadata?.blobKey;
+   let bytes,actualSha,extra={};
+   if(ptr){
+     if(!blobKeyOk(id,ptr))return json({error:"conflict"},409);
+     const h=await env.DOCUMENTS.head(ptr);
+     if(!h||h.etag!==draft.customMetadata.blobEtag||String(h.size)!==draft.customMetadata.blobSize)return json({error:"conflict"},409);
+     actualSha=draft.customMetadata.sha256;bytes="";extra={blobKey:ptr,blobEtag:h.etag,blobSize:String(h.size)};
+   }else{bytes=await draft.arrayBuffer();actualSha=hex(await crypto.subtle.digest("SHA-256",bytes));}
    if(actualSha!==d.sha256)return json({error:"conflict"},409);
-   const approved=await env.DOCUMENTS.put(approvedKey(id),bytes,{httpMetadata:{contentType:"application/pdf"},customMetadata:{sha256:actualSha,state:"approved",approvedAt:new Date().toISOString(),evidence:d.evidence.trim()},onlyIf:previous?{etagMatches:previous.etag}:{etagDoesNotMatch:"*"}});
+   const approved=await env.DOCUMENTS.put(approvedKey(id),bytes,{httpMetadata:{contentType:"application/pdf"},customMetadata:{...extra,sha256:actualSha,state:"approved",approvedAt:new Date().toISOString(),evidence:d.evidence.trim()},onlyIf:previous?{etagMatches:previous.etag}:{etagDoesNotMatch:"*"}});
    if(!approved)return json({error:"conflict"},409);
    return json({status:"approved",sha256:actualSha},201);
  }
  if(req.method==="GET"){
-   const f=await env.DOCUMENTS.get(object);
+   const f=await readFile(env.DOCUMENTS,id,object);
    if(!f)return json({error:"not_found"},404);
    return new Response(f.body,{headers:{...headers,"Content-Type":"application/octet-stream","Content-Disposition":'attachment; filename="'+id+'-draft.pdf"',"Content-Length":String(f.size)}});
  }
@@ -68,7 +147,7 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
  return json({document:describe(c,result)},201);
 }
 if(path==="/v1/download"&&req.method==="POST"){if(!allowed.has(origin)||!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"request"},403);const raw=await req.text();if(raw.length>2048)return json({error:"size"},413);let d;try{d=JSON.parse(raw)}catch{return json({error:"json"},400)}if(!d||typeof d!=="object")return json({error:"fields"},400);const c=catalog.codes.find(x=>x.id===d.code);const role=d.role||"",purpose=d.purpose||"";if(!c||!catalog.countries.includes(d.country)||typeof role!=="string"||typeof purpose!=="string"||(role&&!Object.hasOwn(catalog.roles,role))||(purpose&&!Object.hasOwn(catalog.purposes,purpose))||typeof d.requestId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.requestId))return json({error:"fields"},400);
-let file=await env.DOCUMENTS.get("approved/"+c.id+".pdf");
+let file=await readFile(env.DOCUMENTS,c.id,"approved/"+c.id+".pdf");
 if(file&&file.customMetadata?.state!=="approved")file=null;
 if(!file&&c.object){file=await env.DOCUMENTS.get(c.object);if(!file)return json({error:"not_ready"},503)}
 if(!file&&!c.external)return json({error:"not_ready"},503);

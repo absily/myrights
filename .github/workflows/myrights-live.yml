@@ -1,4 +1,4 @@
-name: Deploy verified MyRights dashboard, map and document management
+name: Deploy verified MyRights multipart document uploads
 on:
   push:
     branches: [platform]
