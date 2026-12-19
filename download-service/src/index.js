@@ -4,6 +4,40 @@ const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Re
 function respond(body,status=200,extra={}){return new Response(JSON.stringify(body),{status,headers:{...headers,"Content-Type":"application/json; charset=utf-8",...extra}})}
 async function matches(a,b){if(!a||!b||b.length<32)return false;const enc=new TextEncoder(),h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s)));const x=await h(a),y=await h(b);let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0}
 export default {async fetch(req,env){const origin=req.headers.get("Origin")||"",path=new URL(req.url).pathname;const cors=allowed.has(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}:{};const json=(b,s=200)=>respond(b,s,cors);if(origin&&!allowed.has(origin))return json({error:"origin"},403);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,...cors}});try{
+if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
+ if(origin&&origin!==new URL(req.url).origin)return json({error:"origin"},403);
+ if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);
+ const draftKey=id=>"drafts/"+id+".pdf";
+ const describe=(c,h)=>({id:c.id,title:c.title,source:c.source,status:h?"draft":"not_uploaded",size:h?.size??0,sha256:h?.customMetadata?.sha256??"",uploaded:h?.uploaded??null});
+ if(path==="/v1/admin/documents"&&req.method==="GET"){
+   const docs=await Promise.all(catalog.codes.map(async c=>describe(c,await env.DOCUMENTS.head(draftKey(c.id)))));
+   return json({documents:docs,maxBytes:20971520,note:"Private drafts are never served to visitors"});
+ }
+ const id=path.slice("/v1/admin/documents/".length),c=catalog.codes.find(c=>c.id===id);
+ if(!c)return json({error:"not_found"},404);
+ const object=draftKey(id);
+ if(req.method==="GET"){
+   const f=await env.DOCUMENTS.get(object);
+   if(!f)return json({error:"not_found"},404);
+   return new Response(f.body,{headers:{...headers,"Content-Type":"application/octet-stream","Content-Disposition":'attachment; filename="'+id+'-draft.pdf"',"Content-Length":String(f.size)}});
+ }
+ if(req.method!=="PUT")return json({error:"method"},405);
+ if(req.headers.get("Content-Type")!=="application/pdf")return json({error:"file_type"},415);
+ const limit=20971520,length=Number(req.headers.get("Content-Length")||0);
+ if(length>limit)return json({error:"size"},413);
+ const before=await env.DOCUMENTS.head(object);
+ if(before&&new URL(req.url).searchParams.get("replace")!=="1")return json({error:"exists"},409);
+ if(!req.body)return json({error:"invalid_pdf"},400);
+ const reader=req.body.getReader(),parts=[];let size=0;
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();return json({error:"size"},413)}parts.push(value)}}finally{reader.releaseLock()}
+ const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.byteLength}
+ const dec=new TextDecoder();
+ if(size<12||!dec.decode(bytes.subarray(0,5)).startsWith("%PDF-")||!dec.decode(bytes.subarray(Math.max(0,size-2048))).includes("%%EOF"))return json({error:"invalid_pdf"},400);
+ const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),sha256=Array.from(digest,b=>b.toString(16).padStart(2,"0")).join("");
+ const result=await env.DOCUMENTS.put(object,bytes,{httpMetadata:{contentType:"application/pdf"},customMetadata:{sha256,state:"unverified_private_draft"},onlyIf:before?{etagMatches:before.etag}:{etagDoesNotMatch:"*"}});
+ if(!result)return json({error:"conflict"},409);
+ return json({document:describe(c,result)},201);
+}
 if(path==="/v1/download"&&req.method==="POST"){if(!allowed.has(origin)||!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"request"},403);const raw=await req.text();if(raw.length>2048)return json({error:"size"},413);let d;try{d=JSON.parse(raw)}catch{return json({error:"json"},400)}if(!d||typeof d!=="object")return json({error:"fields"},400);const c=catalog.codes.find(x=>x.id===d.code);const role=d.role||"",purpose=d.purpose||"";if(!c||!catalog.countries.includes(d.country)||typeof role!=="string"||typeof purpose!=="string"||(role&&!Object.hasOwn(catalog.roles,role))||(purpose&&!Object.hasOwn(catalog.purposes,purpose))||typeof d.requestId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.requestId))return json({error:"fields"},400);
 let file;if(c.object){file=await env.DOCUMENTS.get(c.object);if(!file)return json({error:"not_ready"},503)}else if(!c.external)return json({error:"not_ready"},503);
 const networkCountry=catalog.countries.includes(req.cf?.country)?req.cf.country:"";

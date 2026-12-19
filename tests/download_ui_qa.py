@@ -11,6 +11,8 @@ def mock(route):
     headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}
     if req.method=="OPTIONS":
         return route.fulfill(status=204,headers=headers)
+    if req.url.split("?")[0].endswith("/v1/admin/documents"):
+        return route.fulfill(status=200,headers=headers,json={"documents":[{"id":"ludc-2025","title":"اللائحة الليبية","source":"https://tadamon.gov.ly/ludc2025/","status":"not_uploaded","size":0,"sha256":""}],"maxBytes":20971520})
     if req.url.split("?")[0].endswith("/v1/stats"):
         if req.headers.get("authorization")!="Bearer qa-browser-only-key":
             return route.fulfill(status=401,headers=headers,json={"error":"unauthorized"})
@@ -49,6 +51,8 @@ try:
             page.locator("#dashboard").wait_for(state="visible")
             assert page.locator("#total").inner_text()=="2"
             assert page.locator("#countries").inner_text()=="2"
+            page.locator("#doc-code option").nth(1).wait_for(state="attached")
+            assert page.locator("#doc-submit").is_enabled()
             assert page.get_by_text("حسب دولة اتصال الإنترنت (تقديرية)",exact=True).is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
             page.locator("#country").select_option("LY")

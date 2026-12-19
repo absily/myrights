@@ -1,4 +1,4 @@
-name: Deploy MyRights admin and reference service (gated QA)
+name: Deploy MyRights library and private document management
 on:
   push:
     branches: [platform]
@@ -39,4 +39,5 @@ jobs:
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          MYRIGHTS_ADMIN_TOKEN: ${{ secrets.MYRIGHTS_ADMIN_TOKEN }}
         run: python3 -u download-service/deploy_live.py

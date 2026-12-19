@@ -71,7 +71,14 @@ assert status==200 and b'id="token"' in raw and 'frame-ancestors' in h.get('Cont
 assert request(host+'/admin/admin.js')[0]==200 and request(host+'/admin/admin.css')[0]==200
 assert request(host+'/v1/stats')[0]==401
 assert request(host+'/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
-print('Production admin shell and unauthorized rejection: OK')
+assert request(host+'/v1/admin/documents')[0]==401
+assert request(host+'/v1/admin/documents/ludc-2025')[0]==401
+assert request(host+'/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-Type':'application/pdf'})[0]==401
+admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
+status,_,raw=request(host+'/v1/admin/documents',headers=admin_headers)
+assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
+assert request(host+'/v1/stats?country=LY&code=ludc-2025',headers=admin_headers)[0]==200
+print('Production authenticated documents, filters and unauthorized rejection: OK')
 rid=str(uuid.uuid4())
 form={'Origin':'https://myrights.ly','Content-Type':'application/json'}
 def download(code):

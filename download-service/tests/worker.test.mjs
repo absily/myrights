@@ -13,7 +13,7 @@ function setup(pdf=true){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
- const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(){return pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null}}};
+ const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return k.startsWith("drafts/")?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const h={body:b,size:b.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID()};drafts.set(k,h);return h}}};
  const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
  const stats=(key=token)=>call('/v1/stats',{headers:{Authorization:'Bearer '+key}});
@@ -41,4 +41,20 @@ test('authenticated filters apply to all aggregates and reject malformed values'
  assert.equal(d.catalog.countries.length,249);
  for(const q of ['from=2025-02-30','from=2025-02-01&to=2025-01-01','country=XX','code=bad','from=2025-01-01%27'])assert.equal((await s.call('/v1/stats?'+q,auth)).status,400);
  assert.equal((await s.call('/v1/stats?from=2025-01-01')).status,401);s.sql.close();
+});
+
+test('private PDF drafts require authentication, reject invalid files and never become public downloads',async()=>{
+ const s=setup(false),p='/v1/admin/documents/ludc-2025',auth={Authorization:'Bearer '+token},content={'Content-Type':'application/pdf',...auth};
+ assert.equal((await s.call('/v1/admin/documents')).status,401);
+ assert.equal((await s.call(p,{method:'PUT',headers:{'Content-Type':'application/pdf'},body:'%PDF-1.4\n%%EOF'})).status,401);
+ assert.equal((await s.call(p,{method:'PUT',headers:content,body:'not a PDF'})).status,400);
+ assert.equal((await s.call(p,{method:'PUT',headers:{...content,Origin:origin},body:'%PDF-1.4\n%%EOF'})).status,403);
+ const up=await s.call(p,{method:'PUT',headers:content,body:'%PDF-1.4\n%%EOF'});assert.equal(up.status,201);
+ const d=await up.json();assert.equal(d.document.status,'draft');assert.equal(d.document.sha256.length,64);
+ assert.equal((await s.call(p,{method:'PUT',headers:content,body:'%PDF-1.4\n%%EOF'})).status,409);
+ assert.equal((await s.call(p+'?replace=1',{method:'PUT',headers:content,body:'%PDF-1.5\n%%EOF'})).status,201);
+ assert.equal((await s.call(p)).status,401);
+ const file=await s.call(p,{headers:auth});assert.equal(file.status,200);assert.equal(file.headers.get('content-type'),'application/octet-stream');
+ const list=await(await s.call('/v1/admin/documents',{headers:auth})).json();assert.equal(list.documents[0].status,'draft');
+ assert.equal((await s.download()).status,503);assert.equal((await(await s.stats()).json()).total,0);s.sql.close();
 });
