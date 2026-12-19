@@ -93,6 +93,25 @@ assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
 admin_docs={d['id']:d for d in json.loads(raw)['documents']}
 assert live('/v1/stats?country=LY&code=ludc-2025',headers=admin_headers)[0]==200
 print('Production authenticated documents, filters and unauthorized rejection: OK')
+for review_origin in ["https://myrights-review.3bdusalam.workers.dev","https://expert-spoon-pgv4x45vv375jq-8000.app.github.dev"]:
+    status,h,_=live('/v1/download','OPTIONS',headers={'Origin':review_origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'})
+    assert status==204 and h.get('Access-Control-Allow-Origin')==review_origin
+    test_id=str(uuid.uuid4())
+    try:
+        status,h,raw=live('/v1/download','POST',json.dumps({'code':'ludc-2025','country':'LY','requestId':test_id}).encode(),{'Origin':review_origin,'Content-Type':'application/json'})
+        assert status==200, 'Review download HTTP '+str(status)
+        assert h.get('Access-Control-Allow-Origin')==review_origin
+        if admin_docs['ludc-2025'].get('approved'):
+            import hashlib
+            assert h.get('Content-Type')=='application/pdf' and hashlib.sha256(raw).hexdigest()==admin_docs['ludc-2025']['approved']['sha256']
+            print('Review download: approved PDF verified')
+        else:
+            assert json.loads(raw)['url']==next(c['source'] for c in catalog['codes'] if c['id']=='ludc-2025')
+            print('Review download: official source; no approved local PDF')
+        assert not sql('SELECT request_id FROM download_requests WHERE request_id=?',[test_id])
+    finally:
+        sql('DELETE FROM download_requests WHERE request_id=?',[test_id])
+print('Both exact review origins verified without visitor statistics')
 rid=str(uuid.uuid4())
 form={'Origin':'https://myrights.ly','Content-Type':'application/json'}
 def download(code):

@@ -1,5 +1,6 @@
 import catalog from "./catalog.json";
 const allowed=new Set(["https://myrights.ly","https://www.myrights.ly"]);
+const reviewOrigins=new Set(["https://myrights-review.3bdusalam.workers.dev","https://expert-spoon-pgv4x45vv375jq-8000.app.github.dev"]);
 const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 function respond(body,status=200,extra={}){return new Response(JSON.stringify(body),{status,headers:{...headers,"Content-Type":"application/json; charset=utf-8",...extra}})}
 async function matches(a,b){if(!a||!b||b.length<32)return false;const enc=new TextEncoder(),h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s)));const x=await h(a),y=await h(b);let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0}
@@ -28,7 +29,7 @@ async function digestPdf(file){
  return hex(await crypto.subtle.digest("SHA-256",bytes));
 }
 
-export default {async fetch(req,env){const origin=req.headers.get("Origin")||"",path=new URL(req.url).pathname;const cors=allowed.has(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}:{};const json=(b,s=200)=>respond(b,s,cors);if(origin&&!allowed.has(origin))return json({error:"origin"},403);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,...cors}});try{
+export default {async fetch(req,env){const origin=req.headers.get("Origin")||"",path=new URL(req.url).pathname;const reviewDownload=reviewOrigins.has(origin)&&path==="/v1/download";const cors=(allowed.has(origin)||reviewDownload)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}:{};const json=(b,s=200)=>respond(b,s,cors);if(origin&&!allowed.has(origin)&&!reviewDownload)return json({error:"origin"},403);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,...cors}});try{
 if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
  if(origin&&origin!==new URL(req.url).origin)return json({error:"origin"},403);
  if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);
@@ -146,15 +147,15 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
  if(!result)return json({error:"conflict"},409);
  return json({document:describe(c,result)},201);
 }
-if(path==="/v1/download"&&req.method==="POST"){if(!allowed.has(origin)||!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"request"},403);const raw=await req.text();if(raw.length>2048)return json({error:"size"},413);let d;try{d=JSON.parse(raw)}catch{return json({error:"json"},400)}if(!d||typeof d!=="object")return json({error:"fields"},400);const c=catalog.codes.find(x=>x.id===d.code);const role=d.role||"",purpose=d.purpose||"";if(!c||!catalog.countries.includes(d.country)||typeof role!=="string"||typeof purpose!=="string"||(role&&!Object.hasOwn(catalog.roles,role))||(purpose&&!Object.hasOwn(catalog.purposes,purpose))||typeof d.requestId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.requestId))return json({error:"fields"},400);
+if(path==="/v1/download"&&req.method==="POST"){if((!allowed.has(origin)&&!reviewDownload)||!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"request"},403);const raw=await req.text();if(raw.length>2048)return json({error:"size"},413);let d;try{d=JSON.parse(raw)}catch{return json({error:"json"},400)}if(!d||typeof d!=="object")return json({error:"fields"},400);const c=catalog.codes.find(x=>x.id===d.code);const role=d.role||"",purpose=d.purpose||"";if(!c||!catalog.countries.includes(d.country)||typeof role!=="string"||typeof purpose!=="string"||(role&&!Object.hasOwn(catalog.roles,role))||(purpose&&!Object.hasOwn(catalog.purposes,purpose))||typeof d.requestId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.requestId))return json({error:"fields"},400);
 let file=await readFile(env.DOCUMENTS,c.id,"approved/"+c.id+".pdf");
 if(file&&file.customMetadata?.state!=="approved")file=null;
-if(!file&&c.object){file=await env.DOCUMENTS.get(c.object);if(!file)return json({error:"not_ready"},503)}
-if(!file&&!c.external)return json({error:"not_ready"},503);
+if(!file&&c.object&&!reviewDownload){file=await env.DOCUMENTS.get(c.object);if(!file)return json({error:"not_ready"},503)}
+if(!file&&!(c.external|| (reviewDownload&&c.source)))return json({error:"not_ready"},503);
 const networkCountry=catalog.countries.includes(req.cf?.country)?req.cf.country:"";
-await env.DB.prepare("INSERT OR IGNORE INTO download_requests (request_id, day, country, code, role, purpose, network_country) VALUES (?,date('now'),?,?,?,?,?)").bind(d.requestId,d.country,c.id,role,purpose,networkCountry).run();
+if(!reviewDownload)await env.DB.prepare("INSERT OR IGNORE INTO download_requests (request_id, day, country, code, role, purpose, network_country) VALUES (?,date('now'),?,?,?,?,?)").bind(d.requestId,d.country,c.id,role,purpose,networkCountry).run();
 if(file)return new Response(file.body,{headers:{...headers,...cors,"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+(c.filename||c.id+".pdf")+'"',"Content-Length":String(file.size)}});
-return json({url:c.external})}
+return json({url:c.external||c.source})}
 if(path==="/v1/stats"&&req.method==="GET"){if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);const p=new URL(req.url).searchParams,from=p.get("from")||"",to=p.get("to")||"",country=p.get("country")||"",code=p.get("code")||"";
 const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+"T00:00:00Z"))&&new Date(s+"T00:00:00Z").toISOString().slice(0,10)===s;
 if((from&&!validDate(from))||(to&&!validDate(to))||(from&&to&&from>to)||(country&&!catalog.countries.includes(country))||(code&&!catalog.codes.some(c=>c.id===code)))return json({error:"invalid_filter"},400);

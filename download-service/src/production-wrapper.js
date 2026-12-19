@@ -8,7 +8,7 @@ export default {async fetch(req,env){
   if(req.method==="GET"&&path==="/healthz")return respond({service:"MY RIGHTS",status:"reference-service-ready",pdf:"pending-approval"},200,security);
   if((path==="/v1/stats"||path==="/v1/download"||path.startsWith("/v1/admin/documents"))&&req.method!=="OPTIONS"){
     const origin=req.headers.get("Origin")||"";
-    const cors=allowed.has(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin"}:{};
+    const cors=(allowed.has(origin)||(path==="/v1/download"&&reviewOrigins.has(origin)))?{"Access-Control-Allow-Origin":origin,"Vary":"Origin"}:{};
     const ip=req.headers.get("CF-Connecting-IP")||"unknown";
     const ratePath=path.startsWith("/v1/admin/documents")?"/v1/admin/documents":path;
     try{

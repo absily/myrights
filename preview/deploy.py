@@ -42,7 +42,7 @@ for p in [*Path('.').iterdir(),*Path('components').glob('*')]:
     if p.suffix=='.html':
         s=raw.decode('utf-8')
         # Preserve the page design and navigation, but mark this read-only preview.
-        s=re.sub(r'(<body\b[^>]*>)',r'\1<div id="preview-banner" style="background:#10365a;color:white;text-align:center;padding:8px;font:14px Tahoma,Arial,sans-serif" role="note">نسخة معاينة خاصة — النماذج والتنزيل المباشر غير مفعّلين</div><!-- MYRIGHTS_PRIVATE_PREVIEW -->',s,count=1,flags=re.I)
+        s=re.sub(r'(<body\b[^>]*>)',r'\1<div id="preview-banner" style="background:#10365a;color:white;text-align:center;padding:8px;font:14px Tahoma,Arial,sans-serif" role="note">نسخة معاينة خاصة — اختبار تنزيل الوثائق المعتمدة دون إحصائيات الزوار</div><!-- MYRIGHTS_PRIVATE_PREVIEW -->',s,count=1,flags=re.I)
         raw=s.encode()
     assets[p.as_posix()]=[types[p.suffix],base64.b64encode(raw).decode()]
 assert all(p in assets for p in ['index.html','engineering-codes.html','universal-design.html','ludc.html','logo.png'])

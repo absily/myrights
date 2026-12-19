@@ -1,4 +1,4 @@
-name: Deploy verified MyRights large file uploads
+name: Deploy verified MyRights approved-document review downloads
 on:
   push:
     branches: [platform]

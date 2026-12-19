@@ -74,3 +74,21 @@ test('explicit approval and withdrawal control public PDF delivery without relea
  assert.equal((await s.download()).status,503);assert.equal((await s.call(p,{headers:auth})).status,200);
  s.sql.close();
 });
+
+test('specific review origins can retrieve approved documents only, without visitor statistics or admin access',async()=>{
+ const s=setup(false),reviews=["https://myrights-review.3bdusalam.workers.dev","https://expert-spoon-pgv4x45vv375jq-8000.app.github.dev"],auth={Authorization:'Bearer '+token,'Content-Type':'application/pdf'};
+ const path='/v1/admin/documents/ludc-2025',pdf='%PDF-1.4\n%%EOF';
+ const draft=await s.call(path,{method:'PUT',headers:auth,body:pdf});assert.equal(draft.status,201);
+ const sha256=(await draft.json()).document.sha256;
+ for(const origin of reviews){
+  const options=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:origin}});assert.equal(options.status,204);assert.equal(options.headers.get('access-control-allow-origin'),origin);
+  const before=await s.download({},origin);assert.equal(before.status,200);assert.equal((await before.json()).url,catalog.codes[0].source);
+  assert.equal((await s.call('/v1/stats',{headers:{Origin:origin}})).status,403);
+  assert.equal((await s.call(path,{headers:{Origin:origin}})).status,403);
+ }
+ const approve=await s.call(path+'/approval',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({sha256,verified:true,rights:true,evidence:'Synthetic source confirmation'})});assert.equal(approve.status,201);
+ for(const origin of reviews){const r=await s.download({},origin);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'application/pdf');assert.equal(await r.text(),pdf)}
+ assert.equal((await(await s.stats()).json()).total,0);
+ assert.equal((await s.download()).status,200);assert.equal((await(await s.stats()).json()).total,1);
+ s.sql.close();
+});
