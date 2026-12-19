@@ -61,6 +61,7 @@ jobs:
           worker=False
           object_uploaded=False
           draft_uploaded=False
+          approval_uploaded=False
           cleanup_failed=False
           try:
               sd=cf('/workers/subdomain').get('subdomain','')
@@ -149,6 +150,21 @@ jobs:
               status,_,raw=request(host+'/v1/admin/documents',headers=auth)
               assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
               print('Isolated real R2 draft upload, SHA-256, replacement, privacy, and retrieval: OK')
+              approval_path=draft_path+'/approval'
+              approval_headers={**auth,'Content-Type':'application/json'}
+              sha=hashlib.sha256(pdf).hexdigest()
+              approval={'sha256':sha,'verified':True,'rights':True,'evidence':'Synthetic isolated test only'}
+              assert request(host+approval_path,'POST',json.dumps({**approval,'rights':False}).encode(),approval_headers)[0]==400
+              status,_,raw=request(host+approval_path,'POST',json.dumps(approval).encode(),approval_headers)
+              assert status==201, 'Approval HTTP '+str(status)
+              approval_uploaded=True
+              assert json.loads(raw)['sha256']==sha
+              status,_,raw=request(host+'/v1/admin/documents',headers=auth)
+              assert next(d for d in json.loads(raw)['documents'] if d['id']=='ludc-2025')['approved']['sha256']==sha
+              assert request(host+approval_path,'DELETE',json.dumps({'sha256':sha,'confirm':True}).encode(),approval_headers)[0]==200
+              approval_uploaded=False
+              assert request(host+draft_path,headers=auth)[0]==200
+              print('Isolated real R2 explicit approval and withdrawal: OK')
               headers={**auth,'Origin':'https://myrights.ly','Content-Type':'application/json'}
               reqid=str(uuid.uuid4())
               def download(code,country,request_id,extra=None):
@@ -176,6 +192,7 @@ jobs:
                       cleanup_failed=True
                       print('Cleanup failed:',str(e))
               if worker: clean('/workers/scripts/'+name)
+              if approval_uploaded: clean('/r2/buckets/'+name+'/objects/approved/ludc-2025.pdf')
               if draft_uploaded: clean('/r2/buckets/'+name+'/objects/drafts/ludc-2025.pdf')
               if object_uploaded: clean('/r2/buckets/'+name+'/objects/ludc.pdf')
               if bucket: clean('/r2/buckets/'+name)

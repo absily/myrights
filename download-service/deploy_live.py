@@ -90,18 +90,27 @@ assert live('/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-
 admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
 status,_,raw=live('/v1/admin/documents',headers=admin_headers)
 assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
+admin_docs={d['id']:d for d in json.loads(raw)['documents']}
 assert live('/v1/stats?country=LY&code=ludc-2025',headers=admin_headers)[0]==200
 print('Production authenticated documents, filters and unauthorized rejection: OK')
 rid=str(uuid.uuid4())
 form={'Origin':'https://myrights.ly','Content-Type':'application/json'}
 def download(code):
     return live('/v1/download','POST',json.dumps({'code':code,'country':'LY','requestId':rid}).encode(),form)
+def verify_delivery(code):
+    import hashlib
+    status,h,raw=download(code)
+    assert status==200
+    approved=admin_docs[code].get('approved')
+    if approved:
+        assert h.get('Content-Type')=='application/pdf' and hashlib.sha256(raw).hexdigest()==approved['sha256']
+    else:
+        assert json.loads(raw)['url']==next(c['external'] for c in catalog['codes'] if c['id']==code)
+    return h
 try:
-    status,_,raw=download('ludc-2025')
-    assert status==200 and json.loads(raw)['url']==next(c['source'] for c in catalog['codes'] if c['id']=='ludc-2025'),'Only official referral may be returned before PDF approval'
+    verify_delivery('ludc-2025')
     sql('DELETE FROM download_requests WHERE request_id=?',[rid])
-    status,h,raw=download('ada-2010')
-    assert status==200 and json.loads(raw)['url']==next(c['external'] for c in catalog['codes'] if c['id']=='ada-2010')
+    h=verify_delivery('ada-2010')
     assert h.get('Access-Control-Allow-Origin')=='https://myrights.ly'
     assert download('ada-2010')[0]==200
     rows=sql('SELECT country,network_country FROM download_requests WHERE request_id=?',[rid])

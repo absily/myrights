@@ -51,6 +51,13 @@ try:
             page.locator("#dashboard").wait_for(state="visible")
             assert page.locator("#total").inner_text()=="2"
             assert page.locator("#countries").inner_text()=="2"
+            assert page.locator("#map-svg path").count()>175
+            page.locator("#map-country").select_option("LY")
+            assert "1 طلب" in page.locator("#map-detail").inner_text()
+            page.locator("#map-mode").select_option("byNetworkCountry")
+            page.locator("#map-country").select_option("US")
+            assert "2 طلب" in page.locator("#map-detail").inner_text()
+            page.locator("#map-mode").select_option("byCountry")
             page.locator("#doc-code option").nth(1).wait_for(state="attached")
             assert page.locator("#doc-submit").is_enabled()
             assert page.get_by_text("حسب دولة اتصال الإنترنت (تقديرية)",exact=True).is_visible()
