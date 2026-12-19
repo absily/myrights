@@ -1,0 +1,32 @@
+name: MyRights WCAG accessibility screening
+on:
+  push:
+    branches: [platform]
+    paths: ['*.html','*.css','*.js','admin/**','tests/accessibility_audit.py','.github/workflows/accessibility-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock axe-core@4.10.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -u tests/accessibility_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wcag-accessibility-report
+          path: qa-accessibility/
+          retention-days: 14
