@@ -13,7 +13,7 @@ function setup(pdf=true){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
- const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return k.startsWith("drafts/")?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const h={body:b,size:b.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID()};drafts.set(k,h);return h}}};
+ const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return (k.startsWith("drafts/")||k.startsWith("approved/"))?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const bytes=b instanceof Uint8Array?b:new Uint8Array(b);const h={body:bytes,size:bytes.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID(),async arrayBuffer(){return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}};drafts.set(k,h);return h},async delete(k){drafts.delete(k)}}};
  const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
  const stats=(key=token)=>call('/v1/stats',{headers:{Authorization:'Bearer '+key}});
@@ -57,4 +57,20 @@ test('private PDF drafts require authentication, reject invalid files and never 
  const file=await s.call(p,{headers:auth});assert.equal(file.status,200);assert.equal(file.headers.get('content-type'),'application/octet-stream');
  const list=await(await s.call('/v1/admin/documents',{headers:auth})).json();assert.equal(list.documents[0].status,'draft');
  assert.equal((await s.download()).status,503);assert.equal((await(await s.stats()).json()).total,0);s.sql.close();
+});
+
+test('explicit approval and withdrawal control public PDF delivery without releasing private drafts',async()=>{
+ const s=setup(false),p='/v1/admin/documents/ludc-2025',auth={Authorization:'Bearer '+token},pdf='%PDF-1.4\n%%EOF';
+ const up=await s.call(p,{method:'PUT',headers:{...auth,'Content-Type':'application/pdf'},body:pdf});
+ const sha256=(await up.json()).document.sha256;
+ const headers={...auth,'Content-Type':'application/json'};
+ const request=(method,d)=>s.call(p+'/approval',{method,headers,body:JSON.stringify(d)});
+ assert.equal((await request('POST',{sha256,verified:true,rights:false,evidence:'Source confirmation'})).status,400);
+ assert.equal((await s.download()).status,503);
+ assert.equal((await request('POST',{sha256,verified:true,rights:true,evidence:'Synthetic source confirmation'})).status,201);
+ const r=await s.download();assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'application/pdf');assert.equal(await r.text(),pdf);
+ assert.equal((await request('DELETE',{sha256,confirm:false})).status,409);
+ assert.equal((await request('DELETE',{sha256,confirm:true})).status,200);
+ assert.equal((await s.download()).status,503);assert.equal((await s.call(p,{headers:auth})).status,200);
+ s.sql.close();
 });

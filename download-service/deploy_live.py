@@ -85,6 +85,7 @@ assert live('/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
 assert live('/v1/admin/documents')[0]==401
 status,_,raw=live('/v1/admin/documents/ludc-2025')
 assert status==401, 'Draft denial HTTP '+str(status)
+assert live('/v1/admin/documents/ludc-2025/approval','POST',b'{}',{'Content-Type':'application/json'})[0]==401
 assert live('/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-Type':'application/pdf'})[0]==401
 admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
 status,_,raw=live('/v1/admin/documents',headers=admin_headers)
