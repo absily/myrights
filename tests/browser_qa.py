@@ -69,6 +69,41 @@ try:
             page.locator("#gc-5 a[href='./#article-19']").click()
             page.locator("#reader").wait_for(state="visible",timeout=15000)
             check("article 19 deep link","19" in page.locator("#reader-title").inner_text())
+            page.goto(base+"assistant.html",wait_until="domcontentloaded")
+            page.locator("#submit").wait_for(state="visible")
+            page.wait_for_function("!document.getElementById('submit').disabled")
+            def ask_haqqi(q,expected):
+                page.locator("#q").fill(q)
+                page.locator("#submit").click()
+                page.wait_for_function("(expected) => document.querySelector('#chat-log .haqqi-message.bot:last-child')?.textContent.includes(expected)",arg=expected,timeout=15000)
+                return page.locator("#chat-log .haqqi-message.bot").last
+            cases=[
+                ("اللائحة الليبية للتصميم الشامل","ludc-2025"),
+                ("كود الكويت للتصميم العام","kuwait-2018-en"),
+                ("كود الرياض","riyadh-ar"),
+                ("معايير هندسية ADA","ada-2010"),
+                ("كود دبي للتصميم الشامل","dubai-ud"),
+                ("كودة البناء في الأردن","jordan-2018"),
+                ("Approved Document M إنجلترا","england-m"),
+                ("دليل فني أيرلندا","ireland-m-2022"),
+                ("كود سنغافورة","singapore-2025"),
+                ("معيار PROWAG","prowag-2023"),
+            ]
+            catalog=json.loads((root/"engineering-codes.json").read_text())
+            index=json.loads((root/"knowledge-index.json").read_text())
+            check("HAQQI engineering catalogue synchronized",len(catalog["codes"])==10 and {c["id"] for c in catalog["codes"]}=={r["id"] for r in index["records"] if r["page"]=="engineering-codes.html"})
+            for q,ref in cases:
+                doc=next(c for c in catalog["codes"] if c["id"]==ref)
+                bot=ask_haqqi(q,doc["title"])
+                check("HAQQI engineering reference "+ref,bot.locator('a[href="./engineering-codes.html#'+ref+'"]').count()==1 and bot.locator('a[href="'+doc["source"]+'"]').count()>=1)
+            bot=ask_haqqi("ما المصدر",catalog["codes"][-1]["title"])
+            check("HAQQI engineering follow-up",bot.locator('a[href="./engineering-codes.html#prowag-2023"]').count()==1)
+            bot=ask_haqqi("أريد المادة 24","المادة 24")
+            check("HAQQI article 24",page.locator("#evidence").inner_text().find("المادة 24")>=0)
+            bot=ask_haqqi("ما حالة الطقس","خارج نطاق")
+            check("HAQQI out-of-scope guard","خارج نطاق" in bot.inner_text())
+            page.locator("#clear").click()
+            check("HAQQI reset",page.locator("#chat-log .haqqi-message.user").count()==0)
             page.goto(base+"index.html")
             page.evaluate("localStorage.removeItem('rights-privacy-v1')")
             page.reload(wait_until="domcontentloaded")
