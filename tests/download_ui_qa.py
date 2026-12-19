@@ -11,10 +11,15 @@ def mock(route):
     headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}
     if req.method=="OPTIONS":
         return route.fulfill(status=204,headers=headers)
-    if req.url.endswith("/v1/stats"):
+    if req.url.split("?")[0].endswith("/v1/stats"):
         if req.headers.get("authorization")!="Bearer qa-browser-only-key":
             return route.fulfill(status=401,headers=headers,json={"error":"unauthorized"})
-        return route.fulfill(status=200,headers=headers,json=data)
+        from urllib.parse import urlparse, parse_qs
+        filters={k:v[0] for k,v in parse_qs(urlparse(req.url).query).items()}
+        d={**data,"filters":filters,"catalog":{"countries":["LY","GB"],"codes":[{"id":"ludc-2025","title":"اللائحة الليبية"}],"roles":{},"purposes":{}}}
+        if filters.get("country")=="LY":
+            d.update(total=1,countries=1,byCountry=[{"label":"LY","count":1}],byNetworkCountry=[{"label":"US","count":1}],byCode=[{"label":"ludc-2025","count":1}],byMonth=[{"label":"2026-12","count":1}])
+        return route.fulfill(status=200,headers=headers,json=d)
     if req.url.endswith("/v1/download"):
         received.append(req.post_data_json)
         return route.fulfill(status=200,headers=headers,content_type="application/pdf",body=b"%PDF-1.4\n% browser QA only\n")
@@ -37,6 +42,13 @@ try:
             assert page.locator("#total").inner_text()=="2"
             assert page.locator("#countries").inner_text()=="2"
             assert page.get_by_text("حسب دولة اتصال الإنترنت (تقديرية)",exact=True).is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+            page.locator("#country").select_option("LY")
+            page.locator("#filters button[type=submit]").click()
+            page.wait_for_function("document.querySelector('#total').textContent === '1'")
+            assert page.locator("meter").count()>0
+            page.locator("#reset").click()
+            page.wait_for_function("document.querySelector('#total').textContent === '2'")
             with page.expect_download() as exported:
                 page.locator("#csv").click()
             csv=pathlib.Path(exported.value.path()).read_text(encoding="utf-8-sig")

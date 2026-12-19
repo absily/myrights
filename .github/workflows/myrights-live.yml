@@ -10,7 +10,24 @@ concurrency:
   group: myrights-production-provision
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test download-service/tests/worker.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/download_ui_qa.py
   deploy:
+    needs: verify
     if: github.ref == 'refs/heads/platform'
     runs-on: ubuntu-latest
     timeout-minutes: 6

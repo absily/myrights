@@ -48,10 +48,10 @@ assert 'import catalog from "./catalog.json";' in source and 'export default {' 
 source=source.replace('import catalog from "./catalog.json";','const catalog='+json.dumps(catalog,ensure_ascii=True)+';',1).replace('export default {','const actual = {',1)
 source=source.replace('const allowed=new Set([','const allowed=new Set(['+json.dumps(host)+',',1)
 html=Path('admin/index.html').read_text()
-html=html.replace('<link rel="stylesheet" href="../theme.css?v=10"><link rel="stylesheet" href="../engineering-codes.css?v=1">','<link rel="stylesheet" href="/admin/admin.css">').replace('href="../engineering-codes.html">← المكتبة الهندسية','href="https://myrights.ly/">← منصة حقوقي').replace('src="./admin.js"','src="/admin/admin.js"')
+html=html.replace('href="./admin.css"','href="/admin/admin.css"').replace('href="../engineering-codes.html">← المكتبة الهندسية','href="https://myrights.ly/">← منصة حقوقي').replace('src="./admin.js"','src="/admin/admin.js"')
 js=Path('admin/admin.js').read_text().replace('api="'+host+'"','api=location.origin')
 assert 'api=location.origin' in js
-source+='\nconst ADMIN_HTML='+json.dumps(html,ensure_ascii=True)+';\nconst ADMIN_JS='+json.dumps(js,ensure_ascii=True)+';\nconst ADMIN_CSS='+json.dumps(Path('download-service/src/admin.css').read_text(),ensure_ascii=True)+';\n'+Path('download-service/src/production-wrapper.js').read_text()
+source+='\nconst ADMIN_HTML='+json.dumps(html,ensure_ascii=True)+';\nconst ADMIN_JS='+json.dumps(js,ensure_ascii=True)+';\nconst ADMIN_CSS='+json.dumps(Path('admin/admin.css').read_text(),ensure_ascii=True)+';\n'+Path('download-service/src/production-wrapper.js').read_text()
 metadata={'main_module':'worker.mjs','compatibility_date':'2025-08-01','observability':{'enabled':False},'keep_bindings':['secret_text'],'bindings':[{'type':'d1','name':'DB','id':db},{'type':'r2_bucket','name':'DOCUMENTS','bucket_name':bucket},{'type':'ratelimit','name':'CLIENT_LIMIT','namespace_id':'1836402911','simple':{'limit':20,'period':60}},{'type':'ratelimit','name':'GLOBAL_LIMIT','namespace_id':'1836402912','simple':{'limit':120,'period':60}}]}
 boundary='myrights'+secrets.token_hex(12)
 parts=[]
