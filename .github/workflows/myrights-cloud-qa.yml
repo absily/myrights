@@ -62,6 +62,8 @@ jobs:
           object_uploaded=False
           draft_uploaded=False
           approval_uploaded=False
+          sid=None
+          session_completed=False
           cleanup_failed=False
           try:
               sd=cf('/workers/subdomain').get('subdomain','')
@@ -165,6 +167,33 @@ jobs:
               approval_uploaded=False
               assert request(host+draft_path,headers=auth)[0]==200
               print('Isolated real R2 explicit approval and withdrawal: OK')
+              # A synthetic 21 MiB PDF-shaped fixture; validates size, byte integrity and access, not legal contents.
+              large=b'%PDF-1.4\n'+b'0'*(21*1024*1024)+b'\n%%EOF\n'
+              mp=draft_path+'/multipart?phase='
+              status,_,raw=request(host+mp+'start','POST',json.dumps({'size':len(large),'replace':True}).encode(),approval_headers)
+              assert status==201, 'Multipart start HTTP '+str(status)
+              session=json.loads(raw); sid=session['session']; part_size=session['partSize']; parts=[]
+              for i in range(session['count']):
+                  status,_,raw=request(host+mp+'part&session='+sid+'&part='+str(i+1),'PUT',large[i*part_size:(i+1)*part_size],{**auth,'Content-Type':'application/octet-stream'})
+                  assert status==200, 'Multipart part HTTP '+str(status)
+                  parts.append(json.loads(raw))
+              status,_,raw=request(host+mp+'complete&session='+sid,'POST',json.dumps({'parts':parts}).encode(),approval_headers)
+              assert status==201, 'Multipart complete HTTP '+str(status)
+              session_completed=True
+              large_sha=hashlib.sha256(large).hexdigest()
+              assert json.loads(raw)['document']['sha256']==large_sha
+              assert json.loads(raw)['document']['size']==len(large)
+              status,_,raw=request(host+draft_path,headers=auth)
+              assert status==200 and raw==large
+              status,_,raw=request(host+approval_path,'POST',json.dumps({**approval,'sha256':large_sha}).encode(),approval_headers)
+              assert status==201, 'Large approval HTTP '+str(status)
+              approval_uploaded=True
+              status,h,raw=request(host+'/v1/download','POST',json.dumps({'code':'ludc-2025','country':'LY','requestId':str(uuid.uuid4())}).encode(),{**auth,'Origin':'https://myrights.ly','Content-Type':'application/json'})
+              assert status==200 and raw==large
+              sql('DELETE FROM download_requests')
+              assert request(host+approval_path,'DELETE',json.dumps({'sha256':large_sha,'confirm':True}).encode(),approval_headers)[0]==200
+              approval_uploaded=False
+              print('Real R2 multipart >20 MiB, SHA-256, approval, and exact delivery: OK')
               headers={**auth,'Origin':'https://myrights.ly','Content-Type':'application/json'}
               reqid=str(uuid.uuid4())
               def download(code,country,request_id,extra=None):
@@ -195,6 +224,9 @@ jobs:
               if approval_uploaded: clean('/r2/buckets/'+name+'/objects/approved/ludc-2025.pdf')
               if draft_uploaded: clean('/r2/buckets/'+name+'/objects/drafts/ludc-2025.pdf')
               if object_uploaded: clean('/r2/buckets/'+name+'/objects/ludc.pdf')
+              if sid:
+                  clean('/r2/buckets/'+name+'/objects/uploads/ludc-2025/'+sid+'.pdf')
+                  if not session_completed: clean('/r2/buckets/'+name+'/objects/upload-sessions/ludc-2025/'+sid+'.json')
               if bucket: clean('/r2/buckets/'+name)
               if db: clean('/d1/database/'+db)
               if cleanup_failed: raise RuntimeError('Review isolated QA resources only: '+name)

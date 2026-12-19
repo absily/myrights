@@ -63,7 +63,7 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
    const s=JSON.parse(await record.text());
    if(!blobKeyOk(id,s.key)||s.key!=="uploads/"+id+"/"+sessionId+".pdf")return json({error:"session"},400);
    const upload=bucket.resumeMultipartUpload(s.key,s.uploadId);
-   if(phase==="abort"&&req.method==="DELETE"){try{await upload.abort()}catch{}await bucket.delete(sk);return json({status:"aborted"})}
+   if(phase==="abort"&&req.method==="DELETE"){try{await upload.abort()}catch{}const h=await bucket.head(object),a=await bucket.head(approvedKey(id));if(h?.customMetadata?.blobKey!==s.key&&a?.customMetadata?.blobKey!==s.key)await bucket.delete(s.key);await bucket.delete(sk);return json({status:"aborted"})}
    if(Date.now()>s.expires)return json({error:"session_expired"},410);
    if(phase==="part"&&req.method==="PUT"){
      const n=Number(url.searchParams.get("part")),expected=n===s.count?s.size-s.partSize*(n-1):s.partSize;
@@ -82,7 +82,7 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
        if(finished.size!==s.size)throw Error("size");
        const f=await bucket.get(s.key),sha256=await digestPdf(f);
        if(!sha256){await bucket.delete(s.key);await bucket.delete(sk);return json({error:"invalid_pdf"},400)}
-       const result=await bucket.put(object,"",{customMetadata:{state:"unverified_private_draft",sha256,blobKey:s.key,blobEtag:finished.etag,blobSize:String(finished.size)},onlyIf:before?{etagMatches:before.etag}:{etagDoesNotMatch:"*"}});
+       const result=await bucket.put(object,JSON.stringify({key:s.key,sha256}),{customMetadata:{state:"unverified_private_draft",sha256,blobKey:s.key,blobEtag:finished.etag,blobSize:String(finished.size)},onlyIf:before?{etagMatches:before.etag}:{etagDoesNotMatch:"*"}});
        if(!result){await bucket.delete(s.key);await bucket.delete(sk);return json({error:"conflict"},409)}
        await bucket.delete(sk);
        return json({document:describe(c,result)},201);
@@ -117,7 +117,7 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
      if(!blobKeyOk(id,ptr))return json({error:"conflict"},409);
      const h=await env.DOCUMENTS.head(ptr);
      if(!h||h.etag!==draft.customMetadata.blobEtag||String(h.size)!==draft.customMetadata.blobSize)return json({error:"conflict"},409);
-     actualSha=draft.customMetadata.sha256;bytes="";extra={blobKey:ptr,blobEtag:h.etag,blobSize:String(h.size)};
+     actualSha=draft.customMetadata.sha256;bytes=JSON.stringify({key:ptr,sha256:actualSha});extra={blobKey:ptr,blobEtag:h.etag,blobSize:String(h.size)};
    }else{bytes=await draft.arrayBuffer();actualSha=hex(await crypto.subtle.digest("SHA-256",bytes));}
    if(actualSha!==d.sha256)return json({error:"conflict"},409);
    const approved=await env.DOCUMENTS.put(approvedKey(id),bytes,{httpMetadata:{contentType:"application/pdf"},customMetadata:{...extra,sha256:actualSha,state:"approved",approvedAt:new Date().toISOString(),evidence:d.evidence.trim()},onlyIf:previous?{etagMatches:previous.etag}:{etagDoesNotMatch:"*"}});
