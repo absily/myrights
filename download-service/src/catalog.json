@@ -8,10 +8,11 @@
       "language": "العربية",
       "kind": "لائحة وطنية",
       "issuer": "الهيئة العامة لصندوق التضامن الاجتماعي",
-      "description": "قرار مجلس الوزراء رقم 538 لسنة 2025. النسخة المرفقة للمراجعة تضم 129 صفحة؛ أعدتها شركة التيسير للتدريب والاستشارات بإشراف لجنة من خبراء الهيئة. لم تُطابق بعد مع ملحق القرار المنشور.",
+      "description": "اعتمدت بقرار مجلس الوزراء رقم 538 لسنة 2025. إتاحة نسخة محلية للتنزيل قيد التحقق من مطابقتها للنسخة المعتمدة وحقوق إعادة نشرها.",
       "source": "https://tadamon.gov.ly/ludc2025/",
       "object": "ludc.pdf",
-      "filename": "LUDC-2025.pdf"
+      "filename": "LUDC-2025.pdf",
+      "external": "https://tadamon.gov.ly/ludc2025/"
     },
     {
       "id": "kuwait-2018-en",
@@ -48,6 +49,78 @@
       "description": "المعايير الأمريكية الرسمية للتصميم الميسر؛ يختلف نطاق تطبيقها عن الأكواد العربية.",
       "source": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
       "external": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+    },
+    {
+      "id": "dubai-ud",
+      "country": "AE",
+      "title": "كود دبي للتصميم الشامل",
+      "year": "مرجع رسمي",
+      "language": "الإنجليزية",
+      "kind": "كود محلي",
+      "issuer": "بلدية دبي",
+      "description": "مرجع لإتاحة البيئة العمرانية في إمارة دبي؛ تراجع الجهة المختصة بشأن النسخة المعمول بها وعلاقتها بكود دبي للبناء.",
+      "source": "https://www.dm.gov.ae/municipality-business/dubai-universal-design-code/",
+      "external": "https://www.dm.gov.ae/municipality-business/dubai-universal-design-code/"
+    },
+    {
+      "id": "jordan-2018",
+      "country": "JO",
+      "title": "كودة متطلبات البناء للأشخاص ذوي الإعاقة",
+      "year": "2018",
+      "language": "العربية",
+      "kind": "كودة وطنية",
+      "issuer": "مجلس البناء الوطني الأردني",
+      "description": "متطلبات المباني والمرافق العامة وبعض المساكن المهيأة. يعرض المجلس الكودة ضمن منشوراته المدفوعة؛ لا نوفر نسخة غير مرخصة.",
+      "source": "https://www.jnbc.gov.jo/Pages/viewpage.aspx?pageID=211",
+      "external": "https://www.jnbc.gov.jo/Pages/viewpage.aspx?pageID=211"
+    },
+    {
+      "id": "england-m",
+      "country": "GB",
+      "title": "Approved Document M — الوصول إلى المباني واستخدامها",
+      "year": "تحديث 2024",
+      "language": "الإنجليزية",
+      "kind": "دليل تنظيمي",
+      "issuer": "الحكومة البريطانية",
+      "description": "إرشادات لوائح البناء في إنجلترا، بمجلدين للمساكن والمباني الأخرى وتعديلاتهما. لا يشمل كل أقاليم المملكة المتحدة.",
+      "source": "https://www.gov.uk/government/publications/access-to-and-use-of-buildings-approved-document-m",
+      "external": "https://www.gov.uk/government/publications/access-to-and-use-of-buildings-approved-document-m"
+    },
+    {
+      "id": "ireland-m-2022",
+      "country": "IE",
+      "title": "الدليل الفني M — الوصول والاستخدام",
+      "year": "2022",
+      "language": "الإنجليزية",
+      "kind": "دليل تنظيمي",
+      "issuer": "وزارة الإسكان والحكومة المحلية والتراث في أيرلندا",
+      "description": "إرشادات الجزء M من لوائح البناء الأيرلندية؛ يراعى نطاق السريان والأحكام الانتقالية.",
+      "source": "https://assets.gov.ie/static/documents/technical-guidance-document-m-access-and-use-2022.pdf",
+      "external": "https://assets.gov.ie/static/documents/technical-guidance-document-m-access-and-use-2022.pdf"
+    },
+    {
+      "id": "singapore-2025",
+      "country": "SG",
+      "title": "كود إتاحة البيئة المبنية في سنغافورة",
+      "year": "2025",
+      "language": "الإنجليزية",
+      "kind": "كود فني",
+      "issuer": "هيئة البناء والإنشاء BCA",
+      "description": "الإصدار السادس، يحدد متطلبات الإتاحة للأعمال الجديدة والإضافات والتعديلات؛ يتوفر PDF على موقع الهيئة.",
+      "source": "https://www1.bca.gov.sg/safety-and-standards/accessibility/code-on-accessibility-in-the-built-environment/",
+      "external": "https://www1.bca.gov.sg/safety-and-standards/accessibility/code-on-accessibility-in-the-built-environment/"
+    },
+    {
+      "id": "prowag-2023",
+      "country": "US",
+      "title": "PROWAG — إتاحة مسارات المشاة العامة",
+      "year": "2023",
+      "language": "الإنجليزية",
+      "kind": "إرشادات فنية",
+      "issuer": "مجلس الإتاحة الأمريكي U.S. Access Board",
+      "description": "للأرصفة ومعابر المشاة والإشارات والمواقف ومسارات الاستخدام المشترك. الإلزام بحسب اعتماد الجهات المختصة في لوائحها.",
+      "source": "https://www.access-board.gov/prowag/",
+      "external": "https://www.access-board.gov/prowag/"
     }
   ],
   "countries": [

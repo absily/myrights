@@ -69,6 +69,13 @@ try:
             dismiss=page.locator("#pn-dismiss")
             if dismiss.is_visible(): dismiss.click()
             page.locator("#download-country option").nth(249).wait_for(state="attached")
+            assert page.locator(".ec-card:visible").count()==10
+            page.locator("#ec-country").select_option("US")
+            assert page.locator(".ec-card:visible").count()==2
+            page.locator("#ec-country").select_option("")
+            page.locator("#ec-search").fill("سنغافورة")
+            assert page.locator(".ec-card:visible").count()==1
+            page.locator("#ec-search").fill("")
             page.locator("[data-download=ludc-2025]").click()
             page.locator("#download-country").select_option("LY")
             page.locator("#download-role").select_option("engineer")

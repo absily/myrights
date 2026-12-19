@@ -77,7 +77,9 @@ form={'Origin':'https://myrights.ly','Content-Type':'application/json'}
 def download(code):
     return request(host+'/v1/download','POST',json.dumps({'code':code,'country':'LY','requestId':rid}).encode(),form)
 try:
-    assert download('ludc-2025')[0]==503,'Unapproved PDF must remain disabled'
+    status,_,raw=download('ludc-2025')
+    assert status==200 and json.loads(raw)['url']==next(c['source'] for c in catalog['codes'] if c['id']=='ludc-2025'),'Only official referral may be returned before PDF approval'
+    sql('DELETE FROM download_requests WHERE request_id=?',[rid])
     status,h,raw=download('ada-2010')
     assert status==200 and json.loads(raw)['url']==next(c['external'] for c in catalog['codes'] if c['id']=='ada-2010')
     assert h.get('Access-Control-Allow-Origin')=='https://myrights.ly'
