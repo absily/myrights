@@ -213,6 +213,22 @@ jobs:
               assert {x['label']:x['count'] for x in data['byCountry']}=={'LY':1,'GB':1}
               assert sum(x['count'] for x in data['byNetworkCountry'])==2
               print('Live PDF delivery, reference link, duplicate prevention, CORS, and country statistics: OK')
+              # Reset synthetic statistics in isolated D1 only, not production.
+              reset_path='/v1/admin/stats/reset'
+              reset_headers={**auth,'Content-Type':'application/json'}
+              reset_body=json.dumps({'confirm':'RESET_DOWNLOAD_STATISTICS','resetId':str(uuid.uuid4())}).encode()
+              assert request(host+reset_path,'POST',reset_body,{'Content-Type':'application/json'})[0]==401
+              assert request(host+reset_path,'POST',b'{}',reset_headers)[0]==400
+              status,_,raw=request(host+reset_path,'POST',reset_body,reset_headers)
+              assert status==200, 'Reset HTTP '+str(status)
+              d=json.loads(raw); assert d['archived']==2 and d['total']==0
+              assert sql('SELECT COUNT(*) AS n FROM download_requests_archive')[0]['results'][0]['n']==2
+              assert download('ada-2010','GB',str(uuid.uuid4()))[0]==200
+              status,_,raw=request(host+reset_path,'POST',reset_body,reset_headers)
+              assert status==200 and json.loads(raw)['total']==1
+              assert json.loads(request(host+'/v1/stats',headers=auth)[2])['total']==1
+              assert request(host+draft_path,headers=auth)[0]==200
+              print('Real D1 atomic archive/reset, retry protection and document preservation: OK')
           finally:
               def clean(path):
                   global cleanup_failed
