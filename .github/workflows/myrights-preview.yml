@@ -1,0 +1,26 @@
+name: MyRights private read-only preview
+on:
+  push:
+    branches: [platform]
+    paths: ['preview/**','.github/workflows/myrights-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: myrights-private-preview
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deploy and verify password-protected review site
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          MYRIGHTS_ADMIN_TOKEN: ${{ secrets.MYRIGHTS_ADMIN_TOKEN }}
+        run: python3 -u preview/deploy.py

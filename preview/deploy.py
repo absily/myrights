@@ -1,0 +1,71 @@
+import os, re, json, base64, mimetypes, secrets, time, urllib.request as u, urllib.error as ue
+from pathlib import Path
+class NoRedirect(u.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+opener=u.build_opener(NoRedirect)
+account=os.environ['CF_ACCOUNT_ID']
+assert re.fullmatch('[0-9a-fA-F]{32}',account)
+key=os.environ['MYRIGHTS_ADMIN_TOKEN']
+assert len(key)>=32
+base='https://api.cloudflare.com/client/v4/accounts/'+account
+name='myrights-review'
+def request(url,method='GET',body=None,headers=None):
+    try:
+        with opener.open(u.Request(url,data=body,headers={'User-Agent':'MyRights-Preview/1.0',**(headers or {})},method=method),timeout=35) as r:
+            return r.status,r.headers,r.read()
+    except ue.HTTPError as e: return e.code,e.headers,e.read()
+def cf(path,method='GET',body=None,ctype='application/json'):
+    if body is not None and not isinstance(body,bytes): body=json.dumps(body).encode()
+    status,_,raw=request(base+path,method,body,{'Authorization':'Bearer '+os.environ['CF_API_TOKEN'],'Content-Type':ctype})
+    try: d=json.loads(raw)
+    except Exception: d={}
+    if not (200<=status<300 and d.get('success') is True):
+        raise RuntimeError('Cloudflare '+method+' '+path+' HTTP '+str(status)+' codes '+str([x.get('code') for x in d.get('errors',[])]))
+    return d.get('result')
+sd=cf('/workers/subdomain').get('subdomain','')
+assert re.fullmatch('[a-z0-9][a-z0-9-]{0,62}',sd)
+host='https://'+name+'.'+sd+'.workers.dev'
+auth={'Authorization':'Basic '+base64.b64encode(('absi:'+key).encode()).decode()}
+# Scope to the dedicated preview worker only; never change DNS, Pages or production.
+scripts=cf('/workers/scripts')
+existing=any(x.get('id')==name or x.get('name')==name for x in scripts)
+if existing:
+    status,_,body=request(host+'/',headers=auth)
+    if status!=200 or b'MYRIGHTS_PRIVATE_PREVIEW' not in body: raise RuntimeError('Existing worker ownership check failed; no overwrite')
+assets={}
+types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'}
+for p in Path('.').iterdir():
+    if not p.is_file() or p.suffix not in types: continue
+    raw=p.read_bytes()
+    if p.suffix=='.html':
+        s=raw.decode('utf-8')
+        # Preserve the page design and navigation, but mark this read-only preview.
+        s=re.sub(r'(<body\b[^>]*>)',r'\1<div id="preview-banner" style="background:#10365a;color:white;text-align:center;padding:8px;font:14px Tahoma,Arial,sans-serif" role="note">نسخة معاينة خاصة — النماذج والتنزيل المباشر غير مفعّلين</div><!-- MYRIGHTS_PRIVATE_PREVIEW -->',s,count=1,flags=re.I)
+        raw=s.encode()
+    assets[p.name]=[types[p.suffix],base64.b64encode(raw).decode()]
+assert all(p in assets for p in ['index.html','engineering-codes.html','universal-design.html','ludc.html','logo.png'])
+src='const ASSETS='+json.dumps(assets,separators=(',',':'))+';\n'+Path('preview/worker.js').read_text()
+assert len(src.encode())<6*1024*1024
+metadata={'main_module':'preview.mjs','compatibility_date':'2025-08-01','observability':{'enabled':False},'bindings':[{'type':'ratelimit','name':'LOGIN_LIMIT','namespace_id':'1836402913','simple':{'limit':10,'period':60}}]}
+if existing: metadata['keep_bindings']=['secret_text']
+boundary='myrights'+secrets.token_hex(12)
+parts=[]
+for field,filename,mime,value in [('metadata',None,'application/json',json.dumps(metadata).encode()),('preview.mjs','preview.mjs','application/javascript+module',src.encode())]:
+    disp='Content-Disposition: form-data; name="'+field+'"'+('; filename="'+filename+'"' if filename else '')
+    parts.append(('--'+boundary+'\r\n'+disp+'\r\nContent-Type: '+mime+'\r\n\r\n').encode()+value+b'\r\n')
+cf('/workers/scripts/'+name,'PUT',b''.join(parts)+('--'+boundary+'--\r\n').encode(),'multipart/form-data; boundary='+boundary)
+cf('/workers/scripts/'+name+'/secrets','PUT',{'name':'PREVIEW_KEY','type':'secret_text','text':key})
+cf('/workers/scripts/'+name+'/subdomain','POST',{'enabled':True,'previews_enabled':False})
+for _ in range(8):
+    status,_,raw=request(host+'/',headers=auth)
+    if status==200 and b'MYRIGHTS_PRIVATE_PREVIEW' in raw: break
+    time.sleep(4)
+else: raise RuntimeError('Preview endpoint not verified')
+assert request(host+'/')[0]==401
+assert request(host+'/engineering-codes.html')[0]==401
+for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html','/theme.css','/logo.png']:
+    assert request(host+path,headers=auth)[0]==200, path
+assert request(host+'/admin/admin.js',headers=auth)[0]==404
+assert request(host+'/v1/download','POST',b'{}',auth)[0]==405
+print('Private preview verified; public access rejected; read-only mode confirmed.')
+print('Preview URL: '+host+'/')
