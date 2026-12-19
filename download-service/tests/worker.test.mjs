@@ -13,7 +13,7 @@ function setup(pdf=true){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
- const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(){return pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null}}};
+ const env={ADMIN_TOKEN:token,DB:{prepare(query){return {bind(...args){return {async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(){return pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null}}};
  const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
  const stats=(key=token)=>call('/v1/stats',{headers:{Authorization:'Bearer '+key}});
@@ -28,3 +28,17 @@ test('stats deny wrong, absent, and unconfigured admin secrets',async()=>{const 
 test('CORS preflight restricts origin and exposes no cached data',async()=>{const s=setup();const r=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:origin}});assert.equal(r.status,204);assert.equal(r.headers.get('access-control-allow-origin'),origin);assert.equal(r.headers.get('cache-control'),'no-store');const bad=await s.call('/v1/download',{method:'OPTIONS',headers:{Origin:'https://example.org'}});assert.equal(bad.status,403);assert.equal(bad.headers.get('access-control-allow-origin'),null);s.sql.close()});
 
 test('network country is distinct from declared country; ignores client-provided location',async()=>{const s=setup();const requestId=randomUUID();const r=await s.call('/v1/download',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-IPCountry':'DE'},body:JSON.stringify({code:'ludc-2025',country:'LY',network_country:'FR',requestId})},{country:'GB'});assert.equal(r.status,200);assert.equal((await s.download({network_country:'FR'})).status,200);const d=await(await s.stats()).json();assert.deepEqual(d.byCountry,[{label:'LY',count:2}]);assert.deepEqual(d.byNetworkCountry,[{label:'',count:1},{label:'GB',count:1}]);assert.deepEqual(s.sql.prepare('SELECT network_country FROM download_requests WHERE request_id=?').get(requestId).network_country,'GB');s.sql.close()});
+
+test('authenticated filters apply to all aggregates and reject malformed values',async()=>{
+ const s=setup();
+ await s.download({country:'LY',code:'ludc-2025'});await s.download({country:'GB',code:'ada-2010'});
+ s.sql.exec("UPDATE download_requests SET day='2025-01-15',network_country='DE' WHERE country='LY'; UPDATE download_requests SET day='2025-02-15',network_country='GB' WHERE country='GB'");
+ const auth={headers:{Authorization:'Bearer '+token}};
+ const r=await s.call('/v1/stats?from=2025-01-01&to=2025-01-31&country=LY&code=ludc-2025',auth);
+ assert.equal(r.status,200);const d=await r.json();
+ assert.equal(d.total,1);assert.equal(d.countries,1);assert.equal(d.documents,1);assert.equal(d.networkCountries,1);
+ assert.deepEqual(d.byNetworkCountry,[{label:'DE',count:1}]);assert.deepEqual(d.byMonth,[{label:'2025-01',count:1}]);
+ assert.equal(d.catalog.countries.length,249);
+ for(const q of ['from=2025-02-30','from=2025-02-01&to=2025-01-01','country=XX','code=bad','from=2025-01-01%27'])assert.equal((await s.call('/v1/stats?'+q,auth)).status,400);
+ assert.equal((await s.call('/v1/stats?from=2025-01-01')).status,401);s.sql.close();
+});

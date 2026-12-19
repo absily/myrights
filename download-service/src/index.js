@@ -10,5 +10,15 @@ const networkCountry=catalog.countries.includes(req.cf?.country)?req.cf.country:
 await env.DB.prepare("INSERT OR IGNORE INTO download_requests (request_id, day, country, code, role, purpose, network_country) VALUES (?,date('now'),?,?,?,?,?)").bind(d.requestId,d.country,c.id,role,purpose,networkCountry).run();
 if(file)return new Response(file.body,{headers:{...headers,...cors,"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+c.filename+'"',"Content-Length":String(file.size)}});
 return json({url:c.external})}
-if(path==="/v1/stats"&&req.method==="GET"){if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);const summary=await env.DB.prepare("SELECT COUNT(*) AS total, COUNT(DISTINCT country) AS countries FROM download_requests").first();const group=async col=>(await env.DB.prepare("SELECT "+col+" AS label, COUNT(*) AS count FROM download_requests GROUP BY 1 ORDER BY count DESC, label").all()).results;const [byCountry,byNetworkCountry,byCode,byMonth,byRole,byPurpose]=await Promise.all([group("country"),group("network_country"),group("code"),group("substr(day,1,7)"),group("role"),group("purpose")]);return json({...summary,byCountry,byNetworkCountry,byCode,byMonth,byRole,byPurpose})}
+if(path==="/v1/stats"&&req.method==="GET"){if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);const p=new URL(req.url).searchParams,from=p.get("from")||"",to=p.get("to")||"",country=p.get("country")||"",code=p.get("code")||"";
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+"T00:00:00Z"))&&new Date(s+"T00:00:00Z").toISOString().slice(0,10)===s;
+if((from&&!validDate(from))||(to&&!validDate(to))||(from&&to&&from>to)||(country&&!catalog.countries.includes(country))||(code&&!catalog.codes.some(c=>c.id===code)))return json({error:"invalid_filter"},400);
+const clauses=[],args=[];for(const [value,condition] of [[from,"day >= ?"],[to,"day <= ?"],[country,"country = ?"],[code,"code = ?"]])if(value){clauses.push(condition);args.push(value)}
+const where=clauses.length?" WHERE "+clauses.join(" AND "):"";
+const stmt=q=>{const s=env.DB.prepare(q);return args.length?s.bind(...args):s};
+const summary=await stmt("SELECT COUNT(*) AS total, COUNT(DISTINCT country) AS countries, COUNT(DISTINCT NULLIF(network_country,'')) AS networkCountries, COUNT(DISTINCT code) AS documents FROM download_requests"+where).first();
+const group=async(col,order="count DESC, label")=>(await stmt("SELECT "+col+" AS label, COUNT(*) AS count FROM download_requests"+where+" GROUP BY 1 ORDER BY "+order).all()).results;
+const [byCountry,byNetworkCountry,byCode,byMonth,byRole,byPurpose]=await Promise.all([group("country"),group("network_country"),group("code"),group("substr(day,1,7)","label"),group("role"),group("purpose")]);
+return json({...summary,byCountry,byNetworkCountry,byCode,byMonth,byRole,byPurpose,filters:{from,to,country,code},catalog:{countries:catalog.countries,codes:catalog.codes.map(({id,title})=>({id,title})),roles:catalog.roles,purposes:catalog.purposes}})}
+
 return json({error:"not_found"},404)}catch{return json({error:"unavailable"},503)}}};
