@@ -35,7 +35,7 @@ if existing:
     status,_,body=request(host+'/',headers=auth)
     if status!=200 or b'MYRIGHTS_PRIVATE_PREVIEW' not in body: raise RuntimeError('Existing worker ownership check failed; no overwrite')
 assets={}
-types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'}
+types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'}
 for p in [*Path('.').iterdir(),*Path('components').glob('*')]:
     if not p.is_file() or p.suffix not in types: continue
     raw=p.read_bytes()
@@ -76,6 +76,12 @@ for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html'
     status,_,raw=live(path,headers=auth)
     assert status==200, path+' HTTP '+str(status)
 assert live('/admin/admin.js',headers=auth)[0]==404
+assert live('/sitemap.xml',headers=auth)[0]==200
+status,h,raw=live('/assistant.html?haqqi=compact',headers=auth)
+assert status==200 and h.get('X-Frame-Options')=='SAMEORIGIN' and "frame-ancestors 'self'" in h.get('Content-Security-Policy','')
+assert live('/assistant.html?haqqi=compact')[0]==401
+status,h,raw=live('/assistant.html',headers=auth)
+assert status==200 and h.get('X-Frame-Options')=='DENY'
 assert live('/v1/download','POST',b'{}',auth)[0]==405
 print('Private preview verified; public access rejected; read-only mode confirmed.')
 print('Preview URL: '+host+'/')

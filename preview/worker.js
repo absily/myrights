@@ -12,5 +12,10 @@ return response("Private MyRights preview. Sign in as absi.",401,{"WWW-Authentic
 const key=path==="/"?"index.html":path.slice(1);
 if(!Object.hasOwn(ASSETS,key))return response("Not found",404);
 const item=ASSETS[key];const body=Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0));
-return response(req.method==="HEAD"?null:body,200,{"Content-Type":item[0]})
+const extra={"Content-Type":item[0]};
+if(key==="assistant.html"&&new URL(req.url).searchParams.get("haqqi")==="compact"){
+ extra["X-Frame-Options"]="SAMEORIGIN";
+ extra["Content-Security-Policy"]=headers["Content-Security-Policy"].replace("frame-ancestors 'none'","frame-ancestors 'self'");
+}
+return response(req.method==="HEAD"?null:body,200,extra)
 }};

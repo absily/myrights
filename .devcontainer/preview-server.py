@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SUFFIXES = {".html", ".css", ".js", ".json", ".svg", ".png", ".ico"}
+SUFFIXES = {".html", ".css", ".js", ".json", ".xml", ".svg", ".png", ".ico"}
 class PreviewHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
