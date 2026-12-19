@@ -6,10 +6,23 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     context=browser.new_context(http_credentials={"username":"absi","password":os.environ["MYRIGHTS_ADMIN_TOKEN"],"origin":host},accept_downloads=True)
     # Only the protected review origin is needed for this test. Do not send credentials to external hosts.
-    context.route("**/*",lambda r:r.continue_() if r.request.url.startswith(host+"/") else r.abort())
+    hero_url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3IxgP7tCT1CeP1zFHx5zcPJod38U7ixz8rllF1zfijqxqHpktPCtAI-o3Uab6zU_9VJYoAOXR4YNLtYtiKi4QR8AAsawA531VQ34CYlePUe-nkfOjuX0elA4WgbTRtZsSZOW9g4SweVyFdw4y5Q6f2r0bsFRWOmFI_-9x3pvZRgUpZWpnKrA0TSXkUuGg/s1600/Accessible%20Architecture,%20Seamless%20Entry.png"
+    context.route("**/*",lambda r:r.continue_() if r.request.url.startswith(host+"/") or r.request.url==hero_url else r.abort())
     page=context.new_page()
     response=page.goto(host+"/engineering-codes.html",wait_until="domcontentloaded")
     assert response.status==200
+    hero=page.locator(".ec-hero")
+    assert hero.is_visible()
+    assert "blogger.googleusercontent.com" in hero.evaluate("(e)=>getComputedStyle(e).backgroundImage")
+    for width in (1440,390,320):
+        page.set_viewport_size({"width":width,"height":900})
+        assert hero.evaluate("(e)=>e.getBoundingClientRect().width <= innerWidth")
+        assert hero.locator("h1").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+        print("Engineering hero responsive layout:",width,hero.bounding_box()["width"],hero.bounding_box()["height"])
+    loaded=page.evaluate("""url=>new Promise(resolve=>{const image=new Image();image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve(null);image.src=url;setTimeout(()=>resolve(null),15000)})""",hero_url)
+    print("Engineering hero external image:",loaded)
+    page.set_viewport_size({"width":1440,"height":900})
     page.locator("#download-country option").nth(249).wait_for(state="attached")
     dismiss=page.locator("#pn-dismiss")
     if dismiss.is_visible():dismiss.click()
