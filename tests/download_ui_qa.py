@@ -33,11 +33,15 @@ try:
             page.route(api+"/**",mock)
             page.goto(base+"admin/",wait_until="domcontentloaded")
             assert not page.locator("#dashboard").is_visible()
+            page.locator("#show-key").click()
+            assert page.locator("#token").get_attribute("type")=="text"
+            page.locator("#show-key").click()
+            assert page.locator("#token").get_attribute("type")=="password"
             page.locator("#token").fill("wrong")
-            page.locator("#login button").click()
+            page.locator("#login button[type=submit]").click()
             page.get_by_text("مفتاح الدخول غير صحيح.",exact=True).wait_for()
             page.locator("#token").fill("qa-browser-only-key")
-            page.locator("#login button").click()
+            page.locator("#login button[type=submit]").click()
             page.locator("#dashboard").wait_for(state="visible")
             assert page.locator("#total").inner_text()=="2"
             assert page.locator("#countries").inner_text()=="2"
