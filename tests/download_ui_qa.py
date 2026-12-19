@@ -80,7 +80,13 @@ try:
             page.locator("#ec-search").fill("سنغافورة")
             assert page.locator(".ec-card:visible").count()==1
             page.locator("#ec-search").fill("")
-            page.locator("[data-download=ludc-2025]").click()
+            page.locator("[data-download=ludc-2025]").focus()
+            page.keyboard.press("Enter")
+            assert page.locator("#download-country").evaluate("(e) => e === document.activeElement")
+            page.keyboard.press("Escape")
+            assert not page.locator("#download-dialog").is_visible()
+            assert page.locator("[data-download=ludc-2025]").evaluate("(e) => e === document.activeElement")
+            page.keyboard.press("Enter")
             page.locator("#download-country").select_option("LY")
             page.locator("#download-role").select_option("engineer")
             with page.expect_download() as result:

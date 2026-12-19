@@ -60,6 +60,7 @@ jobs:
           bucket=False
           worker=False
           object_uploaded=False
+          draft_uploaded=False
           cleanup_failed=False
           try:
               sd=cf('/workers/subdomain').get('subdomain','')
@@ -129,6 +130,25 @@ jobs:
               assert request(host+'/v1/stats')[0]==401
               assert request(host+'/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
               print('Live Worker and admin authentication: OK')
+              draft_path='/v1/admin/documents/ludc-2025'
+              draft_headers={**auth,'Content-Type':'application/pdf'}
+              assert request(host+draft_path,'PUT',pdf,{'Content-Type':'application/pdf'})[0]==401
+              assert request(host+draft_path,'PUT',b'not a pdf',draft_headers)[0]==400
+              status,_,raw=request(host+draft_path,'PUT',pdf,draft_headers)
+              assert status==201, 'Draft upload HTTP '+str(status)
+              draft_uploaded=True
+              doc=json.loads(raw)['document']
+              import hashlib
+              assert doc['sha256']==hashlib.sha256(pdf).hexdigest()
+              assert doc['status']=='draft'
+              assert request(host+draft_path,'PUT',pdf,draft_headers)[0]==409
+              assert request(host+draft_path+'?replace=1','PUT',pdf,draft_headers)[0]==201
+              assert request(host+draft_path)[0]==401
+              status,h,raw=request(host+draft_path,headers=auth)
+              assert status==200 and raw==pdf and h.get('Content-Type')=='application/octet-stream'
+              status,_,raw=request(host+'/v1/admin/documents',headers=auth)
+              assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
+              print('Isolated real R2 draft upload, SHA-256, replacement, privacy, and retrieval: OK')
               headers={**auth,'Origin':'https://myrights.ly','Content-Type':'application/json'}
               reqid=str(uuid.uuid4())
               def download(code,country,request_id,extra=None):
@@ -156,6 +176,7 @@ jobs:
                       cleanup_failed=True
                       print('Cleanup failed:',str(e))
               if worker: clean('/workers/scripts/'+name)
+              if draft_uploaded: clean('/r2/buckets/'+name+'/objects/drafts/ludc-2025.pdf')
               if object_uploaded: clean('/r2/buckets/'+name+'/objects/ludc.pdf')
               if bucket: clean('/r2/buckets/'+name)
               if db: clean('/d1/database/'+db)

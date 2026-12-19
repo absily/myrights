@@ -34,7 +34,7 @@ if existing:
     if status!=200 or b'MYRIGHTS_PRIVATE_PREVIEW' not in body: raise RuntimeError('Existing worker ownership check failed; no overwrite')
 assets={}
 types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'}
-for p in Path('.').iterdir():
+for p in [*Path('.').iterdir(),*Path('components').glob('*')]:
     if not p.is_file() or p.suffix not in types: continue
     raw=p.read_bytes()
     if p.suffix=='.html':
@@ -42,7 +42,7 @@ for p in Path('.').iterdir():
         # Preserve the page design and navigation, but mark this read-only preview.
         s=re.sub(r'(<body\b[^>]*>)',r'\1<div id="preview-banner" style="background:#10365a;color:white;text-align:center;padding:8px;font:14px Tahoma,Arial,sans-serif" role="note">نسخة معاينة خاصة — النماذج والتنزيل المباشر غير مفعّلين</div><!-- MYRIGHTS_PRIVATE_PREVIEW -->',s,count=1,flags=re.I)
         raw=s.encode()
-    assets[p.name]=[types[p.suffix],base64.b64encode(raw).decode()]
+    assets[p.as_posix()]=[types[p.suffix],base64.b64encode(raw).decode()]
 assert all(p in assets for p in ['index.html','engineering-codes.html','universal-design.html','ludc.html','logo.png'])
 src='const ASSETS='+json.dumps(assets,separators=(',',':'))+';\n'+Path('preview/worker.js').read_text()
 assert len(src.encode())<6*1024*1024
@@ -63,7 +63,7 @@ for _ in range(8):
 else: raise RuntimeError('Preview endpoint not verified')
 assert request(host+'/')[0]==401
 assert request(host+'/engineering-codes.html')[0]==401
-for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html','/theme.css','/logo.png']:
+for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html','/theme.css','/logo.png','/components/footer.html']:
     assert request(host+path,headers=auth)[0]==200, path
 assert request(host+'/admin/admin.js',headers=auth)[0]==404
 assert request(host+'/v1/download','POST',b'{}',auth)[0]==405
