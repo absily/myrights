@@ -1,0 +1,25 @@
+name: MyRights one-time prelaunch statistics reset
+on:
+  push:
+    branches: [platform]
+    paths: ['.github/workflows/prelaunch-reset-20261220.yml']
+permissions:
+  contents: read
+concurrency:
+  group: myrights-one-time-prelaunch-reset-20261220
+  cancel-in-progress: false
+jobs:
+  reset:
+    if: github.ref == 'refs/heads/platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive existing requests privately and reset active counters
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          MYRIGHTS_ADMIN_TOKEN: ${{ secrets.MYRIGHTS_ADMIN_TOKEN }}
+        run: python3 -u download-service/prelaunch_reset_20261220.py
