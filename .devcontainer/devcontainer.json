@@ -10,5 +10,6 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "bash .devcontainer/start-preview.sh"
+  "postStartCommand": "bash .devcontainer/start-preview.sh",
+  "postAttachCommand": "bash .devcontainer/start-preview.sh"
 }

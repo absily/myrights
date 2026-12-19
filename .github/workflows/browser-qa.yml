@@ -18,6 +18,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify Codespaces preview starts and serves only site assets
+        env:
+          MYRIGHTS_PREVIEW_SKIP_SYNC: '1'
+        run: |
+          bash .devcontainer/start-preview.sh
+          bash .devcontainer/start-preview.sh
+          curl --fail --silent http://127.0.0.1:8000/engineering-codes.html -o /tmp/myrights-engineering-check.html
+          cmp engineering-codes.html /tmp/myrights-engineering-check.html
+          curl --fail --silent http://127.0.0.1:8000/ludc.html -o /tmp/myrights-ludc-check.html
+          cmp ludc.html /tmp/myrights-ludc-check.html
+          test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/.git/config)" = 404
+          test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/preview/deploy.py)" = 404
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/download_ui_qa.py
