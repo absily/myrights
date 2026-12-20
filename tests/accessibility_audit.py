@@ -30,12 +30,34 @@ try:
                 dismiss=page.locator("#pn-dismiss")
                 if dismiss.is_visible():dismiss.click()
                 audit(page,f.name,width)
+                toggle=page.locator("#rh-contrast,#contrast").first
+                if toggle.count():
+                    toggle.click()
+                    assert page.locator("html").evaluate("(e)=>e.classList.contains('rights-hc')")
+                    assert toggle.get_attribute("aria-pressed")=="true"
+                    assert page.locator("body").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(8, 8, 8)"
+                    audit(page,f.name+"/high-contrast",width)
+                    page.reload(wait_until="domcontentloaded")
+                    page.wait_for_function("document.documentElement.classList.contains('rights-hc')")
+                    assert page.locator("#rh-contrast,#contrast").first.get_attribute("aria-pressed")=="true"
+                    page.locator("#rh-contrast,#contrast").first.click()
+                    assert not page.locator("html").evaluate("(e)=>e.classList.contains('rights-hc')")
             page.goto(base+"engineering-codes.html",wait_until="domcontentloaded")
             page.locator("#download-country option").nth(249).wait_for(state="attached")
             page.locator("[data-download=ludc-2025]").click()
             page.locator("#download-dialog").wait_for(state="visible")
             audit(page,"engineering/download-dialog",width)
             page.keyboard.press("Escape")
+            page.locator("#rh-contrast").click()
+            page.locator("[data-download=ludc-2025]").click()
+            audit(page,"engineering/download-dialog/high-contrast",width)
+            page.keyboard.press("Escape")
+            page.goto(base+"assistant.html?haqqi=compact",wait_until="domcontentloaded")
+            page.wait_for_function("document.documentElement.classList.contains('rights-hc')")
+            audit(page,"assistant/compact/high-contrast",width)
+            page.goto(base+"index.html",wait_until="domcontentloaded")
+            page.locator("#contrast").click()
+            assert not page.locator("html").evaluate("(e)=>e.classList.contains('rights-hc')")
             api="https://myrights-downloads.3bdusalam.workers.dev"
             def mock(route):
                 req=route.request

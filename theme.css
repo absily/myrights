@@ -172,3 +172,33 @@ html{scroll-padding-top:var(--rh-header-offset,160px)!important}
 @media(max-width:540px){.ra-inner{gap:6px 10px}.ra-text{flex-basis:100%}.ra-link{margin-inline-start:0}.ra-image{width:56px!important;height:42px!important}}
 @media(forced-colors:active){.rights-announcement{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}}
 @media print{.rights-announcement{display:none!important}}
+
+/* Global high contrast: independent from local page palettes.
+   Keep essential illustrations, country flags and source document imagery intact. */
+html.rights-hc{color-scheme:dark;--rights-bg:#080808;--rights-paper:#080808;--rights-ink:#fff;--rights-blue:#ffe66d;--rights-line:#d6d6d6;--rights-navy:#080808;--rights-sky:#161616;--rights-gold:#ffe66d;--bg:#080808;--paper:#080808;--ink:#fff;--accent:#ffe66d;--blue:#ffe66d;--line:#d6d6d6;--gold:#ffe66d;background:#080808!important;color:#fff!important}
+html.rights-hc body{background:#080808!important;color:#fff!important;color-scheme:dark}
+html.rights-hc body *:not(svg,svg *,img,video,canvas,iframe){color:#fff!important;background-color:transparent!important;background-image:none!important;border-color:#d6d6d6!important;text-shadow:none!important;box-shadow:none!important}
+html.rights-hc body *::before,html.rights-hc body *::after{color:inherit!important;border-color:#d6d6d6!important;text-shadow:none!important;box-shadow:none!important}
+html.rights-hc body :is(header,nav,footer,main,aside,dialog,section,article,table,thead,tbody,td,th,fieldset,.panel,.card,.hero,.intro,.k-record,.k-hero,.k-note,.rh-dropdown,.rights-announcement,.privacy-notice,.haqqi-message,.hq-shell,.hq-head,.hq-foot,.hq-frame-wrap){background:#080808!important;color:#fff!important}
+html.rights-hc body :is(input,textarea,select,option,button,summary,[role="button"],[role="tab"],[role="menuitem"]){background:#101010!important;color:#fff!important;border-color:#fff!important}
+html.rights-hc body :is(button,summary,[role="button"],[role="tab"]){outline:1px solid #c8c8c8;outline-offset:-1px}
+html.rights-hc body :is(input,textarea,select){border:1px solid #fff!important;accent-color:#ffe66d}
+html.rights-hc body :is(input,textarea)::placeholder{color:#ddd!important;opacity:1}
+html.rights-hc body a,html.rights-hc body a *:not(svg,svg *,img){color:#ffe66d!important;text-decoration-color:currentColor!important}
+html.rights-hc body a{text-decoration:underline!important;text-underline-offset:3px}
+html.rights-hc body :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #5ee7ff!important;outline-offset:4px!important;box-shadow:none!important}
+html.rights-hc body :is(a,button,summary,[role="button"]):hover{background-color:#252525!important}
+html.rights-hc body :is([aria-current="page"],[aria-selected="true"],[aria-pressed="true"]){border:2px solid #ffe66d!important}
+html.rights-hc body :is(button,input,select,textarea):disabled{color:#ccc!important;opacity:1!important;border-color:#aaa!important}
+html.rights-hc body :is(progress,meter){accent-color:#ffe66d;background:#222!important;color:#ffe66d!important}
+html.rights-hc body progress::-webkit-progress-bar{background:#222}html.rights-hc body progress::-webkit-progress-value{background:#ffe66d}html.rights-hc body progress::-moz-progress-bar{background:#ffe66d}
+html.rights-hc body dialog::backdrop{background:#000b!important}
+html.rights-hc body :is(.rh-brand,.site-logo,.rf-site-logo){background:#fff!important;border:2px solid #fff!important;border-radius:8px;padding:5px}
+html.rights-hc body :is(.rh-brand,.site-logo,.rf-site-logo) img{background:#fff!important;filter:none!important}
+html.rights-hc body :is(svg[role="img"],#map svg){background:#fff!important;color:#111!important;border-radius:6px}
+html.rights-hc body :is(img,video,canvas){filter:none!important}
+html.rights-hc body :is(#haqqi-launch,#back-to-top,#haqqi-float,#rights-photo-dialog,#download-dialog,#rights-privacy-notice,#preview-banner,.rh-dropdown){background:#080808!important;color:#fff!important;border:1px solid #fff!important}
+html.rights-hc body .rights-announcement .ra-tag{border-color:#ffe66d!important;color:#ffe66d!important}
+html.rights-hc body .rights-announcement .ra-link{color:#ffe66d!important}
+@media(forced-colors:active){html.rights-hc body{forced-color-adjust:auto}}
+@media print{html.rights-hc,html.rights-hc body,html.rights-hc body *:not(svg,svg *,img,video,canvas,iframe){background:#fff!important;color:#000!important;border-color:#777!important}html.rights-hc body a{color:#000!important}}
