@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS site_announcement (id INTEGER PRIMARY KEY CHECK(id=1), config TEXT NOT NULL, updated_at TEXT NOT NULL);

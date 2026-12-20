@@ -1,4 +1,4 @@
-name: Deploy verified MyRights dashboard statistics reset
+name: Deploy verified MyRights site announcement editor
 on:
   push:
     branches: [platform]

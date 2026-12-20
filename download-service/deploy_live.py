@@ -41,6 +41,7 @@ def sql(query,params=None):
     return result[0].get('results',[])
 cols={x['name'] for x in sql('PRAGMA table_info(download_requests)')}
 assert {'request_id','day','country','code','role','purpose','network_country'}<=cols
+sql(Path('download-service/migrations/0003_site_announcement.sql').read_text())
 print('Existing dedicated resources and encrypted binding verified')
 catalog=json.loads(Path('download-service/src/catalog.json').read_text())
 for c in catalog['codes']:
@@ -78,7 +79,7 @@ def live(path,method='GET',data=None,headers=None):
 status,_,body=live('/healthz')
 assert status==200 and json.loads(body).get('status')=='reference-service-ready'
 status,h,raw=live('/admin/')
-assert status==200 and b'id="token"' in raw and 'frame-ancestors' in h.get('Content-Security-Policy','')
+assert status==200 and b'id="announcement-form"' in raw and b'id="token"' in raw and 'frame-ancestors' in h.get('Content-Security-Policy','')
 assert live('/admin/admin.js')[0]==200 and live('/admin/admin.css')[0]==200
 assert live('/v1/stats')[0]==401
 assert live('/v1/admin/stats/reset','POST',b'{}',{'Content-Type':'application/json'})[0]==401
@@ -91,6 +92,19 @@ assert live('/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-
 admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
 assert live('/v1/admin/stats/reset','POST',b'{}',{**admin_headers,'Content-Type':'application/json'})[0]==400
 print('Reset endpoint authentication and confirmation guard verified; production counters not reset')
+assert live('/v1/admin/announcement')[0]==401
+assert live('/v1/admin/announcement','POST',b'{}',{'Content-Type':'application/json'})[0]==401
+assert live('/v1/admin/announcement','POST',b'{}',{**admin_headers,'Content-Type':'application/json'})[0]==400
+status,_,raw=live('/v1/admin/announcement',headers=admin_headers)
+assert status==200 and isinstance(json.loads(raw)['enabled'],bool)
+config=json.loads(raw)
+for site in ['https://myrights.ly','https://myrights-review.3bdusalam.workers.dev']:
+    status,h,raw=live('/v1/site/announcement',headers={'Origin':site})
+    assert status==200 and h.get('Access-Control-Allow-Origin')==site
+    public=json.loads(raw)
+    assert public['enabled']==config['enabled']
+    if not config['enabled']: assert public=={'enabled':False}
+print('Announcement public read, private editor and default-off privacy verified; no announcement published by deployment')
 status,_,raw=live('/v1/admin/documents',headers=admin_headers)
 assert status==200 and len(json.loads(raw)['documents'])==len(catalog['codes'])
 admin_docs={d['id']:d for d in json.loads(raw)['documents']}

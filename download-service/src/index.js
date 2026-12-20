@@ -29,7 +29,40 @@ async function digestPdf(file){
  return hex(await crypto.subtle.digest("SHA-256",bytes));
 }
 
-export default {async fetch(req,env){const origin=req.headers.get("Origin")||"",path=new URL(req.url).pathname;const reviewDownload=reviewOrigins.has(origin)&&path==="/v1/download";const cors=(allowed.has(origin)||reviewDownload)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}:{};const json=(b,s=200)=>respond(b,s,cors);if(origin&&!allowed.has(origin)&&!reviewDownload)return json({error:"origin"},403);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,...cors}});try{
+const announcementDefault={"enabled":false,"kind":"update","text":"منصة حقوقي مفتوحة الآن بنسختها التجريبية العامة — نواصل إضافة المحتوى وتحديث الأدوات وتحسين التجربة أولًا بأول.","linkLabel":"أرسل ملاحظة","linkUrl":"/contact.html","imageUrl":"","imageAlt":""};
+function announcementConfig(d){
+ if(!d||typeof d!=="object"||typeof d.enabled!=="boolean"||!["update","notice","important"].includes(d.kind))return null;
+ for(const [k,max] of Object.entries({text:360,linkLabel:40,linkUrl:1000,imageUrl:1000,imageAlt:160}))if(typeof d[k]!=="string"||d[k].length>max)return null;
+ const c={enabled:d.enabled,kind:d.kind,text:d.text.trim(),linkLabel:d.linkLabel.trim(),linkUrl:d.linkUrl.trim(),imageUrl:d.imageUrl.trim(),imageAlt:d.imageAlt.trim()};
+ if(c.enabled&&!c.text||!!c.linkLabel!==!!c.linkUrl||!!c.imageUrl!==!!c.imageAlt)return null;
+ if(c.linkUrl){try{if(c.linkUrl.startsWith("/")&&!c.linkUrl.startsWith("//")&&!c.linkUrl.includes("\\")){const u=new URL(c.linkUrl,"https://myrights.ly");if(u.origin!=="https://myrights.ly")return null}else{const u=new URL(c.linkUrl);if(u.protocol!=="https:"||u.username||u.password)return null}}catch{return null}}
+ if(c.imageUrl){try{const u=new URL(c.imageUrl);if(u.protocol!=="https:"||u.username||u.password||!["blogger.googleusercontent.com","myrights.ly","www.myrights.ly"].includes(u.hostname))return null}catch{return null}}
+ return c
+}
+export default {async fetch(req,env){const origin=req.headers.get("Origin")||"",path=new URL(req.url).pathname;const reviewDownload=reviewOrigins.has(origin)&&(path==="/v1/download"||path==="/v1/site/announcement");const cors=(allowed.has(origin)||reviewDownload)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}:{};const json=(b,s=200)=>respond(b,s,cors);if(origin&&!allowed.has(origin)&&!reviewDownload)return json({error:"origin"},403);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,...cors}});try{
+if(path==="/v1/site/announcement"||path==="/v1/admin/announcement"){
+ const admin=path==="/v1/admin/announcement";
+ if(admin){
+  if(origin&&origin!==new URL(req.url).origin)return json({error:"origin"},403);
+  if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);
+ }
+ if(req.method==="GET"){
+  const row=await env.DB.prepare("SELECT config,updated_at FROM site_announcement WHERE id=1").first();
+  const config=row?announcementConfig(JSON.parse(row.config)):announcementDefault;
+  if(!config)return json({error:"unavailable"},503);
+  return json(admin?{...config,updatedAt:row?.updated_at||""}:config.enabled?config:{enabled:false});
+ }
+ if(!admin||req.method!=="POST")return json({error:"method"},405);
+ if(req.headers.get("Content-Type")!=="application/json")return json({error:"file_type"},415);
+ if(!req.body||Number(req.headers.get("Content-Length")||0)>8192)return json({error:"size"},413);
+ const reader=req.body.getReader();let size=0,parts=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>8192){await reader.cancel();return json({error:"size"},413)}parts.push(value)}}finally{reader.releaseLock()}
+ const bytes=new Uint8Array(size);let pos=0;for(const part of parts){bytes.set(part,pos);pos+=part.byteLength}
+ let d;try{d=JSON.parse(new TextDecoder().decode(bytes))}catch{return json({error:"json"},400)}
+ const config=announcementConfig(d);if(!config)return json({error:"fields"},400);
+ const updatedAt=new Date().toISOString();
+ await env.DB.prepare("INSERT INTO site_announcement(id,config,updated_at) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET config=excluded.config,updated_at=excluded.updated_at").bind(JSON.stringify(config),updatedAt).run();
+ return json({...config,updatedAt});
+}
 if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
  if(origin&&origin!==new URL(req.url).origin)return json({error:"origin"},403);
  if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);

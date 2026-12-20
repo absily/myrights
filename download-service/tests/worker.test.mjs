@@ -13,6 +13,7 @@ function setup(pdf=true){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
+ sql.exec(readFileSync(new URL('../migrations/0003_site_announcement.sql', import.meta.url),'utf8'));
  const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{async batch(stmts){sql.exec("BEGIN");try{const out=[];for(const s of stmts){const result=await s._execute();out.push(result)}sql.exec("COMMIT");return out}catch(e){sql.exec("ROLLBACK");throw e}},prepare(query){const exec=(args)=>async()=>{const stmt=sql.prepare(query);return {success:true,results:/^SELECT\s/i.test(query)?stmt.all(...args):(stmt.run(...args),[])}};return {_execute:exec([]),bind(...args){return {_execute:exec(args),async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return (k.startsWith("drafts/")||k.startsWith("approved/"))?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const bytes=b instanceof Uint8Array?b:new Uint8Array(b);const h={body:bytes,size:bytes.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID(),async arrayBuffer(){return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}};drafts.set(k,h);return h},async delete(k){drafts.delete(k)}}};
  const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
@@ -107,4 +108,22 @@ test('authenticated reset archives all requests atomically and repeat ID preserv
  const retry=await s.call(path,{method:'POST',headers:auth,body});assert.equal(retry.status,200);assert.equal((await retry.json()).total,1);
  assert.equal((await(await s.stats()).json()).total,1);
  assert.equal(s.sql.prepare('SELECT COUNT(*) n FROM download_requests_archive').get().n,2);s.sql.close();
+});
+
+test('announcement defaults hidden, editor authenticated, safe config, public visibility and hiding',async()=>{
+ const s=setup(),a='/v1/admin/announcement',p='/v1/site/announcement',auth={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+ assert.deepEqual(await(await s.call(p)).json(),{enabled:false});
+ assert.equal((await s.call(a)).status,401);
+ const draft=await(await s.call(a,{headers:auth})).json();assert.equal(draft.enabled,false);assert.ok(draft.text);
+ const d={enabled:true,kind:'update',text:'تحديث المنصة',linkLabel:'اتصل بنا',linkUrl:'/contact.html',imageUrl:'',imageAlt:''};
+ const save=(value,headers=auth)=>s.call(a,{method:'POST',headers,body:JSON.stringify(value)});
+ assert.equal((await save(d,{'Content-Type':'application/json'})).status,401);
+ for(const bad of [{...d,linkUrl:'javascript:alert(1)'},{...d,linkUrl:'//example.com'},{...d,imageUrl:'https://evil.test/a.png',imageAlt:'صورة'},{...d,text:''}])assert.equal((await save(bad)).status,400);
+ assert.equal((await save(d)).status,200);
+ assert.deepEqual(await(await s.call(p,{headers:{Origin:origin}})).json(),d);
+ const rev=await s.call(p,{headers:{Origin:'https://myrights-review.3bdusalam.workers.dev'}});assert.equal(rev.status,200);assert.equal(rev.headers.get('access-control-allow-origin'),'https://myrights-review.3bdusalam.workers.dev');
+ assert.equal((await save({...d,enabled:false})).status,200);
+ assert.deepEqual(await(await s.call(p)).json(),{enabled:false});
+ assert.equal((await(await s.call(a,{headers:auth})).json()).text,d.text);
+ assert.equal((await(await s.stats()).json()).total,0);s.sql.close()
 });
