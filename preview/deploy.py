@@ -71,6 +71,7 @@ def live(path,method='GET',body=None,headers=None):
     raise RuntimeError('Current preview revision not verified: '+path)
 status,_,raw=live('/',headers=auth)
 assert status==200 and b'MYRIGHTS_PRIVATE_PREVIEW' in raw
+assert b'legal-disclosure' in raw and b'preamble-clause-25' in raw and b'legalGroups' in raw
 assert live('/')[0]==401
 assert live('/engineering-codes.html')[0]==401
 for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html','/theme.css','/logo.png','/components/footer.html']:
