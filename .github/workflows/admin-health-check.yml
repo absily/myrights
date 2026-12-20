@@ -39,8 +39,12 @@ jobs:
           d=json.loads(raw);db=next((x['uuid'] for x in d.get('result',[]) if x['name']=='myrights-downloads'),None)
           print('D1 database available',bool(db),'HTTP',st)
           if db:
-              for q in ['SELECT COUNT(*) AS total FROM download_requests','SELECT COUNT(*) AS total,COUNT(DISTINCT country) AS countries,COUNT(DISTINCT NULLIF(network_country,\'\')) AS networkCountries,COUNT(DISTINCT code) AS documents FROM download_requests','SELECT country AS label, COUNT(*) AS count FROM download_requests GROUP BY 1 ORDER BY count DESC,label']:
+              for q in ['PRAGMA table_info(download_requests)','PRAGMA table_info(site_announcement)','SELECT COUNT(*) AS n FROM site_announcement','SELECT COUNT(*) AS total FROM download_requests','SELECT COUNT(*) AS total,COUNT(DISTINCT country) AS countries,COUNT(DISTINCT NULLIF(network_country,\'\')) AS networkCountries,COUNT(DISTINCT code) AS documents FROM download_requests','SELECT country AS label, COUNT(*) AS count FROM download_requests GROUP BY 1 ORDER BY count DESC,label']:
                   st,_,raw=req(base+'/d1/database/'+db+'/query',headers,json.dumps({'sql':q}).encode())
                   d=json.loads(raw)
-                  print('D1 read',st,'success',d.get('success'),'error codes',[x.get('code') for x in d.get('errors',[])],'result count',len(d.get('result') or []))
+                  print('D1 query',q,'HTTP',st,'success',d.get('success'),'errors',[{'code':x.get('code'),'message':x.get('message','')[:300]} for x in d.get('errors',[])])
+                  if d.get('success'):
+                      rows=d['result'][0].get('results',[])
+                      if q.startswith('PRAGMA'): print('columns',[x['name'] for x in rows])
+                      elif 'COUNT(*) AS total FROM download_requests'==q.removeprefix('SELECT '): print('request count',rows[0]['total'])
           PY
