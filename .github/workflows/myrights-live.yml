@@ -1,4 +1,4 @@
-name: Deploy verified MyRights site announcement editor
+name: Deploy verified MyRights embedded announcement editor
 on:
   push:
     branches: [platform]

@@ -8,3 +8,24 @@ function closeGroups(except){for(const g of groups)if(g!==except)g.open=false}
 function measure(){header.style.setProperty('--rh-mobile-top',Math.max(0,Math.ceil(header.getBoundingClientRect().bottom))+'px')}
 function set(value,restore=false){open=mq.matches&&value;nav.hidden=mq.matches&&!open;header.dataset.menuOpen=String(open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'إغلاق قائمة التنقل':'فتح قائمة التنقل');if(label)label.textContent=open?'إغلاق':'القائمة';if(!open)closeGroups();else{nav.scrollTop=0;measure()}if(restore)button.focus({preventScroll:true})}
 button.addEventListener('click',()=>set(!open));groups.forEach(g=>g.querySelector('summary')?.addEventListener('click',()=>{if(!g.open)closeGroups(g)}));nav.addEventListener('click',ev=>{if(ev.target.closest('a'))set(false)});document.addEventListener('click',ev=>{if(!header.contains(ev.target)){if(open)set(false);else closeGroups()}});document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||ev.defaultPrevented)return;const group=groups.find(g=>g.open);if(group){ev.preventDefault();group.open=false;group.querySelector('summary')?.focus({preventScroll:true})}else if(open){ev.preventDefault();set(false,true)}});function resize(){measure()}window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',resize);if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);if(mq.addEventListener)mq.addEventListener('change',()=>set(false));else mq.addListener(()=>set(false));set(false);measure()})();
+
+/* Announcement from the dedicated read-only public endpoint. */
+(()=>{"use strict";
+if(document.documentElement.classList.contains("haqqi-compact")||new URLSearchParams(location.search).get("haqqi")==="compact")return;
+const header=document.querySelector(".rights-header");if(!header)return;
+const api="https://myrights-downloads.3bdusalam.workers.dev/v1/site/announcement";
+const kinds={update:"تحديث المنصة",notice:"إعلان",important:"تنبيه مهم"};
+const create=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value)n.textContent=value;return n};
+function linkUrl(v){try{if(typeof v!=="string"||!v)return null;if(v.startsWith("/")&&!v.startsWith("//")&&!v.includes("\\")){const u=new URL(v,location.origin);return u.origin===location.origin?u:null}const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password?u:null}catch{return null}}
+function imageUrl(v){try{const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password&&["blogger.googleusercontent.com","myrights.ly","www.myrights.ly"].includes(u.hostname)?u:null}catch{return null}}
+function render(d){
+ if(!d||d.enabled!==true||!Object.hasOwn(kinds,d.kind)||typeof d.text!=="string"||!d.text.trim()||d.text.length>360)return;
+ const bar=create("section","rights-announcement");bar.id="rights-announcement";bar.dataset.kind=d.kind;bar.setAttribute("aria-label","تنبيهات حقوقي");
+ const inner=create("div","ra-inner"),tag=create("span","ra-tag",kinds[d.kind]);inner.append(tag);
+ const img=imageUrl(d.imageUrl);if(img&&typeof d.imageAlt==="string"&&d.imageAlt.trim()){const pic=create("img","ra-image");pic.alt=d.imageAlt;pic.width=72;pic.height=52;pic.referrerPolicy="no-referrer";pic.onerror=()=>pic.remove();pic.src=img.href;inner.append(pic)}
+ const message=create("p","ra-text",d.text);inner.append(message);
+ const url=linkUrl(d.linkUrl);if(url&&typeof d.linkLabel==="string"&&d.linkLabel.trim()){const a=create("a","ra-link",d.linkLabel);a.href=url.href;if(url.origin!==location.origin){a.rel="noopener noreferrer"}inner.append(a)}
+ bar.append(inner);header.insertAdjacentElement("afterend",bar)
+}
+fetch(api,{credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null).then(render).catch(()=>{});
+})();

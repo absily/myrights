@@ -22,8 +22,10 @@ try:
         for width in [320,1440]:
             page=browser.new_page(viewport={"width":width,"height":900})
             page.set_default_timeout(15000)
+            page.route("**/v1/site/announcement",lambda r:r.fulfill(status=200,headers={"Access-Control-Allow-Origin":"*"},json={"enabled":True,"kind":"update","text":"تحديث تجريبي للمنصة","linkLabel":"أرسل ملاحظة","linkUrl":"/contact.html","imageUrl":"","imageAlt":""}))
             for f in sorted(root.glob("*.html")):
                 page.goto(base+f.name,wait_until="domcontentloaded")
+                if page.locator(".rights-header").count():page.locator("#rights-announcement").wait_for(timeout=5000)
                 page.wait_for_timeout(150)
                 dismiss=page.locator("#pn-dismiss")
                 if dismiss.is_visible():dismiss.click()
@@ -39,6 +41,8 @@ try:
                 req=route.request
                 h={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, OPTIONS"}
                 if req.method=="OPTIONS":return route.fulfill(status=204,headers=h)
+                if "/v1/admin/announcement" in req.url:
+                    return route.fulfill(status=200,headers=h,json={"enabled":False,"kind":"update","text":"نسخة تجريبية","linkLabel":"أرسل ملاحظة","linkUrl":"/contact.html","imageUrl":"","imageAlt":""})
                 if "/v1/stats" in req.url:
                     return route.fulfill(status=200,headers=h,json={"total":2,"countries":1,"networkCountries":1,"documents":1,"byCountry":[{"label":"LY","count":2}],"byNetworkCountry":[{"label":"LY","count":2}],"byMonth":[{"label":"2026-12","count":2}],"byCode":[{"label":"ludc-2025","count":2}],"byRole":[],"byPurpose":[],"catalog":{"countries":["LY"],"codes":[{"id":"ludc-2025","title":"اللائحة الليبية"}],"roles":{},"purposes":{}}})
                 if "/v1/admin/documents" in req.url:
@@ -51,6 +55,7 @@ try:
             page.locator("#login button[type=submit]").click()
             page.locator("#dashboard").wait_for(state="visible")
             page.locator("#docs-table table").wait_for(state="visible")
+            page.wait_for_function("!document.getElementById('announcement-save').disabled")
             audit(page,"admin/dashboard",width)
             page.close()
         browser.close()

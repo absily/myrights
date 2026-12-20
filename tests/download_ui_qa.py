@@ -8,14 +8,21 @@ data={"total":2,"countries":2,"byCountry":[{"label":"LY","count":1},{"label":"GB
 received=[]
 reset_calls=[]
 reset_done=False
+announcement={}
 def mock(route):
-    global reset_done
+    global reset_done,announcement
     req=route.request
     headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}
     if req.method=="OPTIONS":
         return route.fulfill(status=204,headers=headers)
     if req.url.split("?")[0].endswith("/v1/admin/documents"):
         return route.fulfill(status=200,headers=headers,json={"documents":[{"id":"ludc-2025","title":"اللائحة الليبية","source":"https://tadamon.gov.ly/ludc2025/","status":"not_uploaded","size":0,"sha256":""}],"maxBytes":20971520})
+    if req.url.endswith("/v1/admin/announcement"):
+        if req.headers.get("authorization")!="Bearer qa-browser-only-key":return route.fulfill(status=401,headers=headers)
+        if req.method=="POST":announcement=req.post_data_json.copy()
+        return route.fulfill(status=200,headers=headers,json=announcement)
+    if req.url.endswith("/v1/site/announcement"):
+        return route.fulfill(status=200,headers=headers,json=announcement if announcement.get("enabled") else {"enabled":False})
     if req.url.endswith("/v1/admin/stats/reset"):
         assert req.headers.get("authorization")=="Bearer qa-browser-only-key"
         payload=req.post_data_json
@@ -50,6 +57,7 @@ try:
         print("Short admin entry redirects to dedicated authenticated service: OK")
         for width in [390,1440]:
             reset_done=False
+            announcement={"enabled":False,"kind":"update","text":"نسخة تجريبية","linkLabel":"أرسل ملاحظة","linkUrl":"/contact.html","imageUrl":"","imageAlt":""}
             reset_calls.clear()
             page=browser.new_page(viewport={"width":width,"height":900},accept_downloads=True)
             errors=[]
@@ -70,6 +78,28 @@ try:
             page.locator("#login button[type=submit]").click()
             page.locator("#dashboard").wait_for(state="visible")
             assert page.locator("#total").inner_text()=="2"
+            page.wait_for_function("!document.getElementById('announcement-save').disabled")
+            page.locator("#announcement-text").fill("تحديث تجريبي للمنصة")
+            page.locator("#announcement-kind").select_option("notice")
+            page.locator("#announcement-enabled").select_option("on")
+            assert page.locator("#announcement-preview-text").inner_text()=="تحديث تجريبي للمنصة"
+            page.locator("#announcement-save").click()
+            page.locator("#announcement-status").filter(has_text="تفعيل").wait_for()
+            visitor=browser.new_page(viewport={"width":width,"height":900})
+            visitor.route(api+"/**",mock)
+            visitor.goto(base+"engineering-codes.html",wait_until="domcontentloaded")
+            visitor.locator("#rights-announcement").wait_for()
+            assert visitor.locator(".ra-text").inner_text()=="تحديث تجريبي للمنصة"
+            assert visitor.locator(".ra-link").get_attribute("href").endswith("/contact.html")
+            assert visitor.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+            page.locator("#announcement-enabled").select_option("off")
+            page.locator("#announcement-save").click()
+            page.locator("#announcement-status").filter(has_text="إخفاؤه").wait_for()
+            visitor.reload(wait_until="domcontentloaded")
+            visitor.wait_for_timeout(400)
+            assert visitor.locator("#rights-announcement").count()==0
+            visitor.close()
+            print("PASS announcement editor, visitor render, link and hiding",width,flush=True)
             assert page.locator("#countries").inner_text()=="2"
             assert page.locator("#map-svg path").count()>175
             page.locator("#map-country").select_option("LY")

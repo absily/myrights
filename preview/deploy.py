@@ -84,6 +84,8 @@ for shortcut in ['/admin','/admin/']:
     assert status==200 and b'content="0; url=https://myrights-downloads.3bdusalam.workers.dev/admin/"' in body
 print('Private preview admin shortcut verified')
 assert live('/sitemap.xml',headers=auth)[0]==200
+assert b'/v1/site/announcement' in live('/accessibility.js',headers=auth)[2]
+assert b'.rights-announcement' in live('/theme.css',headers=auth)[2]
 status,h,raw=live('/assistant.html?haqqi=compact',headers=auth)
 assert status==200 and h.get('X-Frame-Options')=='SAMEORIGIN' and "frame-ancestors 'self'" in h.get('Content-Security-Policy','')
 assert live('/assistant.html?haqqi=compact')[0]==401
