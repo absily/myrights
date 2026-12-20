@@ -36,7 +36,7 @@ if existing:
     if status!=200 or b'MYRIGHTS_PRIVATE_PREVIEW' not in body: raise RuntimeError('Existing worker ownership check failed; no overwrite')
 assets={}
 types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'}
-for p in [*Path('.').iterdir(),*Path('components').glob('*')]:
+for p in [*Path('.').iterdir(),*Path('components').glob('*'),Path('admin/index.html')]:
     if not p.is_file() or p.suffix not in types: continue
     raw=p.read_bytes()
     if p.suffix=='.html':
@@ -77,6 +77,12 @@ for path in ['/','/engineering-codes.html','/ludc.html','/universal-design.html'
     status,_,raw=live(path,headers=auth)
     assert status==200, path+' HTTP '+str(status)
 assert live('/admin/admin.js',headers=auth)[0]==404
+assert live('/admin/dashboard.html',headers=auth)[0]==404
+assert live('/admin')[0]==401
+for shortcut in ['/admin','/admin/']:
+    status,_,body=live(shortcut,headers=auth)
+    assert status==200 and b'content="0; url=https://myrights-downloads.3bdusalam.workers.dev/admin/"' in body
+print('Private preview admin shortcut verified')
 assert live('/sitemap.xml',headers=auth)[0]==200
 status,h,raw=live('/assistant.html?haqqi=compact',headers=auth)
 assert status==200 and h.get('X-Frame-Options')=='SAMEORIGIN' and "frame-ancestors 'self'" in h.get('Content-Security-Policy','')

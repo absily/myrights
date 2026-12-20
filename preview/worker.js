@@ -30,7 +30,7 @@ if(path==="/review-download"){
   return response(null,302,{"Location":target});
  }catch{return response("تعذر الاتصال بخدمة الوثائق. حاول مجددًا من المكتبة.",503,{"Content-Type":"text/plain; charset=utf-8"})}
 }
-const key=path==="/"?"index.html":path.slice(1);
+const key=path==="/"?"index.html":(path==="/admin"||path==="/admin/")?"admin/index.html":path.slice(1);
 if(!Object.hasOwn(ASSETS,key))return response("Not found",404);
 const item=ASSETS[key];const body=Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0));
 const extra={"Content-Type":item[0]};

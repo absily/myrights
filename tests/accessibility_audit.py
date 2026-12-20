@@ -45,7 +45,7 @@ try:
                     return route.fulfill(status=200,headers=h,json={"documents":[{"id":"ludc-2025","title":"اللائحة الليبية","source":"https://tadamon.gov.ly/ludc2025/","status":"draft","size":13573883,"sha256":"a"*64}],"maxBytes":20971520})
                 return route.fulfill(status=404,headers=h)
             page.route(api+"/**",mock)
-            page.goto(base+"admin/",wait_until="domcontentloaded")
+            page.goto(base+"admin/dashboard.html",wait_until="domcontentloaded")
             audit(page,"admin/login",width)
             page.locator("#token").fill("qa-browser-only-key")
             page.locator("#login button[type=submit]").click()

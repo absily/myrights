@@ -51,7 +51,7 @@ source=source.replace('import catalog from "./catalog.json";','const catalog='+j
 source=source.replace('const allowed=new Set([','const allowed=new Set(['+json.dumps(host)+',',1)
 assert 'const headers={' in source
 source=source.replace('const headers={','const headers={"X-MyRights-Revision":'+json.dumps(revision)+',',1)
-html=Path('admin/index.html').read_text()
+html=Path('admin/dashboard.html').read_text()
 html=html.replace('href="./admin.css"','href="/admin/admin.css"').replace('href="../engineering-codes.html">← المكتبة الهندسية','href="https://myrights.ly/">← منصة حقوقي').replace('src="./admin.js"','src="/admin/admin.js"')
 js=Path('admin/admin.js').read_text().replace('api="'+host+'"','api=location.origin')
 assert 'api=location.origin' in js

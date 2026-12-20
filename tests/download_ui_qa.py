@@ -41,6 +41,13 @@ try:
     time.sleep(1)
     with sync_playwright() as p:
         browser=p.chromium.launch()
+        shortcut=browser.new_page()
+        shortcut.route(api+"/admin/",lambda route:route.fulfill(status=200,content_type="text/html",body="<h1>Admin destination</h1>"))
+        shortcut.goto(base+"admin/")
+        shortcut.wait_for_url(api+"/admin/")
+        assert shortcut.get_by_text("Admin destination").is_visible()
+        shortcut.close()
+        print("Short admin entry redirects to dedicated authenticated service: OK")
         for width in [390,1440]:
             reset_done=False
             reset_calls.clear()
@@ -48,7 +55,7 @@ try:
             errors=[]
             page.on("pageerror",lambda err: errors.append(str(err)))
             page.route(api+"/**",mock)
-            page.goto(base+"admin/",wait_until="domcontentloaded")
+            page.goto(base+"admin/dashboard.html",wait_until="domcontentloaded")
             assert not page.locator("#dashboard").is_visible()
             page.locator("#show-key").click()
             assert page.locator("#token").get_attribute("type")=="text"

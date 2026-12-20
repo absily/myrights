@@ -2,7 +2,7 @@ name: MyRights private read-only preview
 on:
   push:
     branches: [platform]
-    paths: ['*.html','*.css','*.js','*.json','*.svg','*.png','*.ico','components/**','preview/**','.github/workflows/myrights-preview.yml']
+    paths: ['*.html','*.css','*.js','*.json','*.svg','*.png','*.ico','components/**','admin/index.html','preview/**','.github/workflows/myrights-preview.yml']
   workflow_dispatch:
 permissions:
   contents: read
