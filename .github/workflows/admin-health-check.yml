@@ -1,0 +1,46 @@
+name: MyRights read-only administration health diagnostic
+on:
+  push:
+    branches: [platform]
+    paths: ['.github/workflows/admin-health-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check live administration without changing data
+        env:
+          MYRIGHTS_ADMIN_TOKEN: ${{ secrets.MYRIGHTS_ADMIN_TOKEN }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          python3 -u - <<'PY'
+          import os,json,urllib.request as u,urllib.error as ue
+          host='https://myrights-downloads.3bdusalam.workers.dev'
+          auth={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
+          def req(url,headers=None,body=None):
+              try:
+                  with u.urlopen(u.Request(url,headers={'User-Agent':'MyRights-Admin-Health/1.0',**(headers or {})},data=body),timeout=20) as r:return r.status,r.headers,r.read()
+              except ue.HTTPError as e:return e.code,e.headers,e.read()
+          for p,h in [('/healthz',{}),('/admin/',{}),('/admin/admin.js',{}),('/v1/stats',{}),('/v1/stats',auth),('/v1/stats?country=LY&code=ludc-2025',auth),('/v1/stats',{**auth,'Origin':host}),('/v1/admin/announcement',auth),('/v1/admin/documents',auth),('/v1/site/announcement',{})]:
+              st,hdr,raw=req(host+p,h)
+              print(p,'authenticated',bool(h.get('Authorization')),'HTTP',st,'revision',hdr.get('X-MyRights-Revision','none'))
+              try:
+                  d=json.loads(raw)
+                  print('response error',d.get('error','none'),'total',d.get('total','n/a'),'documents',len(d['documents']) if isinstance(d.get('documents'),list) else d.get('documents','n/a'))
+              except Exception:pass
+              if p=='/admin/admin.js':print('same origin JS',b'api=location.origin' in raw)
+          base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CF_ACCOUNT_ID']
+          headers={'Authorization':'Bearer '+os.environ['CF_API_TOKEN'],'Content-Type':'application/json'}
+          st,_,raw=req(base+'/d1/database?name=myrights-downloads',headers)
+          d=json.loads(raw);db=next((x['uuid'] for x in d.get('result',[]) if x['name']=='myrights-downloads'),None)
+          print('D1 database available',bool(db),'HTTP',st)
+          if db:
+              for q in ['SELECT COUNT(*) AS total FROM download_requests','SELECT COUNT(*) AS total,COUNT(DISTINCT country) AS countries,COUNT(DISTINCT NULLIF(network_country,\'\')) AS networkCountries,COUNT(DISTINCT code) AS documents FROM download_requests','SELECT country AS label, COUNT(*) AS count FROM download_requests GROUP BY 1 ORDER BY count DESC,label']:
+                  st,_,raw=req(base+'/d1/database/'+db+'/query',headers,json.dumps({'sql':q}).encode())
+                  d=json.loads(raw)
+                  print('D1 read',st,'success',d.get('success'),'error codes',[x.get('code') for x in d.get('errors',[])],'result count',len(d.get('result') or []))
+          PY
