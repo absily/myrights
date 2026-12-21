@@ -1,4 +1,5 @@
 """Exercise the site reader with real Nabra playback on an isolated checkout."""
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -40,7 +41,7 @@ def run(browser, viewport):
               for (let i = 44; i + 1 < buffer.byteLength; i += 2) {
                 peak = Math.max(peak, Math.abs(data.getInt16(i, true)));
               }
-              window.nabraWavs.push({bytes: buffer.byteLength, peak});
+              window.nabraWavs.push({bytes: buffer.byteLength, peak, seconds: (buffer.byteLength - 44) / 48000});
             });
           }
           return create.call(URL, blob);
@@ -50,6 +51,10 @@ def run(browser, viewport):
     errors = []
     page.on("request", lambda req: requests.append(req.url))
     page.on("pageerror", lambda err: errors.append(str(err)))
+    page.on("console", lambda msg: print(msg.text, flush=True)
+            if msg.text.startswith("Nabra ") else None)
+    page.on("requestfailed", lambda req: print("Model request failed:", req.failure, flush=True)
+            if "huggingface.co" in req.url or ".hf.co/" in req.url else None)
     checked = []
     for path in sorted(ROOT.glob("*.html")):
         if path.name == "404.html":
@@ -81,11 +86,14 @@ def run(browser, viewport):
     page.locator("#rl-page").click()
     page.wait_for_function(SYNTHESIS, timeout=120000)
     expect(page.locator("#rl-status")).to_contain_text("جارٍ الاستماع", timeout=15000)
-    page.locator("#rl-pause").click()
-    expect(page.locator("#rl-status")).to_contain_text("متوقفة مؤقتًا")
-    page.locator("#rl-pause").click()
+    print(f"{browser.browser_type.name} article audio: "
+          f"{page.evaluate('nabraWavs')} / {page.locator('#rl-status').inner_text()}", flush=True)
+    # Keyboard activation keeps the test independent of the mobile scroll position.
+    page.locator("#rl-pause").press("Enter", timeout=5000)
+    expect(page.locator("#rl-status")).to_contain_text("متوقفة مؤقتًا", timeout=5000)
+    page.locator("#rl-pause").press("Enter")
     expect(page.locator("#rl-status")).to_contain_text("جارٍ الاستماع", timeout=20000)
-    page.locator("#rl-stop").click()
+    page.locator("#rl-stop").press("Enter")
     expect(page.locator("#rl-status")).to_contain_text("تم إيقاف القراءة")
     expect(page.locator("#rl-stop")).to_be_disabled()
 
@@ -108,10 +116,13 @@ def run(browser, viewport):
     for file in ("engineering-codes.html", "knowledge-library.html", "assistant.html", "about.html"):
         navigate(page, file + QUERY)
         button = page.locator("main .rl-section-play:visible").first
+        transcript = button.locator("..").locator(".rl-transcript")
+        transcript.locator("summary").click()
+        expect(transcript.locator("p")).to_have_text(re.compile(r"\S.{12,}"))
         button.click()
         page.wait_for_function(SYNTHESIS, timeout=120000)
         expect(button).to_have_attribute("aria-pressed", "true")
-        button.locator("..").get_by_role("button", name="إيقاف", exact=True).click()
+        button.locator("..").get_by_role("button", name="إيقاف", exact=True).press("Enter")
         expect(button).to_have_attribute("aria-pressed", "false")
         print(f"PASS {browser.browser_type.name}: actual section audio and stop on {file}", flush=True)
 
@@ -128,5 +139,10 @@ with sync_playwright() as playwright:
         browser = getattr(playwright, kind).launch()
         try:
             run(browser, viewport)
+        except Exception:
+            for page in browser.contexts[0].pages:
+                print(f"{kind} at {page.url}: "
+                      f"{page.locator('#rl-status').all_text_contents()}", flush=True)
+            raise
         finally:
             browser.close()

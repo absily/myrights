@@ -50,7 +50,7 @@ const panel=document.createElement("section");panel.id="rights-listen-panel";pan
 const header=document.querySelector(".rights-header");header.after(panel);
 const $=id=>document.getElementById(id),voices=$("rl-voice"),rate=$("rl-rate"),status=$("rl-status"),pause=$("rl-pause"),stop=$("rl-stop"),pageButton=$("rl-page"),selectionButton=$("rl-selection");
 let list=[],parts=[],index=0,run=0,current=null,timer=0,mode="idle",selected="",selectedVoice=null,activeSection=null;
-let nabraRun=null;
+let nabraRun=null,nabraAudio=null;
 const excluded="script,style,noscript,template,nav,header,footer,form,input,textarea,select,button,dialog,[role=dialog],[aria-hidden=true],[hidden],.sr-only,.rh-skip,.skip,#rights-listen-panel,.rl-section-tools,[contenteditable],#chat-log,#evidence";
 function visible(el){if(!el||el.closest(excluded))return false;for(let n=el;n&&n!==main.parentElement;n=n.parentElement){if(n.tagName==="DETAILS"&&!n.open){const summary=n.querySelector(":scope > summary");if(!summary||!summary.contains(el))return false;}const c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden"||c.visibility==="collapse")return false}return true}
 function readNodes(scope){const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let text=[],n;while(n=walker.nextNode()){if(visible(n.parentElement)&&n.textContent.trim())text.push(n.textContent.trim())}return text.join(" ").replace(/\s+/g," ").trim()}
@@ -94,12 +94,13 @@ async function nextNabra(id){
   if(signal.aborted)return;
   wavUrl=URL.createObjectURL(wav);
   audio=new Audio(wavUrl);
+  nabraAudio=audio;
   await new Promise((resolve,reject)=>{
    signal.addEventListener("abort",resolve,{once:true});
    audio.onended=resolve;
-   audio.onerror=()=>reject(audio.error);
+   audio.onerror=()=>reject(new Error(audio.error?.message||"Audio decoder failed"));
    audio.play().then(()=>{
-    if(!signal.aborted)message("جارٍ الاستماع ("+(index+1)+" من "+parts.length+")");
+    if(!signal.aborted&&mode==="playing")message("جارٍ الاستماع ("+(index+1)+" من "+parts.length+")");
    },reject);
   });
  }catch(error){
@@ -110,6 +111,7 @@ async function nextNabra(id){
   return;
  }finally{
   if(audio){audio.pause();audio.removeAttribute("src");audio.load()}
+  if(nabraAudio===audio)nabraAudio=null;
   if(wavUrl)URL.revokeObjectURL(wavUrl);
   if(nabraRun===controller)nabraRun=null;
  }
@@ -120,7 +122,24 @@ if(typeof window.stopRightsVoice==="function")window.stopRightsVoice();end("");p
 trigger.onclick=()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));if(open){if(localNabra||available)updateVoices();else status.textContent="هذا المتصفح لا يدعم القراءة الصوتية. يمكنك استخدام قارئ الشاشة أو ميزة القراءة في المتصفح.";panel.scrollIntoView({block:"nearest"});$("rl-close").focus({preventScroll:true})}else if(mode!=="idle")end("تم إيقاف القراءة.")};
 $("rl-close").onclick=()=>{if(mode!=="idle")end("تم إيقاف القراءة.");panel.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus()};
 pageButton.onclick=()=>start(pageText());selectionButton.onclick=()=>{rememberSelection();start(selected)};
-function togglePause(){if(mode==="playing"){run++;clearTimeout(timer);nabraRun?.abort();if(!localNabra)synth.cancel();mode="paused";current=null;ui();message("القراءة متوقفة مؤقتًا.")}else if(mode==="paused"){mode="playing";ui();if(!localNabra)synth.resume();next(run)}}
+function togglePause(){
+ if(mode==="playing"){
+  if(localNabra&&nabraAudio&&!nabraAudio.ended)nabraAudio.pause();
+  else{run++;clearTimeout(timer);nabraRun?.abort();if(!localNabra)synth.cancel();current=null}
+  mode="paused";ui();message("القراءة متوقفة مؤقتًا.");
+ }else if(mode==="paused"){
+  mode="playing";ui();
+  if(localNabra&&nabraAudio&&nabraRun&&!nabraRun.signal.aborted){
+   const id=run;
+   nabraAudio.play().then(()=>{
+    if(id===run&&mode==="playing")message("جارٍ الاستماع ("+(index+1)+" من "+parts.length+")");
+   },error=>{
+    if(id===run&&mode==="playing"){console.error("Nabra resume failed",error);end("تعذر استئناف الصوت التجريبي.")}
+   });
+  }else{if(!localNabra)synth.resume();next(run)}
+ }
+}
+
 pause.onclick=togglePause;
 stop.onclick=()=>end("تم إيقاف القراءة.");voices.onchange=onlineNotice;
 if(localNabra){updateVoices()}else if(available){updateVoices();synth.addEventListener?.("voiceschanged",updateVoices)}else{pageButton.disabled=selectionButton.disabled=voices.disabled=rate.disabled=true}
