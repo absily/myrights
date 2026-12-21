@@ -172,6 +172,19 @@ try:
             page.locator("#rl-pause").click()
             page.locator("#rl-stop").click()
             check("read aloud stop "+name,page.locator("#rl-stop").is_disabled())
+            if name=="index.html":
+                page.evaluate("""() => {
+                    const p=document.querySelector('main');
+                    const d=document.createElement('details');
+                    d.innerHTML='<summary>عنوان اختبار القراءة</summary><p>نص مخفي للاختبار</p>';
+                    p.append(d);
+                    const n=document.createElement('p');n.id='qa-read-selection';n.textContent='نص محدد للاختبار';p.prepend(n);
+                    const r=document.createRange();r.selectNodeContents(n);getSelection().removeAllRanges();getSelection().addRange(r);
+                    document.dispatchEvent(new Event('selectionchange'));
+                }""")
+                page.locator("#rl-selection").click()
+                check("read aloud selected text only",page.evaluate("speechSynthesis.calls.at(-1)==='نص محدد للاختبار'"))
+                page.locator("#rl-stop").click()
             page.locator("#rl-close").click()
             check("read aloud panel close "+name,not page.locator("#rights-listen-panel").is_visible())
         page.close()
