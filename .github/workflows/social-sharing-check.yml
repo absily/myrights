@@ -1,4 +1,4 @@
-name: MyRights public social sharing verification
+name: MyRights public social sharing and audio verification
 on:
   push:
     branches: [platform]
@@ -54,4 +54,9 @@ jobs:
                   st,dest,h,raw=fetch(url,agents['LinkedIn'])
                   print('Additional',st,dest,h.get('Content-Type'),raw.decode('utf-8','replace')[:300] if url.endswith('robots.txt') else '')
               except Exception as e:print('Additional ERROR',str(e))
+          for path in ['/','/accessibility.js?v=6','/theme.css?v=12']:
+              try:
+                  st,dest,h,raw=fetch('https://myrights.ly'+path,agents['Browser'])
+                  print('Public audio check',path,'HTTP',st,'button',b'id="rights-listen"' in raw,'new asset version',b'accessibility.js?v=6' in raw,'audio implementation',b'rights-listen-panel' in raw)
+              except Exception as e: print('Public audio check ERROR',str(e))
           PY
