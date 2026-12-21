@@ -221,3 +221,5 @@ html.rights-hc body .rights-announcement .ra-link{color:#ffe66d!important}
 html.rights-hc #rights-listen-panel #rl-page{background:#080808!important;color:#ffe66d!important}
 @media(max-width:540px){#rights-listen-panel{margin:8px 12px}#rights-listen-panel .rl-settings{grid-template-columns:minmax(0,1fr)}}
 @media print{#rights-listen-panel,#rights-listen{display:none!important}}
+
+.rights-header .rh-tools #rights-listen{background:#10365a!important;color:#fff!important;border:1px solid #10365a!important;font-weight:800;white-space:normal;line-height:1.4}html.rights-hc .rights-header .rh-tools #rights-listen{background:#080808!important;color:#ffe66d!important;border-color:#ffe66d!important}

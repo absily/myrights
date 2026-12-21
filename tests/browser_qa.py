@@ -155,11 +155,11 @@ try:
             page.close()
         # Browser speech adapter test: no real audio or cloud voice calls.
         page=browser.new_page(viewport={"width":390,"height":844})
-        page.add_init_script("""() => {
+        page.add_init_script("""(() => {
           const fake={calls:[],getVoices:()=>[{name:'Arabic test',lang:'ar-LY',localService:true}],addEventListener:()=>{},cancel:()=>{},resume:()=>{},speak(u){this.calls.push(u.text);if(u.onstart)u.onstart()}};
           Object.defineProperty(window,'speechSynthesis',{value:fake,configurable:true});
           window.SpeechSynthesisUtterance=function(text){this.text=text};
-        }""")
+        })();""")
         for name in ["index.html","engineering-codes.html","about.html"]:
             page.goto(base+name,wait_until="domcontentloaded")
             dismiss=page.locator("#pn-dismiss")
