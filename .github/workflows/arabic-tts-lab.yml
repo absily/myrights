@@ -2,7 +2,7 @@ name: Isolated Arabic TTS lab - no deployment
 on:
   push:
     branches: ['experiment/arabic-tts']
-    paths: ['tts-lab/**','.github/workflows/arabic-tts-lab.yml']
+    paths: ['accessibility.js','tts-lab/**','.github/workflows/arabic-tts-lab.yml']
 permissions:
   contents: read
 jobs:
@@ -43,6 +43,7 @@ jobs:
           mkdir -p qa-output
           python -m http.server 8780 --bind 127.0.0.1 > /tmp/tts-server.log 2>&1 &
           python -u tts-lab/qa.py
+          python -u tts-lab/site_qa.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
