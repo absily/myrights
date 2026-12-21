@@ -51,7 +51,7 @@ npm run build
   --external:module --external:url --external:worker_threads --external:crypto \
   --outfile="$out/nabra.mjs"
 cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{wasm,mjs} "$out/ort/"
-cp node_modules/onnxruntime-web/LICENSE "$out/licenses/ONNX-Runtime-MIT.txt"
-notice=$(find node_modules/onnxruntime-web -maxdepth 1 -iname '*third*notice*' -print -quit)
-if [[ -n "$notice" ]]; then cp "$notice" "$out/licenses/ONNX-ThirdPartyNotices.txt"; fi
+ort_source=https://raw.githubusercontent.com/microsoft/onnxruntime/f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7
+curl --fail --silent --show-error --location --retry 3 "$ort_source/LICENSE" -o "$out/licenses/ONNX-Runtime-MIT.txt"
+curl --fail --silent --show-error --location --retry 3 "$ort_source/ThirdPartyNotices.txt" -o "$out/licenses/ONNX-ThirdPartyNotices.txt"
 wc -c "$out/nabra.mjs" "$out/model_fp16.onnx" "$out/af_msa.bin" "$out/ort/"*
