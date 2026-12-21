@@ -165,6 +165,7 @@ try:
             dismiss=page.locator("#pn-dismiss")
             if dismiss.is_visible():dismiss.click()
             page.locator("#rights-listen").click()
+            page.locator("#rl-voice").select_option("0")
             page.locator("#rl-page").click()
             check("read aloud visible page "+name,page.evaluate("speechSynthesis.calls.length>0"))
             page.locator("#rl-pause").click()

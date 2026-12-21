@@ -1,0 +1,58 @@
+name: Prepare and verify MyRights site-wide voice
+on:
+  push:
+    branches: ['experiment/sitewide-audio']
+permissions:
+  contents: write
+jobs:
+  audio:
+    if: github.ref == 'refs/heads/experiment/sitewide-audio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build versioned Arabic voice files and corresponding source
+        run: bash audio/build-nabra.sh
+      - name: Update the shared script cache version on public pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for page in Path('.').glob('*.html'):
+              old = page.read_text()
+              new = re.sub(r'(src="\./accessibility\.js)\?v=\d+(")', r'\g<1>?v=9\2', old)
+              if old != new:
+                  page.write_text(new)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium firefox
+      - name: Configure an audio output for the headless browsers
+        run: |
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=myrights_qa
+          pactl set-default-sink myrights_qa
+      - name: Verify all pages and real Arabic voice playback
+        run: |
+          python -m http.server 8780 --bind 127.0.0.1 >/tmp/myrights-voice-http.log 2>&1 &
+          python -u tests/sitewide_voice_qa.py
+      - name: Save the verified release assets to the experiment branch
+        env:
+          STAGING_GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git add --force audio/nabra-v1
+          git add -- '*.html'
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Build and verify the site-wide Nabra voice files'
+          auth=$(printf 'x-access-token:%s' "$STAGING_GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:${GITHUB_REF}"
