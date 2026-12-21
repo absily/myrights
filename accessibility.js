@@ -42,23 +42,39 @@ fetch(api,{credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",sign
 "use strict";
 const tools=document.querySelector(".rh-tools"),main=document.getElementById("main")||document.querySelector("main");
 if(!tools||!main||new URLSearchParams(location.search).get("haqqi")==="compact")return;
+const recording=window.rightsArticleRecording;
 const synth=window.speechSynthesis,available=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
 const trigger=document.getElementById("rights-listen")||document.createElement("button");trigger.type="button";trigger.id="rights-listen";trigger.textContent="استمع إلى الصفحة";trigger.setAttribute("aria-label","استمع إلى الصفحة");trigger.setAttribute("aria-expanded","false");trigger.setAttribute("aria-controls","rights-listen-panel");if(!trigger.isConnected)tools.append(trigger);trigger.disabled=false;
 const panel=document.createElement("section");panel.id="rights-listen-panel";panel.hidden=true;panel.setAttribute("aria-labelledby","rights-listen-title");panel.innerHTML='<div class="rl-head"><h2 id="rights-listen-title">القراءة الصوتية</h2><button id="rl-close" type="button" aria-label="إغلاق القراءة الصوتية">إغلاق ×</button></div><p class="rl-help">استمع إلى المحتوى الظاهر أو حدد نصًا لقراءته. افتح البنود المطوية قبل الاستماع إليها.</p><div class="rl-settings"><label for="rl-voice">الصوت العربي<select id="rl-voice"></select></label><label for="rl-rate">سرعة القراءة<select id="rl-rate"><option value="0.75">بطيئة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option></select></label></div><p id="rl-online" hidden>الصوت المحدد قد يرسل النص إلى مزود الصوت عبر الإنترنت. لن يبدأ إلا باختيارك وموافقتك.</p><div class="rl-buttons"><button id="rl-page" type="button">استمع إلى الصفحة</button><button id="rl-selection" type="button">استمع إلى النص المحدد</button><button id="rl-pause" type="button" disabled>إيقاف مؤقت</button><button id="rl-stop" type="button" disabled>إيقاف</button></div><p id="rl-status" role="status" aria-live="polite"></p>';
 const header=document.querySelector(".rights-header");header.after(panel);
 const $=id=>document.getElementById(id),voices=$("rl-voice"),rate=$("rl-rate"),status=$("rl-status"),pause=$("rl-pause"),stop=$("rl-stop"),pageButton=$("rl-page"),selectionButton=$("rl-selection");
-let list=[],parts=[],index=0,run=0,current=null,timer=0,mode="idle",selected="",selectedVoice=null,activeSection=null;
+let list=[],parts=[],index=0,run=0,current=null,timer=0,mode="idle",selected="",selectedVoice=null,activeSection=null,playingRecording=false;
 const excluded="script,style,noscript,template,nav,header,footer,form,input,textarea,select,button,dialog,[role=dialog],[aria-hidden=true],[hidden],.sr-only,.rh-skip,.skip,#rights-listen-panel,.rl-section-tools,[contenteditable],#chat-log,#evidence";
 function visible(el){if(!el||el.closest(excluded))return false;for(let n=el;n&&n!==main.parentElement;n=n.parentElement){if(n.tagName==="DETAILS"&&!n.open){const summary=n.querySelector(":scope > summary");if(!summary||!summary.contains(el))return false;}const c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden"||c.visibility==="collapse")return false}return true}
 function readNodes(scope){const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let text=[],n;while(n=walker.nextNode()){if(visible(n.parentElement)&&n.textContent.trim())text.push(n.textContent.trim())}return text.join(" ").replace(/\s+/g," ").trim()}
 function pageText(){const reader=document.getElementById("reader"),scope=reader&&!reader.hidden?reader:main;return readNodes(scope)}
 function rememberSelection(){const s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return;const r=s.getRangeAt(0);if(main.contains(r.startContainer)&&main.contains(r.endContainer)&&!r.startContainer.parentElement?.closest("form,input,textarea,select,[contenteditable]")&&!r.endContainer.parentElement?.closest("form,input,textarea,select,[contenteditable]"))selected=s.toString().trim()}
 document.addEventListener("selectionchange",rememberSelection);trigger.addEventListener("pointerdown",rememberSelection);
-function updateVoices(){if(!available)return;const old=voices.value;list=synth.getVoices().filter(v=>/^ar(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(b.localService)-Number(a.localService));voices.replaceChildren();if(!list.length){const o=document.createElement("option");o.value="";o.textContent="لا يوجد صوت عربي متاح";voices.append(o);pageButton.disabled=selectionButton.disabled=true;if(mode==="idle")status.textContent="أضف صوتًا عربيًا من إعدادات الجهاز أو جرّب متصفحًا يدعم القراءة بالعربية."}else{for(const [i,v] of list.entries()){const o=document.createElement("option");o.value=String(i);o.textContent=v.name+(v.localService?" — على الجهاز":" — عبر الإنترنت");voices.append(o)}if(old&&Number(old)<list.length)voices.value=old;pageButton.disabled=selectionButton.disabled=false;if(mode==="idle")status.textContent="اختر ما تريد الاستماع إليه."}onlineNotice()}
-function onlineNotice(){$("rl-online").hidden=!list[Number(voices.value)]||!!list[Number(voices.value)].localService}
+function updateVoices(){
+ const hasRecording=recording?.available(),old=voices.value;
+ const oldChoice=voices.dataset.articleRecording==="yes";
+ list=available?synth.getVoices().filter(v=>/^ar(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(b.localService)-Number(a.localService)):[];
+ voices.replaceChildren();
+ voices.dataset.articleRecording=hasRecording?"yes":"no";
+ if(hasRecording)voices.add(new Option("تسجيل المادة 9 — Nabra","recording"));
+ for(const [i,v] of list.entries())voices.add(new Option(v.name+(v.localService?" — على الجهاز":" — عبر الإنترنت"),String(i)));
+ if(!hasRecording&&!list.length)voices.add(new Option("لا يوجد صوت عربي متاح",""));
+ if(old&&oldChoice===!!hasRecording&&Array.from(voices.options).some(option=>option.value===old))voices.value=old;
+ voices.disabled=rate.disabled=!available&&!hasRecording;
+ pageButton.disabled=!hasRecording&&!list.length;
+ selectionButton.disabled=!list.length;
+ if(mode==="idle")status.textContent=hasRecording?"تسجيل نص المادة 9 جاهز للتشغيل.":list.length?"اختر ما تريد الاستماع إليه.":available?"أضف صوتًا عربيًا من إعدادات الجهاز أو جرّب متصفحًا يدعم القراءة بالعربية.":"هذا المتصفح لا يدعم القراءة الصوتية.";
+ onlineNotice()
+}
+function onlineNotice(){const voice=list[Number(voices.value)];$("rl-online").hidden=!voice||voice.localService}
 function message(value){status.textContent=value;if(activeSection)activeSection.status.textContent=value}
 function ui(){pause.disabled=mode==="idle";stop.disabled=mode==="idle";pause.textContent=mode==="paused"?"متابعة":"إيقاف مؤقت";if(activeSection){activeSection.play.textContent=mode==="paused"?"متابعة الاستماع":mode==="playing"?"إيقاف مؤقت":"استمع لهذا الجزء";activeSection.stop.hidden=mode==="idle";activeSection.play.setAttribute("aria-pressed",String(mode==="playing"))}}
-function end(value){run++;clearTimeout(timer);if(available)synth.cancel();mode="idle";current=null;parts=[];index=0;ui();message(value);activeSection=null}
+function end(value){run++;clearTimeout(timer);if(playingRecording){playingRecording=false;recording.stop()}if(available)synth.cancel();mode="idle";current=null;parts=[];index=0;ui();message(value);activeSection=null}
 function chunks(text){const words=text.replace(/https?:\/\/\S+/g,"").replace(/\s+/g," ").trim().split(" ");const result=[];let buffer="";for(const w of words){if(buffer&&buffer.length+w.length>180){result.push(buffer);buffer=""}buffer+=(buffer?" ":"")+w}if(buffer)result.push(buffer);return result}
 function next(id){if(id!==run||mode!=="playing")return;if(index>=parts.length){end("انتهت القراءة.");return}
 const u=new SpeechSynthesisUtterance(parts[index]);current=u;u.lang=selectedVoice.lang;u.voice=selectedVoice;u.rate=Number(rate.value)||1;u.volume=1;
@@ -67,15 +83,38 @@ u.onstart=()=>{if(id===run)clearTimeout(timer)};
 u.onend=()=>{if(id!==run||mode!=="playing")return;clearTimeout(timer);index++;next(id)};
 u.onerror=()=>{if(id===run&&mode==="playing")end("تعذر تشغيل الصوت. جرّب صوتًا عربيًا آخر أو تحقق من إعدادات الجهاز.")};
 timer=setTimeout(()=>{if(id===run)end("لم يبدأ الصوت. تحقق من إعدادات الصوت العربي.")},12000);synth.speak(u)}
-function start(text,section=null){const say=v=>{status.textContent=v;if(section)section.status.textContent=v};if(!available){say("هذا المتصفح لا يدعم القراءة الصوتية.");return}const voice=list[Number(voices.value)];if(!voice){say("لا يوجد صوت عربي متاح. أضف صوتًا عربيًا من إعدادات جهازك أو جرّب متصفحًا آخر.");return}if(!text.trim()){say("لا يوجد نص ظاهر للقراءة.");return}if(!voice.localService&&!window.confirm("قد يرسل هذا الصوت النص المحدد إلى مزود الصوت عبر الإنترنت. هل توافق؟"))return;
+function playRecording(){
+ const id=run;
+ recording.play(Number(rate.value)||1).catch(error=>{
+  if(id===run&&error.name!=="AbortError")end("تعذر تشغيل تسجيل المادة 9. حاول مجددًا.")
+ })
+}
+function start(text,section=null,allowRecording=false){const say=v=>{status.textContent=v;if(section)section.status.textContent=v};if(allowRecording&&recording?.available()&&voices.value==="recording"){
+ window.stopRightsVoice?.();end("");activeSection=section;playingRecording=true;mode="playing";ui();
+ message("جارٍ تحميل تسجيل المادة 9…");playRecording();return
+}
+if(!available){say("هذا المتصفح لا يدعم القراءة الصوتية.");return}const voice=voices.value==="recording"?list[0]:list[Number(voices.value)];if(!voice){say("لا يوجد صوت عربي متاح. أضف صوتًا عربيًا من إعدادات جهازك أو جرّب متصفحًا آخر.");return}if(!text.trim()){say("لا يوجد نص ظاهر للقراءة.");return}if(!voice.localService&&!window.confirm("قد يرسل هذا الصوت النص المحدد إلى مزود الصوت عبر الإنترنت. هل توافق؟"))return;
 if(typeof window.stopRightsVoice==="function")window.stopRightsVoice();end("");parts=chunks(text);if(!parts.length){status.textContent="لا يوجد نص للقراءة.";return}selectedVoice=voice;activeSection=section;mode="playing";ui();synth.resume();next(run)}
-trigger.onclick=()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));if(open){if(available)updateVoices();else status.textContent="هذا المتصفح لا يدعم القراءة الصوتية. يمكنك استخدام قارئ الشاشة أو ميزة القراءة في المتصفح.";panel.scrollIntoView({block:"nearest"});$("rl-close").focus({preventScroll:true})}else if(mode!=="idle")end("تم إيقاف القراءة.")};
+trigger.onclick=()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));if(open){updateVoices();panel.scrollIntoView({block:"nearest"});$("rl-close").focus({preventScroll:true})}else if(mode!=="idle")end("تم إيقاف القراءة.")};
 $("rl-close").onclick=()=>{if(mode!=="idle")end("تم إيقاف القراءة.");panel.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus()};
-pageButton.onclick=()=>start(pageText());selectionButton.onclick=()=>{rememberSelection();start(selected)};
-function togglePause(){if(mode==="playing"){run++;clearTimeout(timer);synth.cancel();mode="paused";current=null;ui();message("القراءة متوقفة مؤقتًا.")}else if(mode==="paused"){mode="playing";ui();synth.resume();next(run)}}
+pageButton.onclick=()=>start(pageText(),null,true);selectionButton.onclick=()=>{rememberSelection();start(selected)};
+function togglePause(){
+ if(playingRecording){
+  if(mode==="playing"){recording.audio.pause();mode="paused";ui();message("القراءة متوقفة مؤقتًا.")}
+  else if(mode==="paused"){mode="playing";ui();playRecording()}
+  return
+ }
+ if(mode==="playing"){run++;clearTimeout(timer);synth.cancel();mode="paused";current=null;ui();message("القراءة متوقفة مؤقتًا.")}else if(mode==="paused"){mode="playing";ui();synth.resume();next(run)}}
 pause.onclick=togglePause;
 stop.onclick=()=>end("تم إيقاف القراءة.");voices.onchange=onlineNotice;
-if(available){updateVoices();synth.addEventListener?.("voiceschanged",updateVoices)}else{pageButton.disabled=selectionButton.disabled=voices.disabled=rate.disabled=true}
+updateVoices();
+if(available)synth.addEventListener?.("voiceschanged",updateVoices);
+if(recording){
+ recording.audio.addEventListener("playing",()=>{if(playingRecording){mode="playing";ui();message("جارٍ الاستماع إلى المادة 9.")}});
+ recording.audio.addEventListener("pause",()=>{if(playingRecording&&!recording.audio.ended){mode="paused";ui();message("القراءة متوقفة مؤقتًا.")}});
+ recording.audio.addEventListener("ended",()=>{if(playingRecording){playingRecording=false;end("انتهت قراءة المادة 9.")}});
+ rate.addEventListener("change",()=>{if(playingRecording)recording.audio.playbackRate=Number(rate.value)||1})
+}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!panel.contains(b)&&!b.closest(".rl-section-tools")&&b!==trigger&&(/استمع|قراءة صوتية|إيقاف القراءة/.test(b.textContent)||["read-aloud","pre-speak","pre-stop","stop-audio"].includes(b.id))&&mode!=="idle")end("تم إيقاف قراءة الصفحة.")},true);
 
 /* Section-level listening and on-demand text, using the same speech player. */
@@ -93,10 +132,10 @@ for(const h of main.querySelectorAll("h1,h2")){
  const msg=document.createElement("p");msg.className="rl-section-status";msg.setAttribute("role","status");
  const transcript=document.createElement("details");transcript.className="rl-transcript";const summary=document.createElement("summary");summary.textContent="نص القراءة الصوتية";const body=document.createElement("p");body.className="rl-transcript-text";transcript.append(summary,body);
  const local={play,stop:endButton,status:msg};
- play.onclick=()=>{if(activeSection===local&&mode!=="idle"){togglePause();return}if(available)updateVoices();start(sectionText(h),local)};
+ play.onclick=()=>{if(activeSection===local&&mode!=="idle"){togglePause();return}updateVoices();start(sectionText(h),local,!!h.closest("#reader"))};
  endButton.onclick=()=>{if(activeSection===local)end("تم إيقاف القراءة.")};
  transcript.addEventListener("toggle",()=>{if(transcript.open)body.textContent=sectionText(h)||"لا يوجد نص ظاهر في هذا الجزء."});
  block.append(play,endButton,transcript,msg);h.after(block)
 }
-window.addEventListener("pagehide",()=>{if(mode!=="idle")end("")});window.addEventListener("hashchange",()=>{if(mode!=="idle")end("تم إيقاف القراءة عند الانتقال.")});
+window.addEventListener("pagehide",()=>{if(mode!=="idle")end("")});window.addEventListener("hashchange",()=>{if(mode!=="idle")end("تم إيقاف القراءة عند الانتقال.");if(recording)updateVoices()});
 })();
