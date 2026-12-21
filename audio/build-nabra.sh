@@ -50,7 +50,7 @@ npm run build
   --target=es2022 --minify --external:node:* --external:fs --external:path \
   --external:module --external:url --external:worker_threads --external:crypto \
   --outfile="$out/nabra.mjs"
-cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{wasm,mjs} "$out/ort/"
+cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded{,.jsep}.{wasm,mjs} "$out/ort/"
 ort_source=https://raw.githubusercontent.com/microsoft/onnxruntime/f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7
 curl --fail --silent --show-error --location --retry 3 "$ort_source/LICENSE" -o "$out/licenses/ONNX-Runtime-MIT.txt"
 curl --fail --silent --show-error --location --retry 3 "$ort_source/ThirdPartyNotices.txt" -o "$out/licenses/ONNX-ThirdPartyNotices.txt"

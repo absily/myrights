@@ -20,9 +20,13 @@ def open_page(page, path):
 
 
 def wait_wav(page):
-    page.wait_for_function("""() => window.lastSpeechWav &&
-        window.lastSpeechWav.bytes > 10000 && window.lastSpeechWav.peak > 60""",
-                           timeout=120000)
+    outcome = page.wait_for_function("""() => {
+      const status = document.querySelector('#rl-status').textContent;
+      if (status.startsWith('تعذر')) return {error: status};
+      const wav = window.lastSpeechWav;
+      return wav && wav.bytes > 10000 && wav.peak > 60 && wav;
+    }""", timeout=45000).json_value()
+    assert not outcome.get("error"), outcome
 
 
 with sync_playwright() as playwright:
