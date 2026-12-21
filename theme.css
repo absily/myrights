@@ -223,3 +223,19 @@ html.rights-hc #rights-listen-panel #rl-page{background:#080808!important;color:
 @media print{#rights-listen-panel,#rights-listen{display:none!important}}
 
 .rights-header .rh-tools #rights-listen{background:#10365a!important;color:#fff!important;border:1px solid #10365a!important;font-weight:800;white-space:normal;line-height:1.4}html.rights-hc .rights-header .rh-tools #rights-listen{background:#080808!important;color:#ffe66d!important;border-color:#ffe66d!important}
+
+/* Compact contextual audio actions, distinct from the global reader. */
+.rl-section-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 14px;max-width:100%;font-size:.84rem}
+.rl-section-tools button{font:inherit;min-height:44px;padding:5px 13px;border:1px solid currentColor;border-radius:24px;background:transparent;color:inherit;font-weight:700;cursor:pointer;white-space:normal;max-width:100%}
+.rl-section-tools .rl-section-play::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:7px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:middle}
+.rl-section-tools button[hidden]{display:none!important}
+.rl-section-tools button:focus-visible,.rl-section-tools summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.rl-section-tools .rl-transcript{min-width:0;max-width:100%;flex:0 1 auto;border:0;background:transparent;color:inherit;box-shadow:none}
+.rl-section-tools .rl-transcript[open]{flex:1 1 100%}
+.rl-section-tools .rl-transcript summary{font:inherit;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;font-weight:600;color:inherit}
+.rl-section-tools .rl-transcript summary::before{content:"+";margin-inline-end:6px;font-weight:bold}
+.rl-section-tools .rl-transcript[open] summary::before{content:"−"}
+.rl-section-tools .rl-transcript-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;padding:10px;border:1px solid currentColor;border-radius:8px;color:inherit;font:inherit;line-height:1.9}
+.rl-section-status{flex:1 1 100%;font:inherit;margin:0!important;color:inherit}.rl-section-status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.rights-hc .rl-section-tools button,html.rights-hc .rl-section-tools summary{color:#ffe66d!important;border-color:#ffe66d!important}
+@media print{.rl-section-tools{display:none!important}}

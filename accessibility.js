@@ -47,32 +47,56 @@ const trigger=document.getElementById("rights-listen")||document.createElement("
 const panel=document.createElement("section");panel.id="rights-listen-panel";panel.hidden=true;panel.setAttribute("aria-labelledby","rights-listen-title");panel.innerHTML='<div class="rl-head"><h2 id="rights-listen-title">القراءة الصوتية</h2><button id="rl-close" type="button" aria-label="إغلاق القراءة الصوتية">إغلاق ×</button></div><p class="rl-help">استمع إلى المحتوى الظاهر أو حدد نصًا لقراءته. افتح البنود المطوية قبل الاستماع إليها.</p><div class="rl-settings"><label for="rl-voice">الصوت العربي<select id="rl-voice"></select></label><label for="rl-rate">سرعة القراءة<select id="rl-rate"><option value="0.75">بطيئة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option></select></label></div><p id="rl-online" hidden>الصوت المحدد قد يرسل النص إلى مزود الصوت عبر الإنترنت. لن يبدأ إلا باختيارك وموافقتك.</p><div class="rl-buttons"><button id="rl-page" type="button">استمع إلى الصفحة</button><button id="rl-selection" type="button">استمع إلى النص المحدد</button><button id="rl-pause" type="button" disabled>إيقاف مؤقت</button><button id="rl-stop" type="button" disabled>إيقاف</button></div><p id="rl-status" role="status" aria-live="polite"></p>';
 const header=document.querySelector(".rights-header");header.after(panel);
 const $=id=>document.getElementById(id),voices=$("rl-voice"),rate=$("rl-rate"),status=$("rl-status"),pause=$("rl-pause"),stop=$("rl-stop"),pageButton=$("rl-page"),selectionButton=$("rl-selection");
-let list=[],parts=[],index=0,run=0,current=null,timer=0,mode="idle",selected="",selectedVoice=null;
-const excluded="script,style,noscript,template,nav,header,footer,form,input,textarea,select,button,dialog,[role=dialog],[aria-hidden=true],[hidden],.sr-only,.rh-skip,.skip,#rights-listen-panel";
+let list=[],parts=[],index=0,run=0,current=null,timer=0,mode="idle",selected="",selectedVoice=null,activeSection=null;
+const excluded="script,style,noscript,template,nav,header,footer,form,input,textarea,select,button,dialog,[role=dialog],[aria-hidden=true],[hidden],.sr-only,.rh-skip,.skip,#rights-listen-panel,.rl-section-tools,[contenteditable],#chat-log,#evidence";
 function visible(el){if(!el||el.closest(excluded))return false;for(let n=el;n&&n!==main.parentElement;n=n.parentElement){if(n.tagName==="DETAILS"&&!n.open){const summary=n.querySelector(":scope > summary");if(!summary||!summary.contains(el))return false;}const c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden"||c.visibility==="collapse")return false}return true}
-function pageText(){const reader=document.getElementById("reader"),scope=reader&&!reader.hidden?reader:main;const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let text=[],n;while(n=walker.nextNode()){if(visible(n.parentElement)&&n.textContent.trim())text.push(n.textContent.trim())}return text.join(" ").replace(/\s+/g," ").trim()}
+function readNodes(scope){const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let text=[],n;while(n=walker.nextNode()){if(visible(n.parentElement)&&n.textContent.trim())text.push(n.textContent.trim())}return text.join(" ").replace(/\s+/g," ").trim()}
+function pageText(){const reader=document.getElementById("reader"),scope=reader&&!reader.hidden?reader:main;return readNodes(scope)}
 function rememberSelection(){const s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return;const r=s.getRangeAt(0);if(main.contains(r.startContainer)&&main.contains(r.endContainer)&&!r.startContainer.parentElement?.closest("form,input,textarea,select,[contenteditable]")&&!r.endContainer.parentElement?.closest("form,input,textarea,select,[contenteditable]"))selected=s.toString().trim()}
 document.addEventListener("selectionchange",rememberSelection);trigger.addEventListener("pointerdown",rememberSelection);
 function updateVoices(){if(!available)return;const old=voices.value;list=synth.getVoices().filter(v=>/^ar(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(b.localService)-Number(a.localService));voices.replaceChildren();if(!list.length){const o=document.createElement("option");o.value="";o.textContent="لا يوجد صوت عربي متاح";voices.append(o);pageButton.disabled=selectionButton.disabled=true;if(mode==="idle")status.textContent="أضف صوتًا عربيًا من إعدادات الجهاز أو جرّب متصفحًا يدعم القراءة بالعربية."}else{for(const [i,v] of list.entries()){const o=document.createElement("option");o.value=String(i);o.textContent=v.name+(v.localService?" — على الجهاز":" — عبر الإنترنت");voices.append(o)}if(old&&Number(old)<list.length)voices.value=old;pageButton.disabled=selectionButton.disabled=false;if(mode==="idle")status.textContent="اختر ما تريد الاستماع إليه."}onlineNotice()}
 function onlineNotice(){$("rl-online").hidden=!list[Number(voices.value)]||!!list[Number(voices.value)].localService}
-function ui(){pause.disabled=mode==="idle";stop.disabled=mode==="idle";pause.textContent=mode==="paused"?"متابعة":"إيقاف مؤقت"}
-function end(message){run++;clearTimeout(timer);if(available)synth.cancel();mode="idle";current=null;parts=[];index=0;ui();status.textContent=message}
+function message(value){status.textContent=value;if(activeSection)activeSection.status.textContent=value}
+function ui(){pause.disabled=mode==="idle";stop.disabled=mode==="idle";pause.textContent=mode==="paused"?"متابعة":"إيقاف مؤقت";if(activeSection){activeSection.play.textContent=mode==="paused"?"متابعة الاستماع":mode==="playing"?"إيقاف مؤقت":"استمع لهذا الجزء";activeSection.stop.hidden=mode==="idle";activeSection.play.setAttribute("aria-pressed",String(mode==="playing"))}}
+function end(value){run++;clearTimeout(timer);if(available)synth.cancel();mode="idle";current=null;parts=[];index=0;ui();message(value);activeSection=null}
 function chunks(text){const words=text.replace(/https?:\/\/\S+/g,"").replace(/\s+/g," ").trim().split(" ");const result=[];let buffer="";for(const w of words){if(buffer&&buffer.length+w.length>180){result.push(buffer);buffer=""}buffer+=(buffer?" ":"")+w}if(buffer)result.push(buffer);return result}
 function next(id){if(id!==run||mode!=="playing")return;if(index>=parts.length){end("انتهت القراءة.");return}
 const u=new SpeechSynthesisUtterance(parts[index]);current=u;u.lang=selectedVoice.lang;u.voice=selectedVoice;u.rate=Number(rate.value)||1;u.volume=1;
-status.textContent="جارٍ الاستماع ("+(index+1)+" من "+parts.length+")";
+message("جارٍ الاستماع ("+(index+1)+" من "+parts.length+")");
 u.onstart=()=>{if(id===run)clearTimeout(timer)};
 u.onend=()=>{if(id!==run||mode!=="playing")return;clearTimeout(timer);index++;next(id)};
 u.onerror=()=>{if(id===run&&mode==="playing")end("تعذر تشغيل الصوت. جرّب صوتًا عربيًا آخر أو تحقق من إعدادات الجهاز.")};
 timer=setTimeout(()=>{if(id===run)end("لم يبدأ الصوت. تحقق من إعدادات الصوت العربي.")},12000);synth.speak(u)}
-function start(text){if(!available)return;const voice=list[Number(voices.value)];if(!voice){status.textContent="لا يوجد صوت عربي متاح.";return}if(!text.trim()){status.textContent="لا يوجد نص محدد للقراءة.";return}if(!voice.localService&&!window.confirm("قد يرسل هذا الصوت النص المحدد إلى مزود الصوت عبر الإنترنت. هل توافق؟"))return;
-if(typeof window.stopRightsVoice==="function")window.stopRightsVoice();end("");parts=chunks(text);if(!parts.length){status.textContent="لا يوجد نص للقراءة.";return}selectedVoice=voice;mode="playing";ui();synth.resume();next(run)}
+function start(text,section=null){const say=v=>{status.textContent=v;if(section)section.status.textContent=v};if(!available){say("هذا المتصفح لا يدعم القراءة الصوتية.");return}const voice=list[Number(voices.value)];if(!voice){say("لا يوجد صوت عربي متاح. أضف صوتًا عربيًا من إعدادات جهازك أو جرّب متصفحًا آخر.");return}if(!text.trim()){say("لا يوجد نص ظاهر للقراءة.");return}if(!voice.localService&&!window.confirm("قد يرسل هذا الصوت النص المحدد إلى مزود الصوت عبر الإنترنت. هل توافق؟"))return;
+if(typeof window.stopRightsVoice==="function")window.stopRightsVoice();end("");parts=chunks(text);if(!parts.length){status.textContent="لا يوجد نص للقراءة.";return}selectedVoice=voice;activeSection=section;mode="playing";ui();synth.resume();next(run)}
 trigger.onclick=()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));if(open){if(available)updateVoices();else status.textContent="هذا المتصفح لا يدعم القراءة الصوتية. يمكنك استخدام قارئ الشاشة أو ميزة القراءة في المتصفح.";panel.scrollIntoView({block:"nearest"});$("rl-close").focus({preventScroll:true})}else if(mode!=="idle")end("تم إيقاف القراءة.")};
 $("rl-close").onclick=()=>{if(mode!=="idle")end("تم إيقاف القراءة.");panel.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus()};
 pageButton.onclick=()=>start(pageText());selectionButton.onclick=()=>{rememberSelection();start(selected)};
-pause.onclick=()=>{if(mode==="playing"){run++;clearTimeout(timer);synth.cancel();mode="paused";current=null;ui();status.textContent="القراءة متوقفة مؤقتًا."}else if(mode==="paused"){mode="playing";ui();synth.resume();next(run)}};
+function togglePause(){if(mode==="playing"){run++;clearTimeout(timer);synth.cancel();mode="paused";current=null;ui();message("القراءة متوقفة مؤقتًا.")}else if(mode==="paused"){mode="playing";ui();synth.resume();next(run)}}
+pause.onclick=togglePause;
 stop.onclick=()=>end("تم إيقاف القراءة.");voices.onchange=onlineNotice;
 if(available){updateVoices();synth.addEventListener?.("voiceschanged",updateVoices)}else{pageButton.disabled=selectionButton.disabled=voices.disabled=rate.disabled=true}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!panel.contains(b)&&b!==trigger&&(/استمع|قراءة صوتية|إيقاف القراءة/.test(b.textContent)||["read-aloud","pre-speak","pre-stop","stop-audio"].includes(b.id))&&mode!=="idle")end("تم إيقاف قراءة الصفحة.")},true);
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!panel.contains(b)&&!b.closest(".rl-section-tools")&&b!==trigger&&(/استمع|قراءة صوتية|إيقاف القراءة/.test(b.textContent)||["read-aloud","pre-speak","pre-stop","stop-audio"].includes(b.id))&&mode!=="idle")end("تم إيقاف قراءة الصفحة.")},true);
+
+/* Section-level listening and on-demand text, using the same speech player. */
+function sectionText(h){
+ const block=h.closest("section,article,aside,.k-hero,.hero,.haqqi-hero");
+ if(block&&block!==main&&block.querySelectorAll("h1,h2").length===1)return readNodes(block);
+ const parent=h.parentElement;if(!parent)return h.textContent.trim();
+ const out=[h.textContent.trim()];for(let n=h.nextElementSibling;n;n=n.nextElementSibling){if(n.matches("h1,h2,section,article")||n.querySelector("h1,h2"))break;if(!n.matches(".rl-section-tools")){const v=readNodes(n);if(v)out.push(v)}}return out.join(" ").trim()
+}
+for(const h of main.querySelectorAll("h1,h2")){
+ if(h.closest("dialog,form,[aria-hidden=true],#chat-log,#evidence")||h.classList.contains("sr-only"))continue;
+ const block=document.createElement("div");block.className="rl-section-tools";
+ const play=document.createElement("button");play.type="button";play.className="rl-section-play";play.textContent="استمع لهذا الجزء";play.setAttribute("aria-label","استمع لهذا الجزء: "+h.textContent.trim());play.setAttribute("aria-pressed","false");
+ const endButton=document.createElement("button");endButton.type="button";endButton.textContent="إيقاف";endButton.hidden=true;
+ const msg=document.createElement("p");msg.className="rl-section-status";msg.setAttribute("role","status");
+ const transcript=document.createElement("details");transcript.className="rl-transcript";const summary=document.createElement("summary");summary.textContent="نص القراءة الصوتية";const body=document.createElement("p");body.className="rl-transcript-text";transcript.append(summary,body);
+ const local={play,stop:endButton,status:msg};
+ play.onclick=()=>{if(activeSection===local&&mode!=="idle"){togglePause();return}if(available)updateVoices();start(sectionText(h),local)};
+ endButton.onclick=()=>{if(activeSection===local)end("تم إيقاف القراءة.")};
+ transcript.addEventListener("toggle",()=>{if(transcript.open)body.textContent=sectionText(h)||"لا يوجد نص ظاهر في هذا الجزء."});
+ block.append(play,endButton,transcript,msg);h.after(block)
+}
 window.addEventListener("pagehide",()=>{if(mode!=="idle")end("")});window.addEventListener("hashchange",()=>{if(mode!=="idle")end("تم إيقاف القراءة عند الانتقال.")});
 })();
