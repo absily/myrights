@@ -202,3 +202,22 @@ html.rights-hc body .rights-announcement .ra-tag{border-color:#ffe66d!important;
 html.rights-hc body .rights-announcement .ra-link{color:#ffe66d!important}
 @media(forced-colors:active){html.rights-hc body{forced-color-adjust:auto}}
 @media print{html.rights-hc,html.rights-hc body,html.rights-hc body *:not(svg,svg *,img,video,canvas,iframe){background:#fff!important;color:#000!important;border-color:#777!important}html.rights-hc body a{color:#000!important}}
+
+/* Read aloud controls: inline, keyboard accessible, responsive, high contrast. */
+#rights-listen{font-weight:700;white-space:nowrap}
+#rights-listen-panel[hidden]{display:none!important}
+#rights-listen-panel{box-sizing:border-box;max-width:1280px;margin:12px auto;padding:clamp(12px,3vw,24px);background:var(--rights-paper,#fff);color:var(--rights-ink,#10365a);border:1px solid var(--rights-line,#cbd9e4);border-radius:12px;scroll-margin-top:var(--rh-header-offset,100px)}
+#rights-listen-panel .rl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#rights-listen-panel h2{font-size:1.15rem;margin:0;color:inherit}
+#rights-listen-panel .rl-help,#rights-listen-panel #rl-online,#rights-listen-panel #rl-status{margin:8px 0;font-size:.86rem;color:inherit;overflow-wrap:anywhere}
+#rights-listen-panel .rl-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#rights-listen-panel label{display:grid;gap:4px;font-size:.85rem;font-weight:700;min-width:0}
+#rights-listen-panel select,#rights-listen-panel button{font:inherit;min-height:44px;max-width:100%;border:1px solid #64829a;border-radius:8px;padding:7px 11px;background:var(--rights-paper,#fff);color:var(--rights-ink,#10365a);cursor:pointer}
+#rights-listen-panel select{width:100%}
+#rights-listen-panel .rl-buttons{display:flex;flex-wrap:wrap;gap:8px}
+#rights-listen-panel #rl-page{background:#10365a;color:#fff;font-weight:700}
+#rights-listen-panel button:disabled{opacity:.65;cursor:not-allowed}
+#rights-listen-panel :focus-visible{outline:3px solid #07598f;outline-offset:3px}
+html.rights-hc #rights-listen-panel #rl-page{background:#080808!important;color:#ffe66d!important}
+@media(max-width:540px){#rights-listen-panel{margin:8px 12px}#rights-listen-panel .rl-settings{grid-template-columns:minmax(0,1fr)}}
+@media print{#rights-listen-panel,#rights-listen{display:none!important}}

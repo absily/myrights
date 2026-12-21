@@ -153,6 +153,28 @@ try:
             page.locator(".hq-close").click()
             check("HAQQI closes",not page.locator("#haqqi-float").is_visible())
             page.close()
+        # Browser speech adapter test: no real audio or cloud voice calls.
+        page=browser.new_page(viewport={"width":390,"height":844})
+        page.add_init_script("""() => {
+          const fake={calls:[],getVoices:()=>[{name:'Arabic test',lang:'ar-LY',localService:true}],addEventListener:()=>{},cancel:()=>{},resume:()=>{},speak(u){this.calls.push(u.text);if(u.onstart)u.onstart()}};
+          Object.defineProperty(window,'speechSynthesis',{value:fake,configurable:true});
+          window.SpeechSynthesisUtterance=function(text){this.text=text};
+        }""")
+        for name in ["index.html","engineering-codes.html","about.html"]:
+            page.goto(base+name,wait_until="domcontentloaded")
+            dismiss=page.locator("#pn-dismiss")
+            if dismiss.is_visible():dismiss.click()
+            page.locator("#rights-listen").click()
+            page.locator("#rl-page").click()
+            check("read aloud visible page "+name,page.evaluate("speechSynthesis.calls.length>0"))
+            page.locator("#rl-pause").click()
+            check("read aloud pause "+name,"متابعة" in page.locator("#rl-pause").inner_text())
+            page.locator("#rl-pause").click()
+            page.locator("#rl-stop").click()
+            check("read aloud stop "+name,page.locator("#rl-stop").is_disabled())
+            page.locator("#rl-close").click()
+            check("read aloud panel close "+name,not page.locator("#rights-listen-panel").is_visible())
+        page.close()
         # Regression: portrait plus Arabic biography plus Latin signature at intermediate widths and enlarged text.
         # A controlled portrait response ensures the portrait occupies real layout space even if its remote host is unavailable.
         for width,scale in [(320,1),(390,1),(480,1),(540,1),(620,1),(760,1),(900,1),(1440,1),(320,2),(390,2),(480,2),(620,2),(900,2),(1440,2)]:
