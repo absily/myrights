@@ -1,0 +1,71 @@
+name: Article 9 pilot playback
+on:
+  push:
+    branches: ['experiment/article-9-pilot']
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium firefox
+      - run: |
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=myrights_qa
+          pactl set-default-sink myrights_qa
+      - name: Play the actual production candidate without system voices
+        run: |
+          python -m http.server 8780 --bind 127.0.0.1 >/tmp/article-9-site.log 2>&1 &
+          python -u - <<'PY'
+          from playwright.sync_api import expect, sync_playwright
+          import re
+          with sync_playwright() as p:
+              for kind, width in [('chromium', 1440), ('firefox', 390)]:
+                  b = getattr(p, kind).launch()
+                  page = b.new_page(viewport={'width': width, 'height': 900})
+                  page.route(re.compile(r'^https?://'), lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1:8780/') else r.abort())
+                  page.add_init_script("if (window.speechSynthesis) speechSynthesis.getVoices = () => [];")
+                  requests, errors = [], []
+                  page.on('request', lambda r: requests.append(r.url))
+                  page.on('pageerror', lambda e: errors.append(str(e)))
+                  page.goto('http://127.0.0.1:8780/#article-9', wait_until='domcontentloaded')
+                  if page.locator('#pn-dismiss').is_visible():
+                      page.locator('#pn-dismiss').click()
+                  expect(page.locator('#reader-title')).to_contain_text('المادة 9')
+                  expect(page.locator('#reader-body')).to_contain_text('المناطق الحضرية')
+                  expect(page.locator('#article-9-audio')).to_be_hidden()
+                  assert not any('/audio/article-9-ar.mp3' in u for u in requests)
+                  page.locator('#read-aloud').press('Enter')
+                  page.wait_for_function("document.querySelector('#article-9-audio').currentTime > .25")
+                  assert page.locator('#article-9-audio').evaluate('(a) => a.duration > 120')
+                  page.locator('#stop-audio').press('Enter')
+                  expect(page.locator('#article-9-audio')).to_be_hidden()
+                  page.locator('#rights-listen').press('Enter')
+                  expect(page.locator('#rl-voice')).to_contain_text('Nabra')
+                  expect(page.locator('#rl-page')).to_be_enabled()
+                  expect(page.locator('#rl-selection')).to_be_disabled()
+                  page.locator('#rl-page').press('Enter')
+                  page.wait_for_function("document.querySelector('#article-9-audio').currentTime > .25")
+                  page.locator('#rl-pause').press('Enter')
+                  page.wait_for_function("document.querySelector('#article-9-audio').paused")
+                  position = page.locator('#article-9-audio').evaluate('(a) => a.currentTime')
+                  page.locator('#rl-pause').press('Enter')
+                  page.wait_for_function("(t) => document.querySelector('#article-9-audio').currentTime > t + .2", arg=position)
+                  page.locator('#rl-stop').press('Enter')
+                  expect(page.locator('#article-9-audio')).to_be_hidden()
+                  page.locator('#next').press('Enter')
+                  expect(page.locator('#reader-title')).to_contain_text('المادة 10')
+                  expect(page.locator('#rl-voice')).not_to_contain_text('Nabra')
+                  assert not errors, errors
+                  print(kind, 'PASS actual MP3 playback, lazy download, direct and shared controls, resume and article scoping', flush=True)
+                  b.close()
+          PY
