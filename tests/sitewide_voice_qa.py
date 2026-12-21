@@ -9,7 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def open_page(page, path):
-    assert page.goto(BASE + path, wait_until="domcontentloaded").ok
+    response = page.goto(BASE + path, wait_until="domcontentloaded")
+    # A fragment-only navigation has no HTTP response and preserves JS state.
+    if response is None:
+        response = page.reload(wait_until="domcontentloaded")
+    assert response and response.ok, path
     dismiss = page.locator("#pn-dismiss")
     if dismiss.is_visible():
         dismiss.click()

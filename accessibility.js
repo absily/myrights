@@ -147,7 +147,7 @@ const useNabra=supportsNabra&&(voices.value==="nabra"||voices.value==="recording
   usingNabra=true;activeSection=section;externalStatus=output;mode="playing";ui();next(run);return
  }
  if(!available){say("هذا المتصفح لا يدعم القراءة الصوتية.");return}
- const voice=voices.value==="recording"?list[0]:list[Number(voices.value)];if(!voice){say("لا يوجد صوت عربي متاح. أضف صوتًا عربيًا من إعدادات جهازك أو جرّب متصفحًا آخر.");return}if(!text.trim()){say("لا يوجد نص ظاهر للقراءة.");return}if(!voice.localService&&!window.confirm("قد يرسل هذا الصوت النص المحدد إلى مزود الصوت عبر الإنترنت. هل توافق؟"))return;
+ const voice=voices.value==="recording"?list[0]:list[Number(voices.value)];if(!voice){say("لا يوجد صوت عربي متاح. أضف صوتًا عربيًا من إعدادات جهازك أو جرّب متصفحًا آخر.");return}if(!text?.trim()){say("لا يوجد نص ظاهر للقراءة.");return}if(!voice.localService&&!window.confirm("قد يرسل هذا الصوت النص المحدد إلى مزود الصوت عبر الإنترنت. هل توافق؟"))return;
 if(typeof window.stopRightsVoice==="function")window.stopRightsVoice();end("");parts=chunks(text);if(!parts.length){status.textContent="لا يوجد نص للقراءة.";return}selectedVoice=voice;activeSection=section;externalStatus=output;mode="playing";ui();synth.resume();next(run)}
 trigger.onclick=()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));if(open){updateVoices();panel.scrollIntoView({block:"nearest"});$("rl-close").focus({preventScroll:true})}else if(mode!=="idle")end("تم إيقاف القراءة.")};
 $("rl-close").onclick=()=>{if(mode!=="idle")end("تم إيقاف القراءة.");panel.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus()};
