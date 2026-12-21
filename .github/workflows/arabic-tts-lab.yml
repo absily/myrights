@@ -40,7 +40,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium firefox
       - name: Provide a playback device for headless browsers
         run: |
-          sudo apt-get install -y pulseaudio pulseaudio-utils
+          sudo apt-get install -y pulseaudio pulseaudio-utils ffmpeg
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=myrights_qa
           pactl set-default-sink myrights_qa
