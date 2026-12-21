@@ -9,11 +9,30 @@ jobs:
   lab:
     if: github.ref == 'refs/heads/experiment/arabic-tts'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build pinned upstream Nabra in isolated runner
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nabra-source tts-lab/runtime/ort
+          git -C /tmp/nabra-source init -q
+          git -C /tmp/nabra-source remote add origin https://github.com/Oddadmix/nabra-tts.git
+          git -C /tmp/nabra-source fetch --depth=1 origin 16b5281ce61993df3526740990cf845a3f3036f4
+          git -C /tmp/nabra-source checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/nabra-source rev-parse HEAD)" = 16b5281ce61993df3526740990cf845a3f3036f4
+          cd /tmp/nabra-source
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          ./node_modules/.bin/esbuild dist/index.js --bundle --format=esm --platform=browser --target=es2022 --minify --external:node:* --external:fs --external:path --external:module --external:url --external:worker_threads --external:crypto --outfile="$GITHUB_WORKSPACE/tts-lab/runtime/nabra.mjs"
+          cp node_modules/onnxruntime-web/dist/ort-wasm*.wasm node_modules/onnxruntime-web/dist/ort-wasm*.mjs "$GITHUB_WORKSPACE/tts-lab/runtime/ort/"
+          test -s "$GITHUB_WORKSPACE/tts-lab/runtime/nabra.mjs"
+          du -h "$GITHUB_WORKSPACE/tts-lab/runtime/nabra.mjs"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -14,7 +14,7 @@ async def test():
                 page.on("console",lambda m:print("console",m.type,m.text[:300],flush=True) if m.type=="error" else None)
                 await page.goto("http://127.0.0.1:8780/tts-lab/index.html")
                 await page.wait_for_timeout(700)
-                assert not any("jsdelivr" in u or "huggingface" in u or ".hf.co" in u for u in requests)
+                assert not any("jsdelivr" in u or "huggingface" in u or ".hf.co" in u or "/runtime/" in u for u in requests)
                 print(name,"PASS no eager downloads",flush=True)
                 for sample in ("plain","marked","numbers"):
                     await page.locator("#sample").select_option(sample)
@@ -26,6 +26,7 @@ async def test():
                     print(name,sample,"PASS actual generated WAV",json.dumps(metrics),flush=True)
                     data=await page.evaluate("""async()=>{const b=new Uint8Array(await(await fetch(document.querySelector('#audio').src)).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}""")
                     (out/(name+"-"+sample+".wav")).write_bytes(base64.b64decode(data))
+                    await page.wait_for_function("()=>!document.querySelector('#listen').disabled",timeout=15000)
                     await page.locator("#stop").click()
                     assert await page.locator("#audio").is_hidden()
                 await page.screenshot(path=str(out/(name+".png")),full_page=True)
