@@ -29,7 +29,9 @@ def run(browser, viewport):
         else:
             route.abort()
 
-    page.route("**/*", isolate)
+    # Firefox can route local blob: audio through Playwright. Only filter HTTP(S)
+    # traffic so the WAV synthesized by the page reaches the browser decoder.
+    page.route(re.compile(r"^https?://"), isolate)
     page.add_init_script("""
         window.nabraWavs = [];
         const create = URL.createObjectURL;
