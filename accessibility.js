@@ -98,14 +98,16 @@ async function nextNabra(id){
   await new Promise((resolve,reject)=>{
    signal.addEventListener("abort",resolve,{once:true});
    audio.onended=resolve;
-   audio.onerror=()=>reject(new Error(audio.error?.message||"Audio decoder failed"));
+   audio.onerror=()=>reject(new Error(
+    "Browser audio error "+(audio.error?.code??"unknown")+": "+(audio.error?.message||"no details")
+   ));
    audio.play().then(()=>{
     if(!signal.aborted&&mode==="playing")message("جارٍ الاستماع ("+(index+1)+" من "+parts.length+")");
    },reject);
   });
  }catch(error){
   if(id===run&&!signal.aborted){
-   console.error("Nabra playback failed",error);
+   console.error("Nabra playback failed: "+String(error));
    end("تعذر تشغيل الصوت التجريبي. اضغط على الاستماع لإعادة المحاولة.");
   }
   return;
@@ -134,7 +136,7 @@ function togglePause(){
    nabraAudio.play().then(()=>{
     if(id===run&&mode==="playing")message("جارٍ الاستماع ("+(index+1)+" من "+parts.length+")");
    },error=>{
-    if(id===run&&mode==="playing"){console.error("Nabra resume failed",error);end("تعذر استئناف الصوت التجريبي.")}
+    if(id===run&&mode==="playing"){console.error("Nabra resume failed: "+String(error));end("تعذر استئناف الصوت التجريبي.")}
    });
   }else{if(!localNabra)synth.resume();next(run)}
  }
