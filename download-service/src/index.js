@@ -180,6 +180,26 @@ if(path==="/v1/admin/documents"||path.startsWith("/v1/admin/documents/")){
  if(!result)return json({error:"conflict"},409);
  return json({document:describe(c,result)},201);
 }
+const visitorDay=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Tripoli",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+if(path==="/v1/site/visit"&&req.method==="POST"){
+ if(!allowed.has(origin)||!req.headers.get("Content-Type")?.startsWith("text/plain"))return json({error:"request"},403);
+ if(Number(req.headers.get("Content-Length"))>128)return json({error:"size"},413);
+ const raw=await req.text();
+ if(raw.length>128)return json({error:"size"},413);
+ const [day,id,...extra]=raw.split(" ");
+ if(extra.length||day!==visitorDay()||!validUuid(id))return json({error:"invalid_visit"},400);
+ const country=catalog.countries.includes(req.cf?.country)?req.cf.country:"";
+ await env.DB.prepare("INSERT OR IGNORE INTO site_daily_visitors (day, visitor_id, country) VALUES (?,?,?)").bind(day,id.toLowerCase(),country).run();
+ return new Response(null,{status:204,headers:{...headers,...cors}})
+}
+if(path==="/v1/admin/visitors"&&req.method==="GET"){
+ if(!(await matches(req.headers.get("Authorization")?.replace(/^Bearer /,""),env.ADMIN_TOKEN)))return json({error:"unauthorized"},401);
+ const days=({today:1,week:7,month:30})[new URL(req.url).searchParams.get("period")||"week"];
+ if(!Number.isInteger(days))return json({error:"invalid_period"},400);
+ const today=visitorDay(),start=new Date(Date.parse(today+"T00:00:00Z")-(days-1)*86400000).toISOString().slice(0,10);
+ const {results:byCountry}=await env.DB.prepare("SELECT country AS label, COUNT(*) AS count FROM site_daily_visitors WHERE day BETWEEN ? AND ? GROUP BY country ORDER BY count DESC, country").bind(start,today).all();
+ return json({from:start,to:today,total:byCountry.reduce((sum,row)=>sum+row.count,0),countries:byCountry.filter(row=>row.label).length,byCountry})
+}
 if(path==="/v1/download"&&req.method==="POST"){if((!allowed.has(origin)&&!reviewDownload)||!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"request"},403);const raw=await req.text();if(raw.length>2048)return json({error:"size"},413);let d;try{d=JSON.parse(raw)}catch{return json({error:"json"},400)}if(!d||typeof d!=="object")return json({error:"fields"},400);const c=catalog.codes.find(x=>x.id===d.code);const role=d.role||"",purpose=d.purpose||"";if(!c||!catalog.countries.includes(d.country)||typeof role!=="string"||typeof purpose!=="string"||(role&&!Object.hasOwn(catalog.roles,role))||(purpose&&!Object.hasOwn(catalog.purposes,purpose))||typeof d.requestId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.requestId))return json({error:"fields"},400);
 let file=await readFile(env.DOCUMENTS,c.id,"approved/"+c.id+".pdf");
 if(file&&file.customMetadata?.state!=="approved")file=null;

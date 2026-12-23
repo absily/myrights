@@ -14,6 +14,7 @@ function setup(pdf=true){
  sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0002_network_country.sql', import.meta.url),'utf8'));
  sql.exec(readFileSync(new URL('../migrations/0003_site_announcement.sql', import.meta.url),'utf8'));
+ sql.exec(readFileSync(new URL('../migrations/0004_site_visitors.sql', import.meta.url),'utf8'));
  const drafts=new Map();const env={ADMIN_TOKEN:token,DB:{async batch(stmts){sql.exec("BEGIN");try{const out=[];for(const s of stmts){const result=await s._execute();out.push(result)}sql.exec("COMMIT");return out}catch(e){sql.exec("ROLLBACK");throw e}},prepare(query){const exec=(args)=>async()=>{const stmt=sql.prepare(query);return {success:true,results:/^SELECT\s/i.test(query)?stmt.all(...args):(stmt.run(...args),[])}};return {_execute:exec([]),bind(...args){return {_execute:exec(args),async run(){return sql.prepare(query).run(...args)},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}},async first(){return sql.prepare(query).get()},async all(){return {results:sql.prepare(query).all()}}}}},DOCUMENTS:{async get(k){return (k.startsWith("drafts/")||k.startsWith("approved/"))?drafts.get(k)||null:pdf?{body:new Uint8Array([37,80,68,70]),size:4}:null},async head(k){return drafts.get(k)||null},async put(k,b,opt){const prior=drafts.get(k);if((!prior&&opt.onlyIf.etagMatches)||(prior&&opt.onlyIf.etagDoesNotMatch==="*")||(prior&&opt.onlyIf.etagMatches!==prior.etag))return null;const bytes=b instanceof Uint8Array?b:new Uint8Array(b);const h={body:bytes,size:bytes.length,customMetadata:opt.customMetadata,uploaded:new Date(),etag:randomUUID(),async arrayBuffer(){return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)}};drafts.set(k,h);return h},async delete(k){drafts.delete(k)}}};
  const call=(path,options={},cf)=>{const req=new Request('https://downloads.myrights.ly'+path,options);if(cf)Object.defineProperty(req,'cf',{value:cf});return worker.fetch(req,env)};
  const download=(body={},o=origin)=>call('/v1/download',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({code:'ludc-2025',country:'LY',requestId:randomUUID(),...body})});
@@ -126,4 +127,28 @@ test('announcement defaults hidden, editor authenticated, safe config, public vi
  assert.deepEqual(await(await s.call(p)).json(),{enabled:false});
  assert.equal((await(await s.call(a,{headers:auth})).json()).text,d.text);
  assert.equal((await(await s.stats()).json()).total,0);s.sql.close()
+});
+
+test('site audience counts one browser per day, reports network countries and protects aggregates',async()=>{
+ const s=setup(), today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Tripoli",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()), id=randomUUID();
+ const record=(body,country,site=origin)=>s.call('/v1/site/visit',{method:'POST',headers:{Origin:site,'Content-Type':'text/plain'},body},{country});
+ assert.equal((await record(today+' '+id,'LY')).status,204);
+ assert.equal((await record(today+' '+id.toUpperCase(),'FR')).status,204);
+ assert.equal((await record(today+' '+randomUUID(),'DE')).status,204);
+ assert.equal((await record(today+' '+randomUUID(),'XX')).status,204);
+ assert.equal((await record(today+' invalid','FR')).status,400);
+ assert.equal((await record(today+' '+randomUUID(),'FR','https://unrelated.example')).status,403);
+ s.sql.prepare("INSERT INTO site_daily_visitors VALUES (date(?,'-2 days'),?,?)").run(today,id,'LY');
+ const endpoint='/v1/admin/visitors', auth={headers:{Authorization:'Bearer '+token}};
+ assert.equal((await s.call(endpoint)).status,401);
+ const data=await (await s.call(endpoint+'?period=today',auth)).json();
+ assert.equal(data.total,3);
+ assert.equal(data.countries,2);
+ assert.deepEqual(data.byCountry,[{label:'',count:1},{label:'DE',count:1},{label:'LY',count:1}]);
+ const week=await (await s.call(endpoint+'?period=week',auth)).json();
+ assert.equal(week.total,4);
+ assert.deepEqual(week.byCountry[0],{label:'LY',count:2});
+ assert.equal((await s.call(endpoint+'?period=all',auth)).status,400);
+ assert.equal((await (await s.stats()).json()).total,0);
+ s.sql.close()
 });

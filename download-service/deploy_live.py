@@ -42,6 +42,7 @@ def sql(query,params=None):
 cols={x['name'] for x in sql('PRAGMA table_info(download_requests)')}
 assert {'request_id','day','country','code','role','purpose','network_country'}<=cols
 sql(Path('download-service/migrations/0003_site_announcement.sql').read_text())
+sql(Path('download-service/migrations/0004_site_visitors.sql').read_text())
 print('Existing dedicated resources and encrypted binding verified')
 catalog=json.loads(Path('download-service/src/catalog.json').read_text())
 for c in catalog['codes']:
@@ -82,6 +83,8 @@ status,h,raw=live('/admin/')
 assert status==200 and b'id="announcement-form"' in raw and b'id="token"' in raw and 'frame-ancestors' in h.get('Content-Security-Policy','')
 assert live('/admin/admin.js')[0]==200 and live('/admin/admin.css')[0]==200
 assert live('/v1/stats')[0]==401
+assert live('/v1/admin/visitors')[0]==401
+assert live('/v1/site/visit','POST',b'invalid',{'Origin':'https://myrights.ly','Content-Type':'text/plain'})[0]==400
 assert live('/v1/admin/stats/reset','POST',b'{}',{'Content-Type':'application/json'})[0]==401
 assert live('/v1/stats',headers={'Authorization':'Bearer wrong'})[0]==401
 assert live('/v1/admin/documents')[0]==401
@@ -90,6 +93,10 @@ assert status==401, 'Draft denial HTTP '+str(status)
 assert live('/v1/admin/documents/ludc-2025/approval','POST',b'{}',{'Content-Type':'application/json'})[0]==401
 assert live('/v1/admin/documents/ludc-2025','PUT',b'%PDF-1.4\\n%%EOF',{'Content-Type':'application/pdf'})[0]==401
 admin_headers={'Authorization':'Bearer '+os.environ['MYRIGHTS_ADMIN_TOKEN']}
+status,_,raw=live('/v1/admin/visitors?period=week',headers=admin_headers)
+visitors=json.loads(raw)
+assert status==200 and visitors['total']==sum(row['count'] for row in visitors['byCountry'])
+print('Visitor country report is available only to authenticated administrators')
 assert live('/v1/admin/stats/reset','POST',b'{}',{**admin_headers,'Content-Type':'application/json'})[0]==400
 print('Reset endpoint authentication and confirmation guard verified; production counters not reset')
 assert live('/v1/admin/announcement')[0]==401

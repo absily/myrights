@@ -215,3 +215,31 @@ for(const h of main.querySelectorAll("h1,h2")){
 }
 window.addEventListener("pagehide",()=>{if(mode!=="idle")end("")});window.addEventListener("hashchange",()=>{if(mode!=="idle")end("تم إيقاف القراءة عند الانتقال.");if(recording)updateVoices()});
 })();
+
+/* Count this browser once per Tripoli calendar day on the public site. */
+(()=>{
+ if(!["myrights.ly","www.myrights.ly"].includes(location.hostname)||window.top!==window
+    ||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==="1")return;
+ let scheduled=false;
+ async function countVisit(){
+  if(scheduled||document.visibilityState!=="visible")return;
+  scheduled=true;
+  try{
+   if(localStorage.getItem("myrights-visits-disabled")==="1")return;
+   const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Tripoli",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),key="myrights-daily-visit";
+   const saved=JSON.parse(localStorage.getItem(key)||"null");
+   if(saved?.day===day&&saved.sent)return;
+   const id=saved?.day===day?saved.id:crypto.randomUUID();
+   localStorage.setItem(key,JSON.stringify({day,id}));
+   const response=await fetch("https://myrights-downloads.3bdusalam.workers.dev/v1/site/visit",{
+    method:"POST",body:day+" "+id,keepalive:true,credentials:"omit",
+    referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)
+   });
+   if(response.ok&&localStorage.getItem("myrights-visits-disabled")!=="1"){
+    localStorage.setItem(key,JSON.stringify({day,id,sent:true}))
+   }
+  }catch{}
+ }
+ if(document.visibilityState==="visible")void countVisit();
+ else document.addEventListener("visibilitychange",countVisit);
+})();

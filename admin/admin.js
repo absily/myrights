@@ -27,8 +27,8 @@ const head=table.createTHead().insertRow();for(const t of ["الفئة","الط�
 const body=table.createTBody();for(const x of rows){const tr=body.insertRow(),h=el("th",label(k,x.label,d));h.scope="row";tr.append(h);tr.insertCell().textContent=fmt.format(x.count);const cell=tr.insertCell(),meter=el("meter");const pct=d.total?100*x.count/d.total:0;meter.max=100;meter.value=pct;meter.setAttribute("aria-label",label(k,x.label,d)+": "+pct.toFixed(1)+"%");cell.append(meter,el("span",pct.toFixed(1)+"%","percentage"))}
 wrap.append(table);panel.append(wrap);$("tables").append(panel)}
 const v=d.filters||{};$("scope").textContent=[v.from?"من "+v.from:"",v.to?"إلى "+v.to:"",v.country?label("byCountry",v.country,d):"",v.code?label("byCode",v.code,d):""].filter(Boolean).join(" · ")||"جميع الفترات والوثائق والدول";
-$("updated").textContent="آخر تحديث: "+new Date().toLocaleString("ar-LY",{numberingSystem:"latn"});$("dashboard").hidden=false;$("login").hidden=true;if(!docsLoaded)loadDocs();if(!announcementLoaded&&!announcementBusy)loadAnnouncement()}
-function clear(){sessionEpoch++;announcementLoaded=false;announcementBusy=false;$("announcement-form").reset();$("announcement-state").textContent="";$("announcement-status").textContent="";$("announcement-save").disabled=true;renderAnnouncementPreview();resetId="";resetBusy=false;$("reset-stats").disabled=false;$("reset-status").textContent="";clearDocs();$("map-svg").replaceChildren();$("map-detail").textContent="";options("map-country",[]);$("map-mode").value="byCountry";generation++;controller?.abort();key="";report=null;$("tables").replaceChildren();for(const id of ["total","countries","network-countries","documents","scope","updated"])$(id).textContent="";$("dashboard").hidden=true;$("login").hidden=false;HTMLFormElement.prototype.reset.call($("filters"));$("token").type="password";$("show-key").setAttribute("aria-pressed","false");$("show-key").textContent="إظهار المفتاح"}
+$("updated").textContent="آخر تحديث: "+new Date().toLocaleString("ar-LY",{numberingSystem:"latn"});$("dashboard").hidden=false;$("login").hidden=true;if(!docsLoaded)loadDocs();if(!announcementLoaded&&!announcementBusy)loadAnnouncement();if(!visitorController)void loadVisitors()}
+function clear(){sessionEpoch++; clearVisitors();announcementLoaded=false;announcementBusy=false;$("announcement-form").reset();$("announcement-state").textContent="";$("announcement-status").textContent="";$("announcement-save").disabled=true;renderAnnouncementPreview();resetId="";resetBusy=false;$("reset-stats").disabled=false;$("reset-status").textContent="";clearDocs();$("map-svg").replaceChildren();$("map-detail").textContent="";options("map-country",[]);$("map-mode").value="byCountry";generation++;controller?.abort();key="";report=null;$("tables").replaceChildren();for(const id of ["total","countries","network-countries","documents","scope","updated"])$(id).textContent="";$("dashboard").hidden=true;$("login").hidden=false;HTMLFormElement.prototype.reset.call($("filters"));$("token").type="password";$("show-key").setAttribute("aria-pressed","false");$("show-key").textContent="إظهار المفتاح"}
 async function refresh(){if(!key)return;const p=new URLSearchParams();for(const id of ["from","to","country","code"])if($(id).value)p.set(id,$(id).value);
 if(p.get("from")&&p.get("to")&&p.get("from")>p.get("to")){$("admin-status").textContent="تاريخ البداية يجب أن يسبق تاريخ النهاية.";return}
 const current=++generation;controller?.abort();controller=new AbortController();const signal=controller.signal;const timer=setTimeout(()=>{if(controller?.signal===signal)controller.abort()},12000);
@@ -73,7 +73,7 @@ async function revokeApproval(c){if(!key||!c.approved||!window.confirm("هل ت�
 async function downloadDraft(id){if(!key)return;const g=docsGeneration;try{const r=await fetch(api+"/v1/admin/documents/"+encodeURIComponent(id),{headers:{Authorization:"Bearer "+key},cache:"no-store"});if(g!==docsGeneration||!key)return;if(!r.ok)throw Error();const b=await r.blob();if(g!==docsGeneration||!key)return;const url=URL.createObjectURL(b),a=el("a");a.href=url;a.download=id+"-draft.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch{if(g===docsGeneration)docsMessage("تعذر تنزيل المسودة.")}}
 $("login").onsubmit=e=>{e.preventDefault();sessionEpoch++;key=$("token").value;$("token").value="";refresh()};
 $("show-key").onclick=()=>{const show=$("token").type==="password";$("token").type=show?"text":"password";$("show-key").setAttribute("aria-pressed",String(show));$("show-key").textContent=show?"إخفاء المفتاح":"إظهار المفتاح"};
-$("filters").onsubmit=e=>{e.preventDefault();refresh()};$("reset-filters").onclick=()=>{HTMLFormElement.prototype.reset.call($("filters"));refresh()};$("refresh").onclick=refresh;$("logout").onclick=()=>{clear();$("admin-status").textContent="تم تسجيل الخروج.";$("token").focus()};
+$("filters").onsubmit=e=>{e.preventDefault();refresh()};$("reset-filters").onclick=()=>{HTMLFormElement.prototype.reset.call($("filters"));refresh()};$("refresh").onclick=()=>{refresh();void loadVisitors()};$("logout").onclick=()=>{clear();$("admin-status").textContent="تم تسجيل الخروج.";$("token").focus()};
 $("reset-stats").onclick=async()=>{
  if(!key||resetBusy)return;
  if(!window.confirm("هل تريد تصفير جميع إحصائيات التنزيل، بما فيها الطلبات خارج الفلاتر الحالية؟ ستُحفظ السجلات في أرشيف خاص ولن تتأثر ملفات PDF أو الوثائق. اضغط موافق للتنفيذ."))return;
@@ -105,3 +105,45 @@ const epoch=sessionEpoch;announcementBusy=true;$("announcement-save").disabled=t
 try{const r=await fetch(api+"/v1/admin/announcement",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(d),signal:AbortSignal.timeout(15000)});if(epoch!==sessionEpoch||!key)return;if(r.status===401){clear();return}if(!r.ok)throw Error(r.status===400?"راجع حقول الإعلان والروابط.":"تعذر حفظ الإعلان.");const saved=await r.json();if(epoch!==sessionEpoch||!key)return;fillAnnouncement(saved);$("announcement-status").textContent=saved.enabled?"تم حفظ الإعلان وتفعيل ظهوره عند تحميل صفحات الموقع.":"تم حفظ الإعلان وإخفاؤه عن الزوار."}catch(e){if(epoch===sessionEpoch)$("announcement-status").textContent=e.message||"لم يتأكد الحفظ. استرجع آخر إعداد."}finally{if(epoch===sessionEpoch){announcementBusy=false;$("announcement-save").disabled=false}}};
 $("csv").onclick=()=>{if(!report)return;const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[["المؤشر","الرمز","الفئة","الطلبات","من","إلى","دولة الإقامة","الوثيقة"]];const f=report.filters||{};for(const [k] of groups)for(const r of report[k]||[])rows.push([k,r.label,label(k,r.label,report),r.count,f.from||"",f.to||"",f.country||"",f.code||""]);const url=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=url;a.download="myrights-download-statistics.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 })();
+let visitorController;
+function clearVisitors(){
+ visitorController?.abort();
+ visitorController=undefined;
+ $("visit-total").textContent=$("visit-countries").textContent="—";
+ $("visit-status").textContent="";
+ $("visit-table").replaceChildren();
+}
+async function loadVisitors(){
+ if(!key)return;
+ clearVisitors();
+ const current=new AbortController(),epoch=sessionEpoch;
+ visitorController=current;
+ $("visit-status").textContent="جارٍ تحميل إحصائيات الزوار…";
+ try{
+  const response=await fetch(api+"/v1/admin/visitors?period="+encodeURIComponent($("visit-period").value),{
+   headers:{Authorization:"Bearer "+key},cache:"no-store",signal:AbortSignal.any([current.signal,AbortSignal.timeout(12000)])
+  });
+  if(current!==visitorController||epoch!==sessionEpoch)return;
+  if(response.status===401){clear();$("admin-status").textContent="انتهت المصادقة.";return}
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(current!==visitorController||epoch!==sessionEpoch)return;
+  $("visit-total").textContent=fmt.format(data.total);
+  $("visit-countries").textContent=fmt.format(data.countries);
+  $("visit-status").textContent=data.byCountry.length?data.from+" إلى "+data.to+" (بتوقيت طرابلس)":"لا توجد زيارات مسجّلة لهذه الفترة.";
+  if(!data.byCountry.length)return;
+  const table=el("table"),header=table.createTHead().insertRow();
+  table.createCaption().textContent="التوزيع الجغرافي للزوار";
+  for(const title of ["الدولة","الزوار"]){const th=el("th",title);th.scope="col";header.append(th)}
+  const body=table.createTBody();
+  for(const row of data.byCountry){
+   const tr=body.insertRow(),th=el("th",row.label?label("byCountry",row.label,{}):"دولة غير معروفة");
+   th.scope="row";tr.append(th);
+   tr.insertCell().textContent=fmt.format(row.count);
+  }
+  $("visit-table").replaceChildren(table);
+ }catch{
+  if(current===visitorController&&epoch===sessionEpoch)$("visit-status").textContent="تعذر تحميل إحصائيات الزوار. اضغط تحديث.";
+ }
+}
+$("visit-period").onchange=()=>void loadVisitors();
