@@ -25,7 +25,8 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/download_ui_qa.py
+      - name: Verify the admin dashboard and download UI
+        run: python tests/download_ui_qa.py
   deploy:
     needs: verify
     if: github.ref == 'refs/heads/platform'

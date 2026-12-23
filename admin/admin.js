@@ -104,7 +104,6 @@ $("announcement-form").onsubmit=async e=>{e.preventDefault();if(!key||!announcem
 const epoch=sessionEpoch;announcementBusy=true;$("announcement-save").disabled=true;$("announcement-status").textContent="جارٍ حفظ الإعداد…";
 try{const r=await fetch(api+"/v1/admin/announcement",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(d),signal:AbortSignal.timeout(15000)});if(epoch!==sessionEpoch||!key)return;if(r.status===401){clear();return}if(!r.ok)throw Error(r.status===400?"راجع حقول الإعلان والروابط.":"تعذر حفظ الإعلان.");const saved=await r.json();if(epoch!==sessionEpoch||!key)return;fillAnnouncement(saved);$("announcement-status").textContent=saved.enabled?"تم حفظ الإعلان وتفعيل ظهوره عند تحميل صفحات الموقع.":"تم حفظ الإعلان وإخفاؤه عن الزوار."}catch(e){if(epoch===sessionEpoch)$("announcement-status").textContent=e.message||"لم يتأكد الحفظ. استرجع آخر إعداد."}finally{if(epoch===sessionEpoch){announcementBusy=false;$("announcement-save").disabled=false}}};
 $("csv").onclick=()=>{if(!report)return;const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[["المؤشر","الرمز","الفئة","الطلبات","من","إلى","دولة الإقامة","الوثيقة"]];const f=report.filters||{};for(const [k] of groups)for(const r of report[k]||[])rows.push([k,r.label,label(k,r.label,report),r.count,f.from||"",f.to||"",f.country||"",f.code||""]);const url=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=url;a.download="myrights-download-statistics.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-})();
 let visitorController;
 function clearVisitors(){
  visitorController?.abort();
@@ -147,3 +146,4 @@ async function loadVisitors(){
  }
 }
 $("visit-period").onchange=()=>void loadVisitors();
+})();

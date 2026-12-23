@@ -15,6 +15,12 @@ def mock(route):
     headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, POST, OPTIONS"}
     if req.method=="OPTIONS":
         return route.fulfill(status=204,headers=headers)
+    if req.url.split("?")[0].endswith("/v1/admin/visitors"):
+        if req.headers.get("authorization")!="Bearer qa-browser-only-key":
+            return route.fulfill(status=401,headers=headers)
+        today=req.url.endswith("period=today")
+        report={"from":"2026-12-23" if today else "2026-12-17","to":"2026-12-23","total":1 if today else 3,"countries":1 if today else 2,"byCountry":[{"label":"LY","count":1}] if today else [{"label":"LY","count":2},{"label":"DE","count":1}]}
+        return route.fulfill(status=200,headers=headers,json=report)
     if req.url.split("?")[0].endswith("/v1/admin/documents"):
         return route.fulfill(status=200,headers=headers,json={"documents":[{"id":"ludc-2025","title":"اللائحة الليبية","source":"https://tadamon.gov.ly/ludc2025/","status":"not_uploaded","size":0,"sha256":""}],"maxBytes":20971520})
     if req.url.endswith("/v1/admin/announcement"):
@@ -78,6 +84,12 @@ try:
             page.locator("#login button[type=submit]").click()
             page.locator("#dashboard").wait_for(state="visible")
             assert page.locator("#total").inner_text()=="2"
+            page.wait_for_function("document.querySelector('#visit-total').textContent === '3'")
+            assert page.locator("#visit-countries").inner_text()=="2"
+            assert page.locator("#visit-table th[scope=row]").count()==2
+            page.locator("#visit-period").select_option("today")
+            page.wait_for_function("document.querySelector('#visit-total').textContent === '1'")
+            assert page.locator("#visit-countries").inner_text()=="1"
             page.wait_for_function("!document.getElementById('announcement-save').disabled")
             page.locator("#announcement-text").fill("تحديث تجريبي للمنصة")
             page.locator("#announcement-kind").select_option("notice")
